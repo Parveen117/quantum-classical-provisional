@@ -17,6 +17,8 @@ phases and model-ledger certification. Start with the single
 
 The [30 November software experiments](docs/publication/software_replication_20261130.md) report how the parity decoder handles readout errors, which vowel pairs the sandhi circuit recovers, and how often one phase reading yields the factors of 35.
 
+[Start with the experimental programme](experiments/README.md) for the optical bench tests, the proposed 810 nm chip and the superconducting control. The [Hinglish meeting guide](experiments/FRAMEWORK_AUR_SAWAAL.md) explains the framework with a worked example and answers to likely panel questions.
+
 ```bash
 pip install .
 nrqc check native_relational_qc/calculator_examples/bell.json
