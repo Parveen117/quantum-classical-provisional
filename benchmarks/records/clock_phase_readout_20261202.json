@@ -1,0 +1,344 @@
+{
+  "schema": "nrqc-clock-phase-shot-audit-v1",
+  "evidence_class": "LOCAL_IDEAL_SIMULATION",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "architecture": "x86_64",
+  "operating_system": "Linux",
+  "benchmark_seed": 20261202,
+  "draws_per_trial": 256,
+  "timing_trials": 5,
+  "absolute_tolerance": 1e-12,
+  "precision": "binary64; four-bit modular reference computed in the exact field",
+  "memory_scope": "incremental peak traced during one warm draw, excludes retained CDF and untraced native memory",
+  "source_sha256": {
+    "native_relational_qc/phase_shot.py": "72d60a23123d645c8d6382bc2077be3f0a2f9554e57e546c83821617673b42a7",
+    "benchmarks/phase_shot_audit.py": "bcc046bee45ef28a44378739cd3764e1bd22199f7495a2ae99c8d15b51a1980f"
+  },
+  "one_reading_limits": [
+    {
+      "phase_bits": 4,
+      "equal_prior_minimum_error": "3/16",
+      "fourier_minimum_error": 0.1875
+    },
+    {
+      "phase_bits": 8,
+      "equal_prior_minimum_error": "683/4096",
+      "fourier_minimum_error": 0.166748046875
+    },
+    {
+      "phase_bits": 12,
+      "equal_prior_minimum_error": "174763/1048576",
+      "fourier_minimum_error": 0.16666698455810547
+    }
+  ],
+  "cases": [
+    {
+      "clock": "four",
+      "phase_bits": 4,
+      "bins_checked": 16,
+      "max_abs_bin_error": 0.0,
+      "normalization_error": 0.0,
+      "public_circuit_modulus": 15,
+      "max_abs_error_vs_exact_circuit": 0.0,
+      "existing_exact_circuit": {
+        "base": 2,
+        "phase_bits": 4,
+        "scoring_policy": "convergents_and_doubles",
+        "recovered_pair": [
+          3,
+          5
+        ],
+        "ideal_single_reading_success": 0.75
+      },
+      "cached_cdf_bytes": 128,
+      "single_path": {
+        "median_us_per_draw": 0.929,
+        "trial_us_per_draw": [
+          0.929,
+          0.887,
+          0.893,
+          0.997,
+          0.934
+        ],
+        "incremental_peak_traced_bytes_one_draw": 88
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 34.897,
+        "trial_us_per_draw": [
+          33.413,
+          40.236,
+          33.909,
+          35.286,
+          34.897
+        ],
+        "incremental_peak_traced_bytes_one_draw": 2960
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.552,
+        "trial_us_per_draw": [
+          0.566,
+          0.551,
+          1.52,
+          0.552,
+          0.551
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    },
+    {
+      "clock": "four",
+      "phase_bits": 8,
+      "bins_checked": 256,
+      "max_abs_bin_error": 0.0,
+      "normalization_error": 0.0,
+      "cached_cdf_bytes": 2048,
+      "single_path": {
+        "median_us_per_draw": 1.55,
+        "trial_us_per_draw": [
+          1.55,
+          1.605,
+          1.515,
+          1.863,
+          1.494
+        ],
+        "incremental_peak_traced_bytes_one_draw": 136
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 51.771,
+        "trial_us_per_draw": [
+          54.432,
+          49.648,
+          51.771,
+          55.503,
+          51.497
+        ],
+        "incremental_peak_traced_bytes_one_draw": 18560
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.583,
+        "trial_us_per_draw": [
+          0.583,
+          0.555,
+          0.688,
+          0.679,
+          0.552
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    },
+    {
+      "clock": "four",
+      "phase_bits": 12,
+      "bins_checked": 4096,
+      "max_abs_bin_error": 0.0,
+      "normalization_error": 0.0,
+      "cached_cdf_bytes": 32768,
+      "single_path": {
+        "median_us_per_draw": 2.274,
+        "trial_us_per_draw": [
+          3.095,
+          2.274,
+          2.471,
+          2.095,
+          2.158
+        ],
+        "incremental_peak_traced_bytes_one_draw": 136
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 447.572,
+        "trial_us_per_draw": [
+          447.572,
+          474.12,
+          417.766,
+          540.427,
+          402.764
+        ],
+        "incremental_peak_traced_bytes_one_draw": 268224
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.565,
+        "trial_us_per_draw": [
+          0.568,
+          0.7,
+          0.565,
+          0.559,
+          0.557
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    },
+    {
+      "clock": "six",
+      "phase_bits": 4,
+      "bins_checked": 16,
+      "max_abs_bin_error": 8.326672684688674e-17,
+      "normalization_error": 2.220446049250313e-16,
+      "public_circuit_modulus": 21,
+      "max_abs_error_vs_exact_circuit": 5.551115123125783e-17,
+      "existing_exact_circuit": {
+        "base": 2,
+        "phase_bits": 4,
+        "scoring_policy": "convergents_and_doubles",
+        "recovered_pair": [
+          3,
+          7
+        ],
+        "ideal_single_reading_success": 0.29798543456039805
+      },
+      "cached_cdf_bytes": 128,
+      "single_path": {
+        "median_us_per_draw": 1.502,
+        "trial_us_per_draw": [
+          3.04,
+          1.502,
+          1.58,
+          1.45,
+          1.467
+        ],
+        "incremental_peak_traced_bytes_one_draw": 88
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 47.206,
+        "trial_us_per_draw": [
+          45.621,
+          55.534,
+          49.656,
+          47.104,
+          47.206
+        ],
+        "incremental_peak_traced_bytes_one_draw": 2960
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.559,
+        "trial_us_per_draw": [
+          0.979,
+          0.559,
+          0.712,
+          0.554,
+          0.552
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    },
+    {
+      "clock": "six",
+      "phase_bits": 8,
+      "bins_checked": 256,
+      "max_abs_bin_error": 2.7755575615628914e-17,
+      "normalization_error": 2.220446049250313e-16,
+      "cached_cdf_bytes": 2048,
+      "single_path": {
+        "median_us_per_draw": 3.299,
+        "trial_us_per_draw": [
+          3.888,
+          2.881,
+          3.5,
+          2.714,
+          3.299
+        ],
+        "incremental_peak_traced_bytes_one_draw": 184
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 76.432,
+        "trial_us_per_draw": [
+          76.432,
+          71.437,
+          95.062,
+          78.357,
+          76.123
+        ],
+        "incremental_peak_traced_bytes_one_draw": 18560
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.565,
+        "trial_us_per_draw": [
+          0.581,
+          0.563,
+          0.565,
+          0.564,
+          0.658
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    },
+    {
+      "clock": "six",
+      "phase_bits": 12,
+      "bins_checked": 4096,
+      "max_abs_bin_error": 8.326672684688674e-17,
+      "normalization_error": 3.3306690738754696e-16,
+      "cached_cdf_bytes": 32768,
+      "single_path": {
+        "median_us_per_draw": 6.377,
+        "trial_us_per_draw": [
+          5.142,
+          9.616,
+          5.261,
+          10.416,
+          6.377
+        ],
+        "incremental_peak_traced_bytes_one_draw": 216
+      },
+      "rebuild_fft_cdf": {
+        "median_us_per_draw": 584.256,
+        "trial_us_per_draw": [
+          584.256,
+          592.386,
+          600.48,
+          554.276,
+          582.091
+        ],
+        "incremental_peak_traced_bytes_one_draw": 268224
+      },
+      "cached_fft_cdf": {
+        "median_us_per_draw": 0.576,
+        "trial_us_per_draw": [
+          0.587,
+          0.575,
+          1.096,
+          0.576,
+          0.572
+        ],
+        "incremental_peak_traced_bytes_one_draw": 208
+      }
+    }
+  ],
+  "fixed_circuit_profile": {
+    "modulus": 21,
+    "base": 2,
+    "period_supplied": false,
+    "rows": [
+      {
+        "phase_bits": 4,
+        "status": "completed",
+        "elapsed_seconds": 0.3828,
+        "output_bins": 16,
+        "max_abs_error_vs_clock": 2.7755575615628914e-17,
+        "internal_nodes": 15,
+        "nonzero_leaves": 16,
+        "largest_work_basis_support": 6
+      },
+      {
+        "phase_bits": 8,
+        "status": "completed",
+        "elapsed_seconds": 1.0654,
+        "output_bins": 256,
+        "max_abs_error_vs_clock": 4.163336342344337e-17,
+        "internal_nodes": 255,
+        "nonzero_leaves": 256,
+        "largest_work_basis_support": 6
+      },
+      {
+        "phase_bits": 12,
+        "status": "completed",
+        "elapsed_seconds": 56.9532,
+        "output_bins": 4096,
+        "max_abs_error_vs_clock": 2.4485075527161653e-17,
+        "internal_nodes": 4095,
+        "nonzero_leaves": 4096,
+        "largest_work_basis_support": 6
+      }
+    ]
+  }
+}

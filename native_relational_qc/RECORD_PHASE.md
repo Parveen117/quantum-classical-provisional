@@ -15,6 +15,10 @@ of branch states, checks it instance by instance against the independent
 Fourier law and against the full-register calculator, and uses it to reach
 twelve phase bits for N = 141, 143 and 187 within the existing branch cap.
 
+For a single simulated reading from a clock with a given cycle length, use
+`nrqc phase-shot six --bits 8`. The [single-reading study](../docs/publication/clock_phase_readout.md)
+compares this command with the exact arithmetic circuits for 15 and 21 and measures how much a single reading can reveal.
+
 ## Protocol
 
 Fix an odd modulus N < 256, a base a coprime to N, a record length
