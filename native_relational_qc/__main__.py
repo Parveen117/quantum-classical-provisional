@@ -21,6 +21,9 @@ def main(argv=None):
     if argv and argv[0] == 'check':
         from .check import main as check_main
         return check_main(argv[1:])
+    if argv and argv[0] == 'phase-shot':
+        from .phase_shot import main as shot_main
+        return shot_main(argv[1:])
     if argv and argv[0] == 'synthesize':
         from .circuit_synthesis import main as synthesis_main
         return synthesis_main(argv[1:])
@@ -61,6 +64,7 @@ def main(argv=None):
         'Four-target search: nrqc grover-cloud --help; '
         'Custom exact circuits: nrqc calculate INPUT.json --out RESULT.json; '
         'backend acceptance report: nrqc check INPUT.json (or nrqc check --table); '
+        'sample one known clock reading: nrqc phase-shot six --bits 8; '
         'goal-directed exact circuit construction: nrqc synthesize GOAL.json; '
         'Run nrqc panini-sandhi --help for vowel junctions and reverse search. '
         'train native phases and search topology: nrqc learn-structure --task curvature; '

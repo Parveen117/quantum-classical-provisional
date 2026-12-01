@@ -17,6 +17,8 @@ phases and model-ledger certification. Start with the single
 
 The [30 November software experiments](docs/publication/software_replication_20261130.md) report how the parity decoder handles readout errors, which vowel pairs the sandhi circuit recovers, and how often one phase reading yields the factors of 35.
 
+The calculator can now sample a single reading of a known four- or six-position clock. The study compares the reading with the exact Shor teaching circuits for 15 and 21 and measures the ambiguity that remains even at 12 bits. [Single-reading results and reproduction command](docs/publication/clock_phase_readout.md)
+
 [Start with the experimental programme](experiments/README.md) for the optical bench tests, the proposed 810 nm chip and the superconducting control. The [Hinglish meeting guide](experiments/FRAMEWORK_AUR_SAWAAL.md) explains the framework with a worked example and answers to likely panel questions.
 
 ```bash
