@@ -1,0 +1,324 @@
+{
+  "inDomain": 33,
+  "correct": 33,
+  "inDomainAbstained": 0,
+  "outside": 12,
+  "outsideAbstained": 12,
+  "cases": [
+    {
+      "question": "do vowels ka sandhi join batao",
+      "expected": "join",
+      "topic": "join",
+      "score": 0.785377,
+      "margin": 0.615522
+    },
+    {
+      "question": "put the two Sanskrit vowels together",
+      "expected": "join",
+      "topic": "join",
+      "score": 0.444725,
+      "margin": 0.322461
+    },
+    {
+      "question": "left and right sounds ko jodo",
+      "expected": "join",
+      "topic": "join",
+      "score": 0.517456,
+      "margin": 0.509316
+    },
+    {
+      "question": "yu ka reverse sandhi kya tha",
+      "expected": "reverse",
+      "topic": "reverse",
+      "score": 0.542183,
+      "margin": 0.354373
+    },
+    {
+      "question": "which pairs are possible origins",
+      "expected": "reverse",
+      "topic": "reverse",
+      "score": 0.622513,
+      "margin": 0.610285
+    },
+    {
+      "question": "mool swar ki jodi wapas khojo",
+      "expected": "reverse",
+      "topic": "reverse",
+      "score": 0.357218,
+      "margin": 0.142575
+    },
+    {
+      "question": "sutrapatha mein paath padho",
+      "expected": "sutra",
+      "topic": "sutra",
+      "score": 0.553809,
+      "margin": 0.523364
+    },
+    {
+      "question": "give me the numbered Sanskrit text",
+      "expected": "sutra",
+      "topic": "sutra",
+      "score": 0.46929,
+      "margin": 0.237908
+    },
+    {
+      "question": "सूत्र संख्या का पाठ",
+      "expected": "sutra",
+      "topic": "sutra",
+      "score": 0.626116,
+      "margin": 0.545577
+    },
+    {
+      "question": "minus Bell ki entangled jodi dikhao",
+      "expected": "bell",
+      "topic": "bell",
+      "score": 0.687077,
+      "margin": 0.563801
+    },
+    {
+      "question": "prepare a Bell state and compare correlations",
+      "expected": "bell",
+      "topic": "bell",
+      "score": 0.773813,
+      "margin": 0.522087
+    },
+    {
+      "question": "bell pair ke gates kaun se hain",
+      "expected": "bell",
+      "topic": "bell",
+      "score": 0.655496,
+      "margin": 0.435591
+    },
+    {
+      "question": "curvature for native response u v please",
+      "expected": "curvature",
+      "topic": "curvature",
+      "score": 0.932924,
+      "margin": 0.877253
+    },
+    {
+      "question": "Hessian se response sign batao",
+      "expected": "curvature",
+      "topic": "curvature",
+      "score": 0.900983,
+      "margin": 0.889397
+    },
+    {
+      "question": "run the cubic energy curvature model",
+      "expected": "curvature",
+      "topic": "curvature",
+      "score": 0.786295,
+      "margin": 0.712433
+    },
+    {
+      "question": "do raston ki path memory compare karo",
+      "expected": "path",
+      "topic": "path",
+      "score": 1.046123,
+      "margin": 0.975923
+    },
+    {
+      "question": "same endpoint cocycle example please",
+      "expected": "path",
+      "topic": "path",
+      "score": 0.445054,
+      "margin": 0.391292
+    },
+    {
+      "question": "integer path ke steps jodo",
+      "expected": "path",
+      "topic": "path",
+      "score": 0.669766,
+      "margin": 0.475973
+    },
+    {
+      "question": "EMK rotation aur reflection ka order badlo",
+      "expected": "emk",
+      "topic": "emk",
+      "score": 0.918805,
+      "margin": 0.830532
+    },
+    {
+      "question": "mirror a point after a quarter turn",
+      "expected": "emk",
+      "topic": "emk",
+      "score": 0.779693,
+      "margin": 0.762508
+    },
+    {
+      "question": "दर्पण घुमाव ईएमके",
+      "expected": "emk",
+      "topic": "emk",
+      "score": 0.602767,
+      "margin": 0.59271
+    },
+    {
+      "question": "information aur curvature ki duality kya kehti hai",
+      "expected": "duality",
+      "topic": "duality",
+      "score": 0.735338,
+      "margin": 0.60814
+    },
+    {
+      "question": "does reweighting alter the closed loop sum",
+      "expected": "duality",
+      "topic": "duality",
+      "score": 0.574246,
+      "margin": 0.550278
+    },
+    {
+      "question": "vertex potential and information discrepancy samjhao",
+      "expected": "duality",
+      "topic": "duality",
+      "score": 0.753572,
+      "margin": 0.73409
+    },
+    {
+      "question": "what is retained by the recognition cut",
+      "expected": "recognition",
+      "topic": "recognition",
+      "score": 0.721053,
+      "margin": 0.629886
+    },
+    {
+      "question": "clock free seam ka observer samjhao",
+      "expected": "recognition",
+      "topic": "recognition",
+      "score": 0.855068,
+      "margin": 0.835859
+    },
+    {
+      "question": "projector P Q recognition kernel meaning",
+      "expected": "recognition",
+      "topic": "recognition",
+      "score": 0.819235,
+      "margin": 0.799736
+    },
+    {
+      "question": "morphic algebra kaun se operators compose karti hai",
+      "expected": "algebra",
+      "topic": "algebra",
+      "score": 0.615895,
+      "margin": 0.430185
+    },
+    {
+      "question": "what is certified in morphic algebra",
+      "expected": "algebra",
+      "topic": "algebra",
+      "score": 0.98649,
+      "margin": 0.908099
+    },
+    {
+      "question": "ordered transformations in the algebra manuscript",
+      "expected": "algebra",
+      "topic": "algebra",
+      "score": 0.741485,
+      "margin": 0.700016
+    },
+    {
+      "question": "morphic calculus mein change kaise naapte hain",
+      "expected": "calculus",
+      "topic": "calculus",
+      "score": 0.76785,
+      "margin": 0.592629
+    },
+    {
+      "question": "what scale does the morphic derivative use",
+      "expected": "calculus",
+      "topic": "calculus",
+      "score": 0.810775,
+      "margin": 0.688595
+    },
+    {
+      "question": "how much of the calculus manuscript is verified",
+      "expected": "calculus",
+      "topic": "calculus",
+      "score": 0.336333,
+      "margin": 0.235194
+    },
+    {
+      "question": "weather kal Delhi mein kaisa hoga",
+      "expected": null,
+      "topic": null,
+      "score": 0.271082,
+      "margin": 0.231817
+    },
+    {
+      "question": "give me a paneer recipe",
+      "expected": null,
+      "topic": null,
+      "score": 0.081151,
+      "margin": 0.026409
+    },
+    {
+      "question": "who won the football match",
+      "expected": null,
+      "topic": null,
+      "score": 0.059816,
+      "margin": 0.016065
+    },
+    {
+      "question": "hotel booking for my holiday",
+      "expected": null,
+      "topic": null,
+      "score": 0.0407,
+      "margin": 0.002373
+    },
+    {
+      "question": "which shoe size should I buy",
+      "expected": null,
+      "topic": null,
+      "score": 0.047888,
+      "margin": 0.004272
+    },
+    {
+      "question": "write a wedding invitation",
+      "expected": null,
+      "topic": null,
+      "score": 0.112342,
+      "margin": 0.023364
+    },
+    {
+      "question": "pay my electricity bill",
+      "expected": null,
+      "topic": null,
+      "score": 0.067776,
+      "margin": 0.005297
+    },
+    {
+      "question": "my train ticket refund",
+      "expected": null,
+      "topic": null,
+      "score": 0.077395,
+      "margin": 0.002273
+    },
+    {
+      "question": "chocolate cake baking temperature",
+      "expected": null,
+      "topic": null,
+      "score": 0.105988,
+      "margin": 0.012295
+    },
+    {
+      "question": "find a dentist appointment",
+      "expected": null,
+      "topic": null,
+      "score": 0.255513,
+      "margin": 0.016804
+    },
+    {
+      "question": "why do leaves turn orange in autumn",
+      "expected": null,
+      "topic": null,
+      "score": 0.479543,
+      "margin": 0.458957
+    },
+    {
+      "question": "movie tickets for tonight",
+      "expected": null,
+      "topic": null,
+      "score": 0.12383,
+      "margin": 0.084116
+    }
+  ]
+}
