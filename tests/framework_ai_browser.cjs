@@ -11,12 +11,13 @@ const model = JSON.parse(data("framework-model"));
 const evidence = JSON.parse(data("framework-evidence"));
 assert.deepEqual(model, JSON.parse(fs.readFileSync(path.join(dir, "model.json"))));
 assert.deepEqual(evidence.evaluation, JSON.parse(fs.readFileSync(path.join(dir, "evaluation.json"))));
+assert.deepEqual(evidence.conversation, JSON.parse(fs.readFileSync(path.join(dir, "conversation-evaluation.json"))));
 const runner = vm.createContext({});
 for (const symbol of ["PaniniLab", "RecognitionAI"])
   vm.runInContext(scripts.find((row) => row[2].includes("const " + symbol + " ="))[2], runner);
 const tools = vm.runInContext("({P:PaniniLab,R:RecognitionAI})", runner);
 const app = tools.R.makeAssistant(model, evidence, tools.P.readCatalogue(data("root-text")));
-for (const published of evidence.evaluation.cases) {
+for (const published of [...evidence.evaluation.cases, ...evidence.conversation.cases]) {
   const got = app.route(published.question);
   assert.equal(got.topic, published.topic, published.question);
   assert.ok(Math.abs(got.score - published.score) < 0.000002);

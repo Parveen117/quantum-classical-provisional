@@ -38,12 +38,15 @@ The operator layer is restricted by the input domain of each calculation. In par
 
 On the fixed, project-authored evaluation, the learned router selected the expected topic for **33/33 held-out questions** and declined **12/12 unrelated questions**. These cases were evaluated through the classifier alone. Typed shortcuts do not contribute to the counts. The test set is small, shares the training topics and supplies no independent estimate of general conversational accuracy. [Evaluation cases](evaluation.json) · [Portable model](model.json)
 
+On an additional conversational check written after the weights were frozen, the router recognized **12/22 in-scope questions**, declined the other ten, and declined **8/8 out-of-scope questions**. [Conversational cases and decisions](conversation-evaluation.json)
+
 From a checkout of the calculator, run the following commands. A fresh build retrains the router, checks the pinned catalogue and both Bell targets, evaluates the native response model, and compares the shipped files with the new outputs.
 
 ```bash
 python -m pip install .
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python apps/recognition_framework_ai/build.py --check
 node tests/framework_ai_browser.cjs
+PYTHONPATH=. python apps/recognition_framework_ai/export_model.py recognition-framework-model.zip
 ```
 
 ## Research sources

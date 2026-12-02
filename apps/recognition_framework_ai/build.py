@@ -71,6 +71,7 @@ def build():
         raise ValueError("Training and evaluation splits do not meet the published protocol.")
     fitted = router.train(questions)
     scores = router.evaluate(fitted, heldout)
+    conversation = router.evaluate(fitted, read(HERE / "conversation_check.json"))
     operators = native_experts()
     cards = read(HERE / "cards.json")
     if set(cards) != set(questions):
@@ -88,7 +89,8 @@ def build():
         "curvatureModel": operators["curvature"]["model"], "sourcePins": SOURCES,
     }
     assets = {
-        "MODEL": pack(bundle), "EVIDENCE": pack({"cards": cards, "operators": operators, "evaluation": scores}),
+        "MODEL": pack(bundle),
+        "EVIDENCE": pack({"cards": cards, "operators": operators, "evaluation": scores, "conversation": conversation}),
         "CORPUS": sandhi_space.read_catalogue(None),
         "QUANTUM": (sandhi_space.HERE / "engine.js").read_text(encoding="utf-8"),
         "ASSISTANT": (HERE / "assistant.js").read_text(encoding="utf-8"),
@@ -103,7 +105,8 @@ def build():
         raise ValueError("An embedded resource contains an HTML script terminator.")
     html = pattern.sub(lambda m: assets[m[1]], template)
     return {"index.html": html, "model.json": pack(bundle) + "\n",
-            "evaluation.json": json.dumps(scores, ensure_ascii=False, indent=2) + "\n"}
+            "evaluation.json": json.dumps(scores, ensure_ascii=False, indent=2) + "\n",
+            "conversation-evaluation.json": json.dumps(conversation, ensure_ascii=False, indent=2) + "\n"}
 
 
 if __name__ == "__main__":

@@ -104,10 +104,13 @@
     report.outsideAbstained +
     "/" +
     report.outside +
-    " unrelated prompts declined in the fixed evaluation.";
+    " unrelated prompts declined in the fixed evaluation. On a second check with conversational wording, " +
+    evidence.conversation.correct + "/" + evidence.conversation.inDomain + " supported questions were recognized and " +
+    evidence.conversation.outsideAbstained + "/" + evidence.conversation.outside + " unrelated questions were declined.";
   for (const [id, data] of [
     ["download", model],
     ["evaluation", report],
+    ["spoken", evidence.conversation],
   ])
     get(id).href = URL.createObjectURL(new Blob([JSON.stringify(data) + "\n"], { type: "application/json" }));
   exchanges.push({ q: "path 1,2 vs 3", example: true });
