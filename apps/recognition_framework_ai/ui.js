@@ -9,7 +9,7 @@
     PaniniLab.readCatalogue(get("root-text").textContent),
   );
   const exchanges = [];
-  let memory = {};
+  const session = app.createSession();
   function node(tag, text, cls) {
     const el = document.createElement(tag);
     if (text !== undefined) el.textContent = text;
@@ -29,8 +29,7 @@
     item.append(node("p", (isExample ? "Example · " : "") + q, "prompt"));
     const box = node("div", undefined, "answer");
     try {
-      const out = app.reply(q, memory, lang);
-      memory = out.memory;
+      const out = session.ask(q, lang);
       box.append(node("h3", out.title), node("p", out.text));
       if (out.detail) box.append(node("p", out.detail, "fine"));
       if (out.source) {
@@ -43,7 +42,7 @@
         box.append(meta);
       }
     } catch (error) {
-      memory = {};
+      session.clear();
       box.append(node("h3", "Verification stopped"), node("p", error.message));
     }
     item.append(box);
@@ -59,7 +58,7 @@
   }
   function reset() {
     exchanges.length = 0;
-    memory = {};
+    session.clear();
     get("conversation").replaceChildren();
   }
   get("ask-form").addEventListener("submit", (evt) => {
@@ -71,7 +70,7 @@
     get("question").focus();
   });
   get("language").addEventListener("change", () => {
-    memory = {};
+    session.clear();
     get("conversation").replaceChildren();
     for (const ex of exchanges) draw(ex.q, ex.example);
     get("conversation").scrollTop = get("conversation").scrollHeight;
@@ -85,6 +84,7 @@
     "Morphic calculus kya hai?",
     "sutra 6.1.77",
     "path 1,2 vs 3",
+    "loop 4,-1,2 | 3,0,5",
   ]) {
     const button = node("button", q);
     button.type = "button";
@@ -104,13 +104,28 @@
     report.outsideAbstained +
     "/" +
     report.outside +
-    " unrelated prompts declined in the fixed evaluation. On a second check with conversational wording, " +
-    evidence.conversation.correct + "/" + evidence.conversation.inDomain + " supported questions were recognized and " +
-    evidence.conversation.outsideAbstained + "/" + evidence.conversation.outside + " unrelated questions were declined.";
+    " unrelated prompts declined in the fixed evaluation. On the earlier conversational set, " +
+    evidence.conversation.correct +
+    "/" +
+    evidence.conversation.inDomain +
+    " supported questions were recognized and " +
+    evidence.conversation.outsideAbstained +
+    "/" +
+    evidence.conversation.outside +
+    " unrelated questions were declined. On the new pilot set, " +
+    evidence.pilot.correct +
+    "/" +
+    evidence.pilot.inDomain +
+    " topics were correct and " +
+    evidence.pilot.outsideAbstained +
+    "/" +
+    evidence.pilot.outside +
+    " outside questions were declined. All three sets were authored by the project.";
   for (const [id, data] of [
     ["download", model],
     ["evaluation", report],
     ["spoken", evidence.conversation],
+    ["pilot", evidence.pilot],
   ])
     get(id).href = URL.createObjectURL(new Blob([JSON.stringify(data) + "\n"], { type: "application/json" }));
   exchanges.push({ q: "path 1,2 vs 3", example: true });

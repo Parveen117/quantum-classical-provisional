@@ -15,7 +15,7 @@ phases and model-ledger certification. Start with the single
 
 [Pāṇini Quantum AI](spaces/panini-quantum-ai/README.md) runs the trained sandhi classifier, reversible vowel circuits and a searchable 3,983-record sūtra index in the browser. The [standalone app](spaces/panini-quantum-ai/index.html) also runs offline after download.
 
-[Recognition Framework AI](spaces/recognition-framework-ai/README.md) answers English and Hinglish questions using a newly trained topic router, typed calculations and pinned research sources. Try a morphic path comparison, ask for a Bell pair, or follow a sandhi result with “iska ulta?”. [Offline assistant](spaces/recognition-framework-ai/index.html) · [Model weights](spaces/recognition-framework-ai/model.json)
+[Recognition Framework AI](spaces/recognition-framework-ai/README.md) is a bilingual research assistant for Pāṇini, morphic mathematics and simulated quantum circuits. Its embeddable local SDK and browser app return cited explanations, structured calculations and follow-up questions for missing inputs. [Offline assistant](spaces/recognition-framework-ai/index.html) · [JavaScript SDK](spaces/recognition-framework-ai/recognition.mjs) · [Pilot evaluation](spaces/recognition-framework-ai/pilot-evaluation.json)
 
 [Run the v1.2.0 examples in Google Colab](https://colab.research.google.com/github/Parveen117/quantum-classical-provisional/blob/master/examples/nrqc_quickstart.ipynb) to explore phase estimation, vowel sandhi and parity decoding. The [two-page reproduction note](docs/publication/record_phase_note.pdf) explains the twelve-bit evidence. The [hardware replication plan](docs/publication/parity_replication_plan.md) specifies how to score a future parity-decoding run.
 

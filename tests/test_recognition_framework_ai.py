@@ -34,7 +34,12 @@ def test_portable_model_matches_frozen_results(tmp_path):
     with ZipFile(dest) as archive:
         assert json.loads(archive.read("conversation-evaluation.json")) == spoken
         assert archive.read("model.json") == (ROOT / "spaces/recognition-framework-ai/model.json").read_bytes()
+        assert archive.read("recognition.mjs") == (ROOT / "spaces/recognition-framework-ai/recognition.mjs").read_bytes()
+        pilot = json.loads(archive.read("pilot-evaluation.json"))
         weights = json.loads(archive.read("model.json"))["router"]
+        assert (weights["supportedTrainingCount"], weights["outsideTrainingCount"]) == (264, 44)
         assert predict(weights, "Bell pair ke gates kaun se hain")["topic"] == "bell"
-    assert (spoken["inDomain"], spoken["correct"], spoken["inDomainAbstained"]) == (22, 12, 10)
+    assert (spoken["inDomain"], spoken["correct"], spoken["inDomainAbstained"]) == (22, 22, 0)
     assert (spoken["outside"], spoken["outsideAbstained"]) == (8, 8)
+    assert (pilot["inDomain"], pilot["correct"], pilot["inDomainAbstained"]) == (44, 38, 3)
+    assert (pilot["outside"], pilot["outsideAbstained"]) == (22, 20)
