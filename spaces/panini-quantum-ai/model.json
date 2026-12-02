@@ -1,0 +1,18 @@
+{
+  "schema": "native-learning-model-v1",
+  "architecture": "four-qubit-parity-five-ry-v1",
+  "phase_steps": [
+    32,
+    0,
+    0,
+    32,
+    0
+  ],
+  "phase_unit": "pi/32",
+  "feature_view": "xor_bits",
+  "training_sha256": "0f48a1191fe2aa5d980ef7f25e0c67893e52ddd3a9720381ace43bdb8bb581d4",
+  "execution": "EXACT_CLASSICAL_SIMULATION",
+  "hardware_authorized": false,
+  "proof_status": "NOT_A_MATHEMATICAL_PROOF",
+  "fingerprint": "b9bb5d22186375ea51da4a454bc4812da10b8fe43e583413ea15fd27dc5d041c"
+}

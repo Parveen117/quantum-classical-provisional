@@ -1,0 +1,5097 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Pāṇini Quantum AI</title>
+    <style>:root {
+  --paper: #f6f4ee;
+  --card: #fffefb;
+  --ink: #172d2b;
+  --muted: #526763;
+  --teal: #07574d;
+  --dark: #103e39;
+  --leaf: #cfe681;
+  --line: #d3dad1;
+  --serif: "Baskervville", "Iowan Old Style", Georgia, serif;
+  --sans: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --deva: "Noto Serif Devanagari", "Nirmala UI", Mangal, serif;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.5 var(--sans);
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input {
+  font: inherit;
+}
+a {
+  color: var(--teal);
+  text-underline-offset: 0.19em;
+}
+button,
+a,
+input {
+  touch-action: manipulation;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #b85e28;
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(1060px, calc(100% - 48px));
+  margin: 0 auto;
+}
+.mast {
+  border-bottom: 1px solid var(--line);
+}
+.mast-inner {
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand {
+  color: var(--ink);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 17px;
+}
+.mark {
+  background: var(--dark);
+  color: var(--leaf);
+  font: 25px/1 var(--deva);
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-content: center;
+  padding-top: 5px;
+  border-radius: 8px;
+}
+.source,
+.text-link {
+  font-size: 14px;
+  font-weight: 650;
+}
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  padding: 0.6rem;
+  background: white;
+  z-index: 5;
+}
+.skip:focus {
+  top: 8px;
+}
+.intro {
+  padding: 42px 0 25px;
+}
+.intro h1 {
+  font: 500 clamp(42px, 6vw, 72px) / 1.04 var(--serif);
+  letter-spacing: -0.057em;
+  margin: 0 0 12px;
+}
+.intro p {
+  color: var(--muted);
+  max-width: 710px;
+  margin: 0;
+  font-size: 17px;
+}
+.tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #b9c6bd;
+  margin-bottom: 23px;
+}
+.tabs a {
+  padding: 9px 2px 11px;
+  text-decoration: none;
+  font-weight: 650;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  line-height: 1.2;
+}
+.tabs a[aria-current="page"] {
+  color: var(--teal);
+  border-bottom-color: var(--teal);
+}
+.pair-grid,
+.evidence-grid {
+  display: grid;
+  gap: 16px;
+}
+.pair-grid {
+  grid-template-columns: 1fr 1.12fr;
+}
+.evidence-grid {
+  grid-template-columns: 1fr 1.12fr;
+  margin-top: 16px;
+}
+.card,
+.result {
+  border-radius: 16px;
+  padding: 25px 28px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+h2 {
+  font: 550 27px/1.18 var(--serif);
+  letter-spacing: -0.037em;
+  margin: 0 0 0.45rem;
+}
+.hint,
+.diagram-caption {
+  color: var(--muted);
+  margin: 0.2rem 0 0.85rem;
+  font-size: 14px;
+}
+.eyelabel,
+legend,
+.index-card label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.eyelabel {
+  margin-bottom: 8px;
+}
+.accent {
+  color: var(--teal);
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 16px 0 0;
+  min-width: 0;
+}
+legend {
+  margin: 0 0 7px;
+  color: var(--muted);
+  padding: 0;
+}
+.choices {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.choice {
+  position: relative;
+  min-width: 47px;
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.choice span {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  min-height: 43px;
+  padding: 7px 12px 5px;
+  border: 1px solid #c4cfc4;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #f8f8f2;
+}
+.choice b {
+  font: 500 22px/1.2 var(--deva);
+}
+.choice small {
+  font: italic 16px var(--serif);
+}
+.choice input:checked + span {
+  background: var(--dark);
+  border-color: var(--dark);
+  color: white;
+}
+.choice input:focus-visible + span {
+  outline: 3px solid #b85e28;
+  outline-offset: 2px;
+}
+.choice:hover span {
+  border-color: var(--teal);
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: var(--dark);
+  color: #f7fcf3;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+.result .eyelabel {
+  color: #c2d9cd;
+}
+.big-deva {
+  font: 500 clamp(68px, 8vw, 102px) / 1.32 var(--deva);
+  color: var(--leaf);
+  margin: 4px 0 -2px;
+}
+.formula {
+  font: 500 24px/1.2 var(--serif);
+  letter-spacing: 0.02em;
+}
+.result-note {
+  margin-top: 15px;
+  border-top: 1px solid #527369;
+  padding-top: 10px;
+  width: 100%;
+  color: #e0eae1;
+  font-size: 14px;
+}
+.sutra {
+  font: 500 25px/1.65 var(--deva);
+  margin: 9px 0;
+}
+.proof {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0.5rem 0 10px;
+}
+.diagram {
+  width: 100%;
+  margin-top: 10px;
+}
+.diagram svg {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+}
+.diagram-caption {
+  font-size: 13px;
+  margin: 0.45rem 0 0;
+}
+.big-number {
+  font: 500 clamp(48px, 6vw, 70px) / 1.1 var(--serif);
+  color: var(--leaf);
+  margin: 9px 0;
+}
+.candidates {
+  margin-top: 16px;
+}
+.origins {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.origins li {
+  padding: 12px 14px;
+  background: #eef3e8;
+  border-radius: 7px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.origins strong {
+  font-size: 20px;
+}
+.origins span {
+  font-size: 14px;
+  color: var(--muted);
+}
+details summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--teal);
+}
+.methods {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding: 16px 1px 0;
+}
+.methods p {
+  max-width: 810px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.methods summary {
+  font-size: 15px;
+}
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 22px 0 18px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.scroll-table {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 14px;
+}
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  padding: 7px;
+}
+.index-card label {
+  display: block;
+  margin: 20px 0 5px;
+}
+.index-card input {
+  padding: 10px 12px;
+  border: 1px solid #82978b;
+  border-radius: 7px;
+  width: min(100%, 550px);
+  background: white;
+  color: var(--ink);
+}
+.index-card .hint {
+  margin: 10px 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: 74px 1fr auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.entry strong {
+  color: var(--teal);
+  font-variant-numeric: tabular-nums;
+}
+.entry .reading {
+  font: 20px/1.6 var(--deva);
+  overflow-wrap: anywhere;
+}
+.entry a,
+.pager {
+  font-size: 13px;
+}
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.pager button {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 10px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.index-card {
+  min-height: 260px;
+}
+#error,
+noscript {
+  display: block;
+  color: #843611;
+  background: #fff1da;
+  padding: 12px;
+}
+#error[hidden] {
+  display: none;
+}
+@media (max-width: 680px) {
+  .wrap {
+    width: calc(100% - 30px);
+  }
+  .mast-inner {
+    height: 55px;
+  }
+  .source {
+    font-size: 12px;
+  }
+  .intro {
+    padding: 27px 0 18px;
+  }
+  .intro p {
+    font-size: 15px;
+  }
+  .tabs {
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .tabs a {
+    font-size: 14px;
+  }
+  .pair-grid,
+  .evidence-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .evidence-grid,
+  .candidates {
+    margin-top: 10px;
+  }
+  .card,
+  .result {
+    padding: 19px 18px;
+  }
+  .big-deva {
+    font-size: 65px;
+  }
+  .result {
+    min-height: 175px;
+  }
+  .result-note {
+    margin-top: 10px;
+  }
+  .origins {
+    grid-template-columns: 1fr;
+  }
+  .entry {
+    grid-template-columns: 57px 1fr;
+  }
+  .entry a {
+    grid-column: 2;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  .methods {
+    margin-top: 16px;
+  }
+}
+@media (max-width: 345px) {
+  .tabs {
+    gap: 9px;
+  }
+  .tabs a {
+    font-size: 13px;
+  }
+  .choice span {
+    padding: 5px 8px;
+  }
+  .source {
+    font-size: 11px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to lab</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="#join">
+          <span class="mark" lang="sa" aria-hidden="true">अ</span>
+          Pāṇini Quantum AI
+        </a>
+        <a
+          class="source"
+          href="https://github.com/Parveen117/quantum-classical-provisional"
+          target="_blank"
+          rel="noopener"
+        >
+          Calculator source
+        </a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div class="intro">
+        <h1>Sanskrit sound lab</h1>
+        <p>
+          See which sandhi rule a trained quantum circuit predicts, work backwards from a sound, or look up
+          Pāṇini’s text.
+        </p>
+      </div>
+      <nav class="tabs" aria-label="Lab tools">
+        <a href="#join" aria-current="page">Join sounds</a>
+        <a href="#reverse">Find source pairs</a>
+        <a href="#sutras">Sūtra index</a>
+      </nav>
+      <noscript>
+        This interactive lab needs JavaScript. The catalogue and the circuit descriptions are linked below.
+      </noscript>
+      <p id="error" role="alert" hidden></p>
+      <section id="panel-join" aria-label="Join sounds">
+        <div class="pair-grid">
+          <div class="card input-card">
+            <h2>Choose two vowels</h2>
+            <p class="hint">Pick one sound from each row.</p>
+            <fieldset>
+              <legend>Left vowel</legend>
+              <div id="left-choices" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Right vowel</legend>
+              <div id="right-choices" class="choices"></div>
+            </fieldset>
+          </div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <div class="eyelabel">Joined sound</div>
+            <div class="big-deva" id="join-deva" lang="sa"></div>
+            <div id="join-formula" class="formula"></div>
+            <div class="result-note" id="join-explanation"></div>
+          </div>
+        </div>
+        <div class="evidence-grid">
+          <article class="card">
+            <div class="eyelabel accent">Model prediction</div>
+            <h2 id="prediction-name"></h2>
+            <p class="sutra" id="prediction-text" lang="sa"></p>
+            <p id="prediction-check" class="proof"></p>
+            <a id="join-rule-link" class="text-link" href="#sutras">Read the sūtra →</a>
+          </article>
+          <article class="card">
+            <div class="eyelabel accent">Reversible grammar circuit</div>
+            <h2>How the join is checked</h2>
+            <div id="diagram" class="diagram"></div>
+            <p class="diagram-caption">
+              Four input wires retain the vowels. Three output wires encode the joined sound.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="panel-reverse" aria-label="Find source pairs" hidden>
+        <div class="pair-grid">
+          <div class="card input-card">
+            <h2>Start with a joined sound</h2>
+            <p class="hint">Several original vowel pairs can produce the same sound.</p>
+            <fieldset>
+              <legend>Written sound</legend>
+              <div id="surface-choices" class="choices surfaces"></div>
+            </fieldset>
+          </div>
+          <div class="result reverse-result" aria-live="polite" aria-atomic="true">
+            <div class="eyelabel">Chance of measuring a valid pair</div>
+            <div class="big-number" id="reverse-rate"></div>
+            <div class="formula" id="reverse-ratio"></div>
+            <div class="result-note" id="reverse-baseline"></div>
+          </div>
+        </div>
+        <article class="card candidates">
+          <h2>Possible origins</h2>
+          <p id="origins-description" class="hint"></p>
+          <ul id="origins" class="origins"></ul>
+          <details>
+            <summary>All 16 circuit outcomes</summary>
+            <div class="scroll-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source pair</th>
+                    <th>Forms the sound</th>
+                    <th>Probability</th>
+                  </tr>
+                </thead>
+                <tbody id="all-origins"></tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section id="panel-sutras" aria-label="Sūtra index" hidden>
+        <div class="card index-card">
+          <h2>Search the sūtrapāṭha</h2>
+          <label for="sutra-query">Sūtra number or Sanskrit text</label>
+          <input
+            id="sutra-query"
+            type="search"
+            placeholder="6.1.77 · ६.१.१०१ · गुणः"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p id="record-count" class="hint" role="status"></p>
+          <div id="entries"></div>
+          <div class="pager">
+            <button id="previous" type="button">← Previous</button>
+            <span id="page-info"></span>
+            <button id="next" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+      <details class="methods">
+        <summary>What is trained, simulated and verified?</summary>
+        <p>
+          We trained a four-qubit classifier on the rule labels for
+          <i>i+i, i+u, u+i, u+u</i>
+          using the calculator’s native phase trainer. The model receives only the two vowel families. The
+          other 12 pairs change vowel length and reuse those four family combinations. A simple classical XOR
+          rule also solves this task. The independent seven-qubit circuit computes the joined sound. The
+          browser simulates the gates and checks its probabilities against the native calculator’s exact
+          results.
+        </p>
+        <p id="training-record"></p>
+        <p>
+          <a id="download-model" download="panini-sandhi-model.json">Download the trained model (JSON)</a>
+        </p>
+        <p>
+          Reverse search runs one Grover iteration over 16 possible pairs. The displayed chance is an ideal
+          circuit probability. These two rules cover unaccented continuous speech within
+          <i>i, ī, u, ū</i>
+          . The index provides 3,983 numbered root-text records from the pinned electronic witness. The model
+          executes the two rule applications shown here.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/native_relational_qc/learning/xor_bits_model.json"
+            target="_blank"
+            rel="noopener"
+          >
+            Earlier parity checkpoint
+          </a>
+          ·
+          <a
+            href="https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/native_relational_qc/panini_sandhi.py"
+            target="_blank"
+            rel="noopener"
+          >
+            Native circuits
+          </a>
+          ·
+          <a
+            href="https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/research/panini_grammar/SOURCES.md"
+            target="_blank"
+            rel="noopener"
+          >
+            Edition and attribution
+          </a>
+        </p>
+      </details>
+      <footer>
+        <span>Text witness · Nīleśh Bodas / ashtadhyayi.com</span>
+        <span>Classical simulation · runs on your device</span>
+      </footer>
+    </main>
+    <script id="native-programs" type="application/json">{"vowels":["i","ī","u","ū"],"scripts":{"i":"इ","ī":"ई","u":"उ","ū":"ऊ","vi":"वि","vī":"वी","yu":"यु","yū":"यू"},"surfaceCodes":{"ī":0,"ū":2,"vi":4,"vī":5,"yu":6,"yū":7},"model":{"checkpoint":{"schema":"native-learning-model-v1","architecture":"four-qubit-parity-five-ry-v1","phase_steps":[32,0,0,32,0],"phase_unit":"pi/32","feature_view":"xor_bits","training_sha256":"0f48a1191fe2aa5d980ef7f25e0c67893e52ddd3a9720381ace43bdb8bb581d4","execution":"EXACT_CLASSICAL_SIMULATION","hardware_authorized":false,"proof_status":"NOT_A_MATHEMATICAL_PROOF","fingerprint":"b9bb5d22186375ea51da4a454bc4812da10b8fe43e583413ea15fd27dc5d041c"},"classifiers":{"00":{"gates":[["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",3],["h",3],["p2",3],["h",3],["s",3],["cx",0,2],["cx",1,2],["cx",2,3]],"pOne":0},"01":{"gates":[["sdg",1],["h",1],["p2",1],["h",1],["s",1],["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",3],["h",3],["p2",3],["h",3],["s",3],["cx",0,2],["cx",1,2],["cx",2,3]],"pOne":1},"10":{"gates":[["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",3],["h",3],["p2",3],["h",3],["s",3],["cx",0,2],["cx",1,2],["cx",2,3]],"pOne":1},"11":{"gates":[["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",1],["h",1],["p2",1],["h",1],["s",1],["sdg",0],["h",0],["p2",0],["h",0],["s",0],["sdg",3],["h",3],["p2",3],["h",3],["s",3],["cx",0,2],["cx",1,2],["cx",2,3]],"pOne":0}},"training":{"pairs":[["i","i","6.1.101"],["i","u","6.1.77"],["u","i","6.1.77"],["u","u","6.1.101"]],"brierLoss":"0.00000000000","seeds":[17,41,73],"circuitExecutions":712,"baselineFingerprint":"5dd9b305a387170b6246633d21352f0c4dee4087b3b6c46ae4d09c65d95f6f03","samePhasesAsBaseline":true}},"join":{"gates":[["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6]],"reference":[{"source_pair":["i","i"],"surface":"ī","rule":"6.1.101"},{"source_pair":["i","ī"],"surface":"ī","rule":"6.1.101"},{"source_pair":["i","u"],"surface":"yu","rule":"6.1.77"},{"source_pair":["i","ū"],"surface":"yū","rule":"6.1.77"},{"source_pair":["ī","i"],"surface":"ī","rule":"6.1.101"},{"source_pair":["ī","ī"],"surface":"ī","rule":"6.1.101"},{"source_pair":["ī","u"],"surface":"yu","rule":"6.1.77"},{"source_pair":["ī","ū"],"surface":"yū","rule":"6.1.77"},{"source_pair":["u","i"],"surface":"vi","rule":"6.1.77"},{"source_pair":["u","ī"],"surface":"vī","rule":"6.1.77"},{"source_pair":["u","u"],"surface":"ū","rule":"6.1.101"},{"source_pair":["u","ū"],"surface":"ū","rule":"6.1.101"},{"source_pair":["ū","i"],"surface":"vi","rule":"6.1.77"},{"source_pair":["ū","ī"],"surface":"vī","rule":"6.1.77"},{"source_pair":["ū","u"],"surface":"ū","rule":"6.1.101"},{"source_pair":["ū","ū"],"surface":"ū","rule":"6.1.101"}]},"searches":{"ī":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["x",4],["x",5],["x",6],["h",6],["ccx",4,5,6],["h",6],["x",4],["x",5],["x",6],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["1/4","1/4","0","0","1/4","1/4","0","0","0","0","0","0","0","0","0","0"],"matchingProbability":"1"},"ū":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["x",4],["x",6],["h",6],["ccx",4,5,6],["h",6],["x",4],["x",6],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["0","0","0","0","0","0","0","0","0","0","1/4","1/4","0","0","1/4","1/4"],"matchingProbability":"1"},"vi":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["x",4],["x",5],["h",6],["ccx",4,5,6],["h",6],["x",4],["x",5],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","25/64","1/64","1/64","1/64","25/64","1/64","1/64","1/64"],"matchingProbability":"25/32"},"vī":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["x",5],["h",6],["ccx",4,5,6],["h",6],["x",5],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","25/64","1/64","1/64","1/64","25/64","1/64","1/64"],"matchingProbability":"25/32"},"yu":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["x",4],["h",6],["ccx",4,5,6],["h",6],["x",4],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["1/64","1/64","25/64","1/64","1/64","1/64","25/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64"],"matchingProbability":"25/32"},"yū":{"gates":[["h",0],["h",1],["h",2],["h",3],["ccx",0,1,4],["ccx",0,3,4],["cx",1,5],["cx",1,6],["cx",3,6],["h",6],["ccx",4,5,6],["h",6],["cx",3,6],["cx",1,6],["cx",1,5],["ccx",0,3,4],["ccx",0,1,4],["h",0],["x",0],["h",1],["x",1],["h",2],["x",2],["h",3],["x",3],["ccx",0,1,4],["h",3],["ccx",4,2,3],["h",3],["ccx",0,1,4],["x",0],["h",0],["x",1],["h",1],["x",2],["h",2],["x",3],["h",3]],"probabilities":["1/64","1/64","1/64","25/64","1/64","1/64","1/64","25/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64","1/64"],"matchingProbability":"25/32"}}}</script>
+    <script id="sutra-data" type="text/plain">sutra_id	source_record	sanskrit
+1.1.1	11001	वृद्धिरादैच्
+1.1.2	11002	अदेङ् गुणः
+1.1.3	11003	इको गुणवृद्धी
+1.1.4	11004	न धातुलोप आर्धधातुके
+1.1.5	11005	क्ङिति च
+1.1.6	11006	दीधीवेवीटाम्
+1.1.7	11007	हलोऽनन्तराः संयोगः
+1.1.8	11008	मुखनासिकावचनोऽनुनासिकः
+1.1.9	11009	तुल्यास्यप्रयत्नं सवर्णम्
+1.1.10	11010	नाज्झलौ
+1.1.11	11011	ईदूदेद्द्विवचनं प्रगृह्यम्
+1.1.12	11012	अदसो मात्
+1.1.13	11013	शे
+1.1.14	11014	निपात एकाजनाङ्
+1.1.15	11015	ओत्
+1.1.16	11016	सम्बुद्धौ शाकल्यस्येतावनार्षे
+1.1.17	11017	उञः
+1.1.18	11018	ऊँ
+1.1.19	11019	ईदूतौ च सप्तम्यर्थे
+1.1.20	11020	दाधा घ्वदाप्
+1.1.21	11021	आद्यन्तवदेकस्मिन्
+1.1.22	11022	तरप्तमपौ घः
+1.1.23	11023	बहुगणवतुडति संख्या
+1.1.24	11024	ष्णान्ता षट्
+1.1.25	11025	डति च
+1.1.26	11026	क्तक्तवतू निष्ठा
+1.1.27	11027	सर्वादीनि सर्वनामानि
+1.1.28	11028	विभाषा दिक्समासे बहुव्रीहौ
+1.1.29	11029	न बहुव्रीहौ
+1.1.30	11030	तृतीयासमासे
+1.1.31	11031	द्वन्द्वे च
+1.1.32	11032	विभाषा जसि
+1.1.33	11033	प्रथमचरमतयाल्पार्धकतिपयनेमाश्च
+1.1.34	11034	पूर्वपरावरदक्षिणोत्तरापराधराणि व्यवस्थायामसंज्ञायाम्
+1.1.35	11035	स्वमज्ञातिधनाख्यायाम्
+1.1.36	11036	अन्तरं बहिर्योगोपसंव्यानयोः
+1.1.37	11037	स्वरादिनिपातमव्ययम्
+1.1.38	11038	तद्धितश्चासर्वविभक्तिः
+1.1.39	11039	कृन्मेजन्तः
+1.1.40	11040	क्त्वातोसुन्कसुनः
+1.1.41	11041	अव्ययीभावश्च
+1.1.42	11042	शि सर्वनामस्थानम्
+1.1.43	11043	सुडनपुंसकस्य
+1.1.44	11044	न वेति विभाषा
+1.1.45	11045	इग्यणः सम्प्रसारणम्
+1.1.46	11046	आद्यन्तौ टकितौ
+1.1.47	11047	मिदचोऽन्त्यात्परः
+1.1.48	11048	एच इग्घ्रस्वादेशे
+1.1.49	11049	षष्ठी स्थानेयोगा
+1.1.50	11050	स्थानेऽन्तरतमः
+1.1.51	11051	उरण् रपरः
+1.1.52	11052	अलोऽन्त्यस्य
+1.1.53	11053	ङिच्च
+1.1.54	11054	आदेः परस्य
+1.1.55	11055	अनेकाल्शित्सर्वस्य
+1.1.56	11056	स्थानिवदादेशोऽनल्विधौ
+1.1.57	11057	अचः परस्मिन् पूर्वविधौ
+1.1.58	11058	न पदान्तद्विर्वचनवरेयलोपस्वरसवर्णानुस्वारदीर्घजश्चर्विधिषु
+1.1.59	11059	द्विर्वचनेऽचि
+1.1.60	11060	अदर्शनं लोपः
+1.1.61	11061	प्रत्ययस्य लुक्श्लुलुपः
+1.1.62	11062	प्रत्ययलोपे प्रत्ययलक्षणम्
+1.1.63	11063	न लुमताङ्गस्य
+1.1.64	11064	अचोऽन्त्यादि टि
+1.1.65	11065	अलोऽन्त्यात् पूर्व उपधा
+1.1.66	11066	तस्मिन्निति निर्दिष्टे पूर्वस्य
+1.1.67	11067	तस्मादित्युत्तरस्य
+1.1.68	11068	स्वं रूपं शब्दस्याशब्दसंज्ञा
+1.1.69	11069	अणुदित् सवर्णस्य चाप्रत्ययः
+1.1.70	11070	तपरस्तत्कालस्य
+1.1.71	11071	आदिरन्त्येन सहेता
+1.1.72	11072	येन विधिस्तदन्तस्य
+1.1.73	11073	वृद्धिर्यस्याचामादिस्तद् वृद्धम्
+1.1.74	11074	त्यदादीनि च
+1.1.75	11075	एङ् प्राचां देशे
+1.2.1	12001	गाङ्कुटादिभ्योऽञ्णिन्ङित्
+1.2.2	12002	विज इट्
+1.2.3	12003	विभाषोर्णोः
+1.2.4	12004	सार्वधातुकमपित्
+1.2.5	12005	असंयोगाल्लिट् कित्
+1.2.6	12006	इन्धिभवतिभ्यां च
+1.2.7	12007	मृडमृदगुधकुषक्लिशवदवसः क्त्वा
+1.2.8	12008	रुदविदमुषग्रहिस्वपिप्रच्छः सँश्च
+1.2.9	12009	इको झल्
+1.2.10	12010	हलन्ताच्च
+1.2.11	12011	लिङ्सिचावात्मनेपदेषु
+1.2.12	12012	उश्च
+1.2.13	12013	वा गमः
+1.2.14	12014	हनः सिच्
+1.2.15	12015	यमो गन्धने
+1.2.16	12016	विभाषोपयमने
+1.2.17	12017	स्था घ्वोरिच्च
+1.2.18	12018	न क्त्वा सेट्
+1.2.19	12019	निष्ठा शीङ्स्विदिमिदिक्ष्विदिधृषः
+1.2.20	12020	मृषस्तितिक्षायाम्
+1.2.21	12021	उदुपधाद्भावादिकर्मणोरन्यतरस्याम्
+1.2.22	12022	पूङः क्त्वा च
+1.2.23	12023	नोपधात्थफान्ताद्वा
+1.2.24	12024	वञ्चिलुञ्च्यृतश्च
+1.2.25	12025	तृषिमृषिकृशेः काश्यपस्य
+1.2.26	12026	रलो व्युपधाद्धलादेः संश्च
+1.2.27	12027	ऊकालोऽज्झ्रस्वदीर्घप्लुतः
+1.2.28	12028	अचश्च
+1.2.29	12029	उच्चैरुदात्तः
+1.2.30	12030	नीचैरनुदात्तः
+1.2.31	12031	समाहारः स्वरितः
+1.2.32	12032	तस्यादित उदात्तमर्धह्रस्वम्
+1.2.33	12033	एकश्रुति दूरात् सम्बुद्धौ
+1.2.34	12034	यज्ञकर्मण्यजपन्यूङ्खसामसु
+1.2.35	12035	उच्चैस्तरां वा वषट्कारः
+1.2.36	12036	विभाषा छन्दसि
+1.2.37	12037	न सुब्रह्मण्यायां स्वरितस्य तूदात्तः
+1.2.38	12038	देवब्रह्मणोरनुदात्तः
+1.2.39	12039	स्वरितात् संहितायामनुदात्तानाम्
+1.2.40	12040	उदात्तस्वरितपरस्य सन्नतरः
+1.2.41	12041	अपृक्त एकाल् प्रत्ययः
+1.2.42	12042	तत्पुरुषः समानाधिकरणः कर्मधारयः
+1.2.43	12043	प्रथमानिर्दिष्टं समास उपसर्जनम्
+1.2.44	12044	एकविभक्ति चापूर्वनिपाते
+1.2.45	12045	अर्थवदधातुरप्रत्ययः प्रातिपदिकम्
+1.2.46	12046	कृत्तद्धितसमासाश्च
+1.2.47	12047	ह्रस्वो नपुंसके प्रातिपदिकस्य
+1.2.48	12048	गोस्त्रियोरुपसर्जनस्य
+1.2.49	12049	लुक् तद्धितलुकि
+1.2.50	12050	इद्गोण्याः
+1.2.51	12051	लुपि युक्तवद्व्यक्तिवचने
+1.2.52	12052	विशेषणानां चाजातेः
+1.2.53	12053	तदशिष्यं संज्ञाप्रमाणत्वात्
+1.2.54	12054	लुब्योगाप्रख्यानात्
+1.2.55	12055	योगप्रमाणे च तदभावेऽदर्शनं स्यात्
+1.2.56	12056	प्रधानप्रत्ययार्थवचनमर्थस्यान्यप्रमाणत्वात्
+1.2.57	12057	कालोपसर्जने च तुल्यम्
+1.2.58	12058	जात्याख्यायामेकस्मिन् बहुवचनमन्यतरस्याम्
+1.2.59	12059	अस्मदो द्वयोश्च
+1.2.60	12060	फल्गुनीप्रोष्ठपदानां च नक्षत्रे
+1.2.61	12061	छन्दसि पुनर्वस्वोरेकवचनम्
+1.2.62	12062	विशाखयोश्च
+1.2.63	12063	तिष्यपुनर्वस्वोर्नक्षत्रद्वन्द्वे बहुवचनस्य द्विवचनं नित्यम्
+1.2.64	12064	सरूपाणामेकशेष एकविभक्तौ
+1.2.65	12065	वृद्धो यूना तल्लक्षणश्चेदेव विशेषः
+1.2.66	12066	स्त्री पुंवच्च
+1.2.67	12067	पुमान् स्त्रिया
+1.2.68	12068	भ्रातृपुत्रौ स्वसृदुहितृभ्याम्
+1.2.69	12069	नपुंसकमनपुंसकेनैकवच्चास्यान्यतरस्याम्
+1.2.70	12070	पिता मात्रा
+1.2.71	12071	श्वशुरः श्वश्र्वा
+1.2.72	12072	त्यदादीनि सर्वैर्नित्यम्
+1.2.73	12073	ग्राम्यपशुसंघेष्वतरुणेषु स्त्री
+1.3.1	13001	भूवादयो धातवः
+1.3.2	13002	उपदेशेऽजनुनासिक इत्
+1.3.3	13003	हलन्त्यम्
+1.3.4	13004	न विभक्तौ तुस्माः
+1.3.5	13005	आदिर्ञिटुडवः
+1.3.6	13006	षः प्रत्ययस्य
+1.3.7	13007	चुटू
+1.3.8	13008	लशक्वतद्धिते
+1.3.9	13009	तस्य लोपः
+1.3.10	13010	यथासंख्यमनुदेशः समानाम्
+1.3.11	13011	स्वरितेनाधिकारः
+1.3.12	13012	अनुदात्तङित आत्मनेपदम्
+1.3.13	13013	भावकर्मणोः
+1.3.14	13014	कर्तरि कर्मव्यतिहारे
+1.3.15	13015	न गतिहिंसार्थेभ्यः
+1.3.16	13016	इतरेतरान्योन्योपपदाच्च
+1.3.17	13017	नेर्विशः
+1.3.18	13018	परिव्यवेभ्यः क्रियः
+1.3.19	13019	विपराभ्यां जेः
+1.3.20	13020	आङो दोऽनास्यविहरणे
+1.3.21	13021	क्रीडोऽनुसम्परिभ्यश्च
+1.3.22	13022	समवप्रविभ्यः स्थः
+1.3.23	13023	प्रकाशनस्थेयाख्ययोश्च
+1.3.24	13024	उदोऽनूर्ध्वकर्मणि
+1.3.25	13025	उपान्मन्त्रकरणे
+1.3.26	13026	अकर्मकाच्च
+1.3.27	13027	उद्विभ्यां तपः
+1.3.28	13028	आङो यमहनः
+1.3.29	13029	समो गम्यृच्छिप्रच्छिस्वरत्यर्तिश्रुविदिभ्यः
+1.3.30	13030	निसमुपविभ्यो ह्वः
+1.3.31	13031	स्पर्द्धायामाङः
+1.3.32	13032	गन्धनावक्षेपणसेवनसाहसिक्यप्रतियत्नप्रकथनोपयोगेषु कृञः
+1.3.33	13033	अधेः प्रसहने
+1.3.34	13034	वेः शब्दकर्मणः
+1.3.35	13035	अकर्मकाच्च
+1.3.36	13036	सम्माननोत्सञ्जनाचार्यकरणज्ञानभृतिविगणनव्ययेषु नियः
+1.3.37	13037	कर्तृस्थे चाशरीरे कर्मणि
+1.3.38	13038	वृत्तिसर्गतायनेषु क्रमः
+1.3.39	13039	उपपराभ्याम्
+1.3.40	13040	आङ उद्गमने
+1.3.41	13041	वेः पादविहरणे
+1.3.42	13042	प्रोपाभ्यां समर्थाभ्याम्
+1.3.43	13043	अनुपसर्गाद्वा
+1.3.44	13044	अपह्नवे ज्ञः
+1.3.45	13045	अकर्मकाच्च
+1.3.46	13046	सम्प्रतिभ्यामनाध्याने
+1.3.47	13047	भासनोपसम्भाषाज्ञानयत्नविमत्युपमन्त्रणेषु वदः
+1.3.48	13048	व्यक्तवाचां समुच्चारणे
+1.3.49	13049	अनोरकर्मकात्
+1.3.50	13050	विभाषा विप्रलापे
+1.3.51	13051	अवाद्ग्रः
+1.3.52	13052	समः प्रतिज्ञाने
+1.3.53	13053	उदश्चरः सकर्मकात्
+1.3.54	13054	समस्तृतीयायुक्तात्
+1.3.55	13055	दाणश्च सा चेच्चतुर्थ्यर्थे
+1.3.56	13056	उपाद्यमः स्वकरणे
+1.3.57	13057	ज्ञाश्रुस्मृदृशां सनः
+1.3.58	13058	नानोर्ज्ञः
+1.3.59	13059	प्रत्याङ्भ्यां श्रुवः
+1.3.60	13060	शदेः शितः
+1.3.61	13061	म्रियतेर्लुङ्लिङोश्च
+1.3.62	13062	पूर्ववत् सनः
+1.3.63	13063	आम्प्रत्ययवत् कृञोऽनुप्रयोगस्य
+1.3.64	13064	प्रोपाभ्यां युजेरयज्ञपात्रेषु
+1.3.65	13065	समः क्ष्णुवः
+1.3.66	13066	भुजोऽनवने
+1.3.67	13067	णेरणौ यत्कर्म णौ चेत् स कर्ताऽनाध्याने
+1.3.68	13068	भीस्म्योर्हेतुभये
+1.3.69	13069	गृधिवञ्च्योः प्रलम्भने
+1.3.70	13070	लियः सम्माननशालीनीकरणयोश्च
+1.3.71	13071	मिथ्योपपदात् कृञोऽभ्यासे
+1.3.72	13072	स्वरितञितः कर्त्रभिप्राये क्रियाफले
+1.3.73	13073	अपाद्वदः
+1.3.74	13074	णिचश्च
+1.3.75	13075	समुदाङ्भ्यो यमोऽग्रन्थे
+1.3.76	13076	अनुपसर्गाज्ज्ञः
+1.3.77	13077	विभाषोपपदेन प्रतीयमाने
+1.3.78	13078	शेषात् कर्तरि परस्मैपदम्
+1.3.79	13079	अनुपराभ्यां कृञः
+1.3.80	13080	अभिप्रत्यतिभ्यः क्षिपः
+1.3.81	13081	प्राद्वहः
+1.3.82	13082	परेर्मृषः
+1.3.83	13083	व्याङ्परिभ्यो रमः
+1.3.84	13084	उपाच्च
+1.3.85	13085	विभाषाऽकर्मकात्
+1.3.86	13086	बुधयुधनशजनेङ्प्रुद्रुस्रुभ्यो णेः
+1.3.87	13087	निगरणचलनार्थेभ्यश्च
+1.3.88	13088	अणावकर्मकाच्चित्तवत्कर्तृकात्
+1.3.89	13089	न पादम्याङ्यमाङ्यसपरिमुहरुचिनृतिवदवसः
+1.3.90	13090	वा क्यषः
+1.3.91	13091	द्युद्भ्यो लुङि
+1.3.92	13092	वृद्भ्यः स्यसनोः
+1.3.93	13093	लुटि च कॢपः
+1.4.1	14001	आ कडारादेका संज्ञा
+1.4.2	14002	विप्रतिषेधे परं कार्यम्
+1.4.3	14003	यू स्त्र्याख्यौ नदी
+1.4.4	14004	नेयङुवङ्स्थानावस्त्री
+1.4.5	14005	वाऽऽमि
+1.4.6	14006	ङिति ह्रस्वश्च
+1.4.7	14007	शेषो घ्यसखि
+1.4.8	14008	पतिः समास एव
+1.4.9	14009	षष्ठीयुक्तश्छन्दसि वा
+1.4.10	14010	ह्रस्वं लघु
+1.4.11	14011	संयोगे गुरु
+1.4.12	14012	दीर्घं च
+1.4.13	14013	यस्मात् प्रत्ययविधिस्तदादि प्रत्ययेऽङ्गम्
+1.4.14	14014	सुप्तिङन्तं पदम्
+1.4.15	14015	नः क्ये
+1.4.16	14016	सिति च
+1.4.17	14017	स्वादिष्वसर्वनामस्थाने
+1.4.18	14018	यचि भम्
+1.4.19	14019	तसौ मत्वर्थे
+1.4.20	14020	अयस्मयादीनि च्छन्दसि
+1.4.21	14021	बहुषु बहुवचनम्
+1.4.22	14022	द्व्येकयोर्द्विवचनैकवचने
+1.4.23	14023	कारके
+1.4.24	14024	ध्रुवमपायेऽपादानम्
+1.4.25	14025	भीत्रार्थानां भयहेतुः
+1.4.26	14026	पराजेरसोढः
+1.4.27	14027	वारणार्थानामीप्सितः
+1.4.28	14028	अन्तर्द्धौ येनादर्शनमिच्छति
+1.4.29	14029	आख्यातोपयोगे
+1.4.30	14030	जनिकर्तुः प्रकृतिः
+1.4.31	14031	भुवः प्रभवः
+1.4.32	14032	कर्मणा यमभिप्रैति स सम्प्रदानम्
+1.4.33	14033	रुच्यर्थानां प्रीयमाणः
+1.4.34	14034	श्लाघह्नुङ्स्थाशपां ज्ञीप्स्यमानः
+1.4.35	14035	धारेरुत्तमर्णः
+1.4.36	14036	स्पृहेरीप्सितः
+1.4.37	14037	क्रुधद्रुहेर्ष्याऽसूयार्थानां यं प्रति कोपः
+1.4.38	14038	क्रुधद्रुहोरुपसृष्टयोः कर्म
+1.4.39	14039	राधीक्ष्योर्यस्य विप्रश्नः
+1.4.40	14040	प्रत्याङ्भ्यां श्रुवः पूर्वस्य कर्ता
+1.4.41	14041	अनुप्रतिगृणश्च
+1.4.42	14042	साधकतमं करणम्
+1.4.43	14043	दिवः कर्म च
+1.4.44	14044	परिक्रयणे सम्प्रदानमन्यतरस्याम्
+1.4.45	14045	आधारोऽधिकरणम्
+1.4.46	14046	अधिशीङ्स्थाऽऽसां कर्म
+1.4.47	14047	अभिनिविशश्च
+1.4.48	14048	उपान्वध्याङ्वसः
+1.4.49	14049	कर्तुरीप्सिततमं कर्म
+1.4.50	14050	तथायुक्तं चानीप्सितम्
+1.4.51	14051	अकथितं च
+1.4.52	14052	गतिबुद्धिप्रत्यवसानार्थशब्दकर्माकर्मकाणामणि कर्ता स णौ
+1.4.53	14053	हृक्रोरन्यतरस्याम्
+1.4.54	14054	स्वतन्त्रः कर्ता
+1.4.55	14055	तत्प्रयोजको हेतुश्च
+1.4.56	14056	प्राग्रीश्वरान्निपाताः
+1.4.57	14057	चादयोऽसत्त्वे
+1.4.58	14058	प्रादयः
+1.4.59	14059	उपसर्गाः क्रियायोगे
+1.4.60	14060	गतिश्च
+1.4.61	14061	ऊर्यादिच्विडाचश्च
+1.4.62	14062	अनुकरणं चानितिपरम्
+1.4.63	14063	आदरानादरयोः सदसती
+1.4.64	14064	भूषणेऽलम्
+1.4.65	14065	अन्तरपरिग्रहे
+1.4.66	14066	कणेमनसी श्रद्धाप्रतीघाते
+1.4.67	14067	पुरोऽव्ययम्
+1.4.68	14068	अस्तं च
+1.4.69	14069	अच्छ गत्यर्थवदेषु
+1.4.70	14070	अदोऽनुपदेशे
+1.4.71	14071	तिरोऽन्तर्द्धौ
+1.4.72	14072	विभाषा कृञि
+1.4.73	14073	उपाजेऽन्वाजे
+1.4.74	14074	साक्षात्प्रभृतीनि च
+1.4.75	14075	अनत्याधान उरसिमनसी
+1.4.76	14076	मध्ये पदे निवचने च
+1.4.77	14077	नित्यं हस्ते पाणावुपयमने
+1.4.78	14078	प्राध्वं बन्धने
+1.4.79	14079	जीविकोपनिषदावौपम्ये
+1.4.80	14080	ते प्राग्धातोः
+1.4.81	14081	छन्दसि परेऽपि
+1.4.82	14082	व्यवहिताश्च
+1.4.83	14083	कर्मप्रवचनीयाः
+1.4.84	14084	अनुर्लक्षणे
+1.4.85	14085	तृतीयार्थे
+1.4.86	14086	हीने
+1.4.87	14087	उपोऽधिके च
+1.4.88	14088	अपपरी वर्जने
+1.4.89	14089	आङ् मर्यादावचने
+1.4.90	14090	लक्षणेत्थम्भूताख्यानभागवीप्सासु प्रतिपर्यनवः
+1.4.91	14091	अभिरभागे
+1.4.92	14092	प्रतिः प्रतिनिधिप्रतिदानयोः
+1.4.93	14093	अधिपरी अनर्थकौ
+1.4.94	14094	सुः पूजायाम्
+1.4.95	14095	अतिरतिक्रमणे च
+1.4.96	14096	अपिः पदार्थसम्भावनान्ववसर्गगर्हासमुच्चयेषु
+1.4.97	14097	अधिरीश्वरे
+1.4.98	14098	विभाषा कृञि
+1.4.99	14099	लः परस्मैपदम्
+1.4.100	14100	तङानावात्मनेपदम्
+1.4.101	14101	तिङस्त्रीणि त्रीणि प्रथममध्यमोत्तमाः
+1.4.102	14102	तान्येकवचनद्विवचनबहुवचनान्येकशः
+1.4.103	14103	सुपः
+1.4.104	14104	विभक्तिश्च
+1.4.105	14105	युष्मद्युपपदे समानाधिकरणे स्थानिन्यपि मध्यमः
+1.4.106	14106	प्रहासे च मन्योपपदे मन्यतेरुत्तम एकवच्च
+1.4.107	14107	अस्मद्युत्तमः
+1.4.108	14108	शेषे प्रथमः
+1.4.109	14109	परः सन्निकर्षः संहिता
+1.4.110	14110	विरामोऽवसानम्
+2.1.1	21001	समर्थः पदविधिः
+2.1.2	21002	सुबामन्त्रिते पराङ्गवत् स्वरे
+2.1.3	21003	प्राक् कडारात् समासः
+2.1.4	21004	सह सुपा
+2.1.5	21005	अव्ययीभावः
+2.1.6	21006	अव्ययं विभक्तिसमीपसमृद्धिव्यृद्ध्यर्थाभावात्ययासम्प्रतिशब्दप्रादुर्भावपश्चाद्यथानुपूर्व्ययौगपद्यसादृश्यसम्पत्तिसाकल्यान्तवचनेषु
+2.1.7	21007	यथासादृश्ये
+2.1.8	21008	यावदवधारणे
+2.1.9	21009	सुप्प्रतिना मात्रार्थे
+2.1.10	21010	अक्षशलाकासंख्याः परिणा
+2.1.11	21011	विभाषा
+2.1.12	21012	अपपरिबहिरञ्चवः पञ्चम्या
+2.1.13	21013	आङ् मर्यादाभिविध्योः
+2.1.14	21014	लक्षणेनाभिप्रती आभिमुख्ये
+2.1.15	21015	अनुर्यत्समया
+2.1.16	21016	यस्य चायामः
+2.1.17	21017	तिष्ठद्गुप्रभृतीनि च
+2.1.18	21018	पारे मध्ये षष्ठ्या वा
+2.1.19	21019	संख्या वंश्येन
+2.1.20	21020	नदीभिश्च
+2.1.21	21021	अन्यपदार्थे च संज्ञायाम्
+2.1.22	21022	तत्पुरुषः
+2.1.23	21023	द्विगुश्च
+2.1.24	21024	द्वितीया श्रितातीतपतितगतात्यस्तप्राप्तापन्नैः
+2.1.25	21025	स्वयं क्तेन
+2.1.26	21026	खट्वा क्षेपे
+2.1.27	21027	सामि
+2.1.28	21028	कालाः
+2.1.29	21029	अत्यन्तसंयोगे च
+2.1.30	21030	तृतीया तत्कृतार्थेन गुणवचनेन
+2.1.31	21031	पूर्वसदृशसमोनार्थकलहनिपुणमिश्रश्लक्ष्णैः
+2.1.32	21032	कर्तृकरणे कृता बहुलम्
+2.1.33	21033	कृत्यैरधिकार्थवचने
+2.1.34	21034	अन्नेन व्यञ्जनम्
+2.1.35	21035	भक्ष्येण मिश्रीकरणम्
+2.1.36	21036	चतुर्थी तदर्थार्थबलिहितसुखरक्षितैः
+2.1.37	21037	पञ्चमी भयेन
+2.1.38	21038	अपेतापोढमुक्तपतितापत्रस्तैरल्पशः
+2.1.39	21039	स्तोकान्तिकदूरार्थकृच्छ्राणि क्तेन
+2.1.40	21040	सप्तमी शौण्डैः
+2.1.41	21041	सिद्धशुष्कपक्वबन्धैश्च
+2.1.42	21042	ध्वाङ्क्षेण क्षेपे
+2.1.43	21043	कृत्यैर्ऋणे
+2.1.44	21044	संज्ञायाम्
+2.1.45	21045	क्तेनाहोरात्रावयवाः
+2.1.46	21046	तत्र
+2.1.47	21047	क्षेपे
+2.1.48	21048	पात्रेसमितादयश्च
+2.1.49	21049	पूर्वकालैकसर्वजरत्पुराणनवकेवलाः समानाधिकरणेन
+2.1.50	21050	दिक्संख्ये संज्ञायाम्
+2.1.51	21051	तद्धितार्थोत्तरपदसमाहारे च
+2.1.52	21052	संख्यापूर्वो द्विगुः
+2.1.53	21053	कुत्सितानि कुत्सनैः
+2.1.54	21054	पापाणके कुत्सितैः
+2.1.55	21055	उपमानानि सामान्यवचनैः
+2.1.56	21056	उपमितं व्याघ्रादिभिः सामान्याप्रयोगे
+2.1.57	21057	विशेषणं विशेष्येण बहुलम्
+2.1.58	21058	पूर्वापरप्रथमचरमजघन्यसमानमध्यमध्यमवीराश्च
+2.1.59	21059	श्रेण्यादयः कृतादिभिः
+2.1.60	21060	क्तेन नञ्विशिष्टेनानञ्
+2.1.61	21061	सन्महत्परमोत्तमोत्कृष्टाः पूज्यमानैः
+2.1.62	21062	वृन्दारकनागकुञ्जरैः पूज्यमानम्
+2.1.63	21063	कतरकतमौ जातिपरिप्रश्ने
+2.1.64	21064	किं क्षेपे
+2.1.65	21065	पोटायुवतिस्तोककतिपयगृष्टिधेनुवशावेहत्बष्कयणीप्रवक्तृश्रोत्रियाध्यापकधूर्तैर्जातिः
+2.1.66	21066	प्रशंसावचनैश्च
+2.1.67	21067	युवा खलतिपलितवलिनजरतीभिः
+2.1.68	21068	कृत्यतुल्याख्या अजात्या
+2.1.69	21069	वर्णो वर्णेन
+2.1.70	21070	कुमारः श्रमणादिभिः
+2.1.71	21071	चतुष्पादो गर्भिण्या
+2.1.72	21072	मयूरव्यंसकादयश्च
+2.2.1	22001	पूर्वापराधरोत्तरमेकदेशिनैकाधिकरणे
+2.2.2	22002	अर्धं नपुंसकम्
+2.2.3	22003	द्वितीयतृतीयचतुर्थतुर्याण्यन्यतरस्याम्
+2.2.4	22004	प्राप्तापन्ने च द्वितीयया
+2.2.5	22005	कालाः परिमाणिना
+2.2.6	22006	नञ्
+2.2.7	22007	ईषदकृता
+2.2.8	22008	षष्ठी
+2.2.9	22009	याजकादिभिश्च
+2.2.10	22010	न निर्धारणे
+2.2.11	22011	पूरणगुणसुहितार्थसदव्ययतव्यसमानाधिकरणेन
+2.2.12	22012	क्तेन च पूजायाम्
+2.2.13	22013	अधिकरणवाचिना च
+2.2.14	22014	कर्मणि च
+2.2.15	22015	तृजकाभ्यां कर्तरि
+2.2.16	22016	कर्तरि  च
+2.2.17	22017	नित्यं क्रीडाजीविकयोः
+2.2.18	22018	कुगतिप्रादयः
+2.2.19	22019	उपपदमतिङ्
+2.2.20	22020	अमैवाव्ययेन
+2.2.21	22021	तृतीयाप्रभृतीन्यन्यतरस्याम्
+2.2.22	22022	क्त्वा च
+2.2.23	22023	शेषो बहुव्रीहिः
+2.2.24	22024	अनेकमन्यपदार्थे
+2.2.25	22025	संख्ययाऽव्ययासन्नादूराधिकसंख्याः संख्येये
+2.2.26	22026	दिङ्नामान्यन्तराले
+2.2.27	22027	तत्र तेनेदमिति सरूपे
+2.2.28	22028	तेन सहेति तुल्ययोगे
+2.2.29	22029	चार्थे द्वन्द्वः
+2.2.30	22030	उपसर्जनं पूर्वम्
+2.2.31	22031	राजदन्तादिषु परम्
+2.2.32	22032	द्वन्द्वे घि
+2.2.33	22033	अजाद्यदन्तम्
+2.2.34	22034	अल्पाच्तरम्
+2.2.35	22035	सप्तमीविशेषणे बहुव्रीहौ
+2.2.36	22036	निष्ठा
+2.2.37	22037	वाहिताग्न्यादिषु
+2.2.38	22038	कडाराः कर्मधारये
+2.3.1	23001	अनभिहिते
+2.3.2	23002	कर्मणि द्वितीया
+2.3.3	23003	तृतीया च होश्छन्दसि
+2.3.4	23004	अन्तराऽन्तरेण युक्ते
+2.3.5	23005	कालाध्वनोरत्यन्तसंयोगे
+2.3.6	23006	अपवर्गे तृतीया
+2.3.7	23007	सप्तमीपञ्चम्यौ कारकमध्ये
+2.3.8	23008	कर्मप्रवचनीययुक्ते द्वितीया
+2.3.9	23009	यस्मादधिकं यस्य चेश्वरवचनं तत्र सप्तमी
+2.3.10	23010	पञ्चम्यपाङ्परिभिः
+2.3.11	23011	प्रतिनिधिप्रतिदाने च यस्मात्
+2.3.12	23012	गत्यर्थकर्मणि द्वितीयाचतुर्थ्यौ चेष्टायामनध्वनि
+2.3.13	23013	चतुर्थी सम्प्रदाने
+2.3.14	23014	क्रियार्थोपपदस्य च कर्मणि स्थानिनः
+2.3.15	23015	तुमर्थाच्च भाववचनात्
+2.3.16	23016	नमःस्वस्तिस्वाहास्वधालम्वषड्योगाच्च
+2.3.17	23017	मन्यकर्मण्यनादरे विभाषाऽप्राणिषु
+2.3.18	23018	कर्तृकरणयोस्तृतीया
+2.3.19	23019	सहयुक्तेऽप्रधाने
+2.3.20	23020	येनाङ्गविकारः
+2.3.21	23021	इत्थंभूतलक्षणे
+2.3.22	23022	संज्ञोऽन्यतरस्यां कर्मणि
+2.3.23	23023	हेतौ
+2.3.24	23024	अकर्तर्यृणे पञ्चमी
+2.3.25	23025	विभाषा गुणेऽस्त्रियाम्
+2.3.26	23026	षष्ठी हेतुप्रयोगे
+2.3.27	23027	सर्वनाम्नस्तृतीया च
+2.3.28	23028	अपादाने पञ्चमी
+2.3.29	23029	अन्यारादितरर्तेदिक्छब्दाञ्चूत्तरपदाजाहियुक्ते
+2.3.30	23030	षष्ठ्यतसर्थप्रत्ययेन
+2.3.31	23031	एनपा द्वितीया
+2.3.32	23032	पृथग्विनानानाभिस्तृतीयाऽन्यतरस्याम्
+2.3.33	23033	करणे च स्तोकाल्पकृच्छ्रकतिपयस्यासत्त्ववचनस्य
+2.3.34	23034	दूरान्तिकार्थैः षष्ठ्यन्यतरस्याम्
+2.3.35	23035	दूरान्तिकार्थेभ्यो द्वितीया च
+2.3.36	23036	सप्तम्यधिकरणे च
+2.3.37	23037	यस्य च भावेन भावलक्षणम्
+2.3.38	23038	षष्ठी चानादरे
+2.3.39	23039	स्वामीश्वराधिपतिदायादसाक्षिप्रतिभूप्रसूतैश्च
+2.3.40	23040	आयुक्तकुशलाभ्यां चासेवायाम्
+2.3.41	23041	यतश्च निर्धारणम्
+2.3.42	23042	पञ्चमी विभक्ते
+2.3.43	23043	साधुनिपुणाभ्यामर्चायां सप्तम्यप्रतेः
+2.3.44	23044	प्रसितोत्सुकाभ्यां तृतीया च
+2.3.45	23045	नक्षत्रे च लुपि
+2.3.46	23046	प्रातिपदिकार्थलिङ्गपरिमाणवचनमात्रे प्रथमा
+2.3.47	23047	सम्बोधने च
+2.3.48	23048	सामन्त्रितम्
+2.3.49	23049	एकवचनं संबुद्धिः
+2.3.50	23050	षष्ठी शेषे
+2.3.51	23051	ज्ञोऽविदर्थस्य करणे
+2.3.52	23052	अधीगर्थदयेशां कर्मणि
+2.3.53	23053	कृञः प्रतियत्ने
+2.3.54	23054	रुजार्थानां भाववचनानामज्वरेः
+2.3.55	23055	आशिषि नाथः
+2.3.56	23056	जासिनिप्रहणनाटक्राथपिषां हिंसायाम्
+2.3.57	23057	व्यवहृपणोः समर्थयोः
+2.3.58	23058	दिवस्तदर्थस्य
+2.3.59	23059	विभाषोपसर्गे
+2.3.60	23060	द्वितीया ब्राह्मणे
+2.3.61	23061	प्रेष्यब्रुवोर्हविषो देवतासम्प्रदाने
+2.3.62	23062	चतुर्थ्यर्थे बहुलं छन्दसि
+2.3.63	23063	यजेश्च करणे
+2.3.64	23064	कृत्वोऽर्थप्रयोगे कालेऽधिकरणे
+2.3.65	23065	कर्तृकर्मणोः कृति
+2.3.66	23066	उभयप्राप्तौ कर्मणि
+2.3.67	23067	क्तस्य च वर्तमाने
+2.3.68	23068	अधिकरणवाचिनश्च
+2.3.69	23069	न लोकाव्ययनिष्ठाखलर्थतृनाम्
+2.3.70	23070	अकेनोर्भविष्यदाधमर्ण्ययोः
+2.3.71	23071	कृत्यानां कर्तरि वा
+2.3.72	23072	तुल्यार्थैरतुलोपमाभ्यां तृतीयाऽन्यतरस्याम्
+2.3.73	23073	चतुर्थी चाशिष्यायुष्यमद्रभद्रकुशलसुखार्थहितैः
+2.4.1	24001	द्विगुरेकवचनम्
+2.4.2	24002	द्वन्द्वश्च प्राणितूर्यसेनाङ्गानाम्
+2.4.3	24003	अनुवादे चरणानाम्
+2.4.4	24004	अध्वर्युक्रतुरनपुंसकम्
+2.4.5	24005	अध्ययनतोऽविप्रकृष्टाख्यानाम्
+2.4.6	24006	जातिरप्राणिनाम्
+2.4.7	24007	विशिष्टलिङ्गो नदी देशोऽग्रामाः
+2.4.8	24008	क्षुद्रजन्तवः
+2.4.9	24009	येषां च विरोधः शाश्वतिकः
+2.4.10	24010	शूद्राणामनिरवसितानाम्
+2.4.11	24011	गवाश्वप्रभृतीनि च
+2.4.12	24012	विभाषा वृक्षमृगतृणधान्यव्यञ्जनपशुशकुन्यश्ववडवपूर्वापराधरोत्तराणाम्
+2.4.13	24013	विप्रतिषिद्धं चानधिकरणवाचि
+2.4.14	24014	न दधिपयआदीनि
+2.4.15	24015	अधिकरणैतावत्त्वे च
+2.4.16	24016	विभाषा समीपे
+2.4.17	24017	स नपुंसकम्
+2.4.18	24018	अव्ययीभावश्च
+2.4.19	24019	तत्पुरुषोऽनञ् कर्मधारयः
+2.4.20	24020	संज्ञायां कन्थोशीनरेषु
+2.4.21	24021	उपज्ञोपक्रमं तदाद्याचिख्यासायाम्
+2.4.22	24022	छाया बाहुल्ये
+2.4.23	24023	सभा राजामनुष्यपूर्वा
+2.4.24	24024	अशाला च
+2.4.25	24025	विभाषा सेनासुराच्छायाशालानिशानाम्
+2.4.26	24026	परवल्लिङ्गं द्वन्द्वतत्पुरुषयोः
+2.4.27	24027	पूर्ववदश्ववडवौ
+2.4.28	24028	हेमन्तशिशिरावहोरात्रे च च्छन्दसि
+2.4.29	24029	रात्राह्नाहाः पुंसि
+2.4.30	24030	अपथं नपुंसकम्
+2.4.31	24031	अर्धर्चाः पुंसि च
+2.4.32	24032	इदमोऽन्वादेशेऽशनुदात्तस्तृतीयादौ
+2.4.33	24033	एतदस्त्रतसोस्त्रतसौ चानुदात्तौ
+2.4.34	24034	द्वितीयाटौस्स्वेनः
+2.4.35	24035	आर्धधातुके
+2.4.36	24036	अदो जग्धिर्ल्यप्ति किति
+2.4.37	24037	लुङ्सनोर्घसॢ
+2.4.38	24038	घञपोश्च
+2.4.39	24039	बहुलं छन्दसि
+2.4.40	24040	लिट्यन्यतरस्याम्
+2.4.41	24041	वेञो वयिः
+2.4.42	24042	हनो वध लिङि
+2.4.43	24043	लुङि च
+2.4.44	24044	आत्मनेपदेष्वन्यतरस्याम्
+2.4.45	24045	इणो गा लुङि
+2.4.46	24046	णौ गमिरबोधने
+2.4.47	24047	सनि च
+2.4.48	24048	इङश्च
+2.4.49	24049	गाङ् लिटि
+2.4.50	24050	विभाषा लुङ्लृङोः
+2.4.51	24051	णौ च संश्चङोः
+2.4.52	24052	अस्तेर्भूः
+2.4.53	24053	ब्रुवो वचिः
+2.4.54	24054	चक्षिङः ख्याञ्
+2.4.55	24055	वा लिटि
+2.4.56	24056	अजेर्व्यघञपोः
+2.4.57	24057	वा यौ
+2.4.58	24058	ण्यक्षत्रियार्षञितो यूनि लुगणिञोः
+2.4.59	24059	पैलादिभ्यश्च
+2.4.60	24060	इञः प्राचाम्
+2.4.61	24061	न तौल्वलिभ्यः
+2.4.62	24062	तद्राजस्य बहुषु तेनैवास्त्रियाम्
+2.4.63	24063	यस्कादिभ्यो गोत्रे
+2.4.64	24064	यञञोश्च
+2.4.65	24065	अत्रिभृगुकुत्सवसिष्ठगोतमाङ्गिरोभ्यश्च
+2.4.66	24066	बह्वचः इञः प्राच्यभरतेषु
+2.4.67	24067	न गोपवनादिभ्यः
+2.4.68	24068	तिककितवादिभ्यो द्वन्द्वे
+2.4.69	24069	उपकादिभ्योऽन्यतरस्यामद्वन्द्वे
+2.4.70	24070	आगस्त्यकौण्डिन्ययोरगस्तिकुण्डिनच्
+2.4.71	24071	सुपो धातुप्रातिपदिकयोः
+2.4.72	24072	अदिप्रभृतिभ्यः शपः
+2.4.73	24073	बहुलं छन्दसि
+2.4.74	24074	यङोऽचि च
+2.4.75	24075	जुहोत्यादिभ्यः श्लुः
+2.4.76	24076	बहुलं छन्दसि
+2.4.77	24077	गातिस्थाघुपाभूभ्यः सिचः परस्मैपदेषु
+2.4.78	24078	विभाषा घ्राधेट्शाच्छासः
+2.4.79	24079	तनादिभ्यस्तथासोः
+2.4.80	24080	मन्त्रे घसह्वरणशवृदहाद्वृच्कृगमिजनिभ्यो लेः
+2.4.81	24081	आमः
+2.4.82	24082	अव्ययादाप्सुपः
+2.4.83	24083	नाव्ययीभावादतोऽम्त्वपञ्चम्याः
+2.4.84	24084	तृतीयासप्तम्योर्बहुलम्
+2.4.85	24085	लुटः प्रथमस्य डारौरसः
+3.1.1	31001	प्रत्ययः
+3.1.2	31002	परश्च
+3.1.3	31003	आद्युदात्तश्च
+3.1.4	31004	अनुदात्तौ सुप्पितौ
+3.1.5	31005	गुप्तिज्किद्भ्यः सन्
+3.1.6	31006	मान्बधदान्शान्भ्यो दीर्घश्चाभ्यासस्य
+3.1.7	31007	धातोः कर्मणः समानकर्तृकादिच्छायां वा
+3.1.8	31008	सुप आत्मनः क्यच्
+3.1.9	31009	काम्यच्च
+3.1.10	31010	उपमानादाचारे
+3.1.11	31011	कर्तुः क्यङ् सलोपश्च
+3.1.12	31012	भृशादिभ्यो भुव्यच्वेर्लोपश्च हलः
+3.1.13	31013	लोहितादिडाज्भ्यः क्यष्
+3.1.14	31014	कष्टाय क्रमणे
+3.1.15	31015	कर्मणो रोमन्थतपोभ्यां वर्तिचरोः
+3.1.16	31016	बाष्पोष्मभ्यामुद्वमने
+3.1.17	31017	शब्दवैरकलहाभ्रकण्वमेघेभ्यः करणे
+3.1.18	31018	सुखादिभ्यः कर्तृवेदनायाम्
+3.1.19	31019	नमोवरिवश्चित्रङः क्यच्
+3.1.20	31020	पुच्छभाण्डचीवराण्णिङ्
+3.1.21	31021	मुण्डमिश्रश्लक्ष्णलवणव्रतवस्त्रहलकलकृततूस्तेभ्यो णिच्
+3.1.22	31022	धातोरेकाचो हलादेः क्रियासमभिहारे यङ्
+3.1.23	31023	नित्यं कौटिल्ये गतौ
+3.1.24	31024	लुपसदचरजपजभदहदशगॄभ्यो भावगर्हायाम्
+3.1.25	31025	सत्यापपाशरूपवीणातूलश्लोकसेनालोमत्वचवर्मवर्णचूर्णचुरादिभ्यो णिच्
+3.1.26	31026	हेतुमति च
+3.1.27	31027	कण्ड्वादिभ्यो यक्
+3.1.28	31028	गुपूधूपविच्छिपणिपनिभ्य आयः
+3.1.29	31029	ऋतेरीयङ्
+3.1.30	31030	कमेर्णिङ्
+3.1.31	31031	आयादय आर्धधातुके वा
+3.1.32	31032	सनाद्यन्ता धातवः
+3.1.33	31033	स्यतासी लृलुटोः
+3.1.34	31034	सिब्बहुलं लेटि
+3.1.35	31035	कास्प्रत्ययादाममन्त्रे लिटि
+3.1.36	31036	इजादेश्च गुरुमतोऽनृच्छः
+3.1.37	31037	दयायासश्च
+3.1.38	31038	उषविदजागृभ्योऽन्यतरस्याम्
+3.1.39	31039	भीह्रीभृहुवां श्लुवच्च
+3.1.40	31040	कृञ् चानुप्रयुज्यते लिटि
+3.1.41	31041	विदाङ्कुर्वन्त्वित्यन्यतरस्याम्
+3.1.42	31042	अभ्युत्सादयांप्रजनयांचिकयांरमयामकः पावयांक्रियाद्विदामक्रन्निति च्छन्दसि
+3.1.43	31043	च्लि लुङि
+3.1.44	31044	च्लेः सिच्
+3.1.45	31045	शल इगुपधादनिटः क्सः
+3.1.46	31046	श्लिष आलिङ्गने
+3.1.47	31047	न दृशः
+3.1.48	31048	णिश्रिद्रुस्रुभ्यः कर्तरि चङ्
+3.1.49	31049	विभाषा धेट्श्व्योः
+3.1.50	31050	गुपेश्छन्दसि
+3.1.51	31051	नोनयतिध्वनयत्येलयत्यर्दयतिभ्यः
+3.1.52	31052	अस्यतिवक्तिख्यातिभ्योऽङ्
+3.1.53	31053	लिपिसिचिह्वश्च
+3.1.54	31054	आत्मनेपदेष्वन्यतरस्याम्
+3.1.55	31055	पुषादिद्युताद्यॢदितः परस्मैपदेषु
+3.1.56	31056	सर्त्तिशास्त्यर्तिभ्यश्च
+3.1.57	31057	इरितो वा
+3.1.58	31058	जॄस्तम्भुम्रुचुम्लुचुग्रुचुग्लुचुग्लुञ्चुश्विभ्यश्च
+3.1.59	31059	कृमृदृरुहिभ्यश्छन्दसि
+3.1.60	31060	चिण् ते पदः
+3.1.61	31061	दीपजनबुधपूरितायिप्यायिभ्योऽन्यतरस्याम्
+3.1.62	31062	अचः कर्मकर्तरि
+3.1.63	31063	दुहश्च
+3.1.64	31064	न रुधः
+3.1.65	31065	तपोऽनुतापे च
+3.1.66	31066	चिण् भावकर्मणोः
+3.1.67	31067	सार्वधातुके यक्
+3.1.68	31068	कर्तरि शप्
+3.1.69	31069	दिवादिभ्यः श्यन्
+3.1.70	31070	वा भ्राशभ्लाशभ्रमुक्रमुक्लमुत्रसित्रुटिलषः
+3.1.71	31071	यसोऽनुपसर्गात्
+3.1.72	31072	संयसश्च
+3.1.73	31073	स्वादिभ्यः श्नुः
+3.1.74	31074	श्रुवः शृ च
+3.1.75	31075	अक्षोऽन्यतरस्याम्
+3.1.76	31076	तनूकरणे तक्षः
+3.1.77	31077	तुदादिभ्यः शः
+3.1.78	31078	रुधादिभ्यः श्नम्
+3.1.79	31079	तनादिकृञ्भ्य उः
+3.1.80	31080	धिन्विकृण्व्योर च
+3.1.81	31081	क्र्यादिभ्यः श्ना
+3.1.82	31082	स्तन्भुस्तुन्भुस्कन्भुस्कुन्भुस्कुञ्भ्यः श्नुश्च
+3.1.83	31083	हलः श्नः शानज्झौ
+3.1.84	31084	छन्दसि शायजपि
+3.1.85	31085	व्यत्ययो बहुलम्
+3.1.86	31086	लिङ्याशिष्यङ्
+3.1.87	31087	कर्मवत् कर्मणा तुल्यक्रियः
+3.1.88	31088	तपस्तपःकर्मकस्यैव
+3.1.89	31089	न दुहस्नुनमां यक्चिणौ
+3.1.90	31090	कुषिरजोः प्राचां श्यन् परस्मैपदं च
+3.1.91	31091	धातोः
+3.1.92	31092	तत्रोपपदं सप्तमीस्थम्
+3.1.93	31093	कृदतिङ्
+3.1.94	31094	वाऽसरूपोऽस्त्रियाम्
+3.1.95	31095	कृत्याः
+3.1.96	31096	तव्यत्तव्यानीयरः
+3.1.97	31097	अचो यत्
+3.1.98	31098	पोरदुपधात्
+3.1.99	31099	शकिसहोश्च
+3.1.100	31100	गदमदचरयमश्चानुपसर्गे
+3.1.101	31101	अवद्यपण्यवर्या गर्ह्यपणितव्यानिरोधेषु
+3.1.102	31102	वह्यं करणम्
+3.1.103	31103	अर्यः स्वामिवैश्ययोः
+3.1.104	31104	उपसर्या काल्या प्रजने
+3.1.105	31105	अजर्यं संगतम्
+3.1.106	31106	वदः सुपि क्यप् च
+3.1.107	31107	भुवो भावे
+3.1.108	31108	हनस्त च
+3.1.109	31109	एतिस्तुशास्वृदृजुषः क्यप्
+3.1.110	31110	ऋदुपधाच्चाकॢपिचृतेः
+3.1.111	31111	ई च खनः
+3.1.112	31112	भृञोऽसंज्ञायाम्
+3.1.113	31113	मृजेर्विभाषा
+3.1.114	31114	राजसूयसूर्यमृषोद्यरुच्यकुप्यकृष्टपच्याव्यथ्याः
+3.1.115	31115	भिद्योद्ध्यौ नदे
+3.1.116	31116	पुष्यसिद्ध्यौ नक्षत्रे
+3.1.117	31117	विपूयविनीयजित्या मुञ्जकल्कहलिषु
+3.1.118	31118	प्रत्यपिभ्यां ग्रहेश्छन्दसि
+3.1.119	31119	पदास्वैरिबाह्यापक्ष्येषु च
+3.1.120	31120	विभाषा कृवृषोः
+3.1.121	31121	युग्यं च पत्रे
+3.1.122	31122	अमावस्यदन्यतरस्याम्
+3.1.123	31123	छन्दसि निष्टर्क्यदेवहूयप्रणीयोन्नीयोच्छिष्यमर्यस्तर्याध्वर्यखन्यखान्यदेवयज्यापृच्छ्यप्रतिषीव्यब्रह्मवाद्यभाव्यस्ताव्योपचाय्यपृडानि
+3.1.124	31124	ऋहलोर्ण्यत्
+3.1.125	31125	ओरावश्यके
+3.1.126	31126	आसुयुवपिरपिलपित्रपिचमश्च
+3.1.127	31127	आनाय्योऽनित्ये
+3.1.128	31128	प्रणाय्योऽसंमतौ
+3.1.129	31129	पाय्यसान्नाय्यनिकाय्यधाय्या मानहविर्निवाससामिधेनीषु
+3.1.130	31130	क्रतौ कुण्डपाय्यसंचाय्यौ
+3.1.131	31131	अग्नौ परिचाय्योपचाय्यसमूह्याः
+3.1.132	31132	चित्याग्निचित्ये च
+3.1.133	31133	ण्वुल्तृचौ
+3.1.134	31134	नन्दिग्रहिपचादिभ्यो ल्युणिन्यचः
+3.1.135	31135	इगुपधज्ञाप्रीकिरः कः
+3.1.136	31136	आतश्चोपसर्गे
+3.1.137	31137	पाघ्राध्माधेट्दृशः शः
+3.1.138	31138	अनुपसर्गाल्लिम्पविन्दधारिपारिवेद्युदेजिचेतिसातिसाहिभ्यश्च
+3.1.139	31139	ददातिदधात्योर्विभाषा
+3.1.140	31140	ज्वलितिकसन्तेभ्यो णः
+3.1.141	31141	श्याद्व्यधास्रुसंस्र्वतीणवसाऽवहृलिहश्लिषश्वसश्च
+3.1.142	31142	दुन्योरनुपसर्गे
+3.1.143	31143	विभाषा ग्रहः
+3.1.144	31144	गेहे कः
+3.1.145	31145	शिल्पिनि ष्वुन्
+3.1.146	31146	गस्थकन्
+3.1.147	31147	ण्युट् च
+3.1.148	31148	हश्च व्रीहिकालयोः
+3.1.149	31149	प्रुसृल्वः समभिहारे वुन्
+3.1.150	31150	आशिषि च
+3.2.1	32001	कर्मण्यण्
+3.2.2	32002	ह्वावामश्च
+3.2.3	32003	आतोऽनुपसर्गे कः
+3.2.4	32004	सुपि स्थः
+3.2.5	32005	तुन्दशोकयोः परिमृजापनुदोः
+3.2.6	32006	प्रे दाज्ञः
+3.2.7	32007	समि ख्यः
+3.2.8	32008	गापोष्टक्
+3.2.9	32009	हरतेरनुद्यमनेऽच्
+3.2.10	32010	वयसि च
+3.2.11	32011	आङि ताच्छील्ये
+3.2.12	32012	अर्हः
+3.2.13	32013	स्तम्बकर्णयो रमिजपोः
+3.2.14	32014	शमि धातोः संज्ञायाम्
+3.2.15	32015	अधिकरणे शेतेः
+3.2.16	32016	चरेष्टः
+3.2.17	32017	भिक्षासेनादायेषु च
+3.2.18	32018	पुरोऽग्रतोऽग्रेषु सर्तेः
+3.2.19	32019	पूर्वे कर्तरि
+3.2.20	32020	कृञो हेतुताच्छील्यानुलोम्येषु
+3.2.21	32021	दिवाविभानिशाप्रभाभास्कारान्तानन्तादिबहुनान्दीकिम्लिपिलिबिबलिभक्तिकर्तृचित्रक्षेत्रसंख्याजङ्घाबाह्वहर्यत्तत्धनुररुष्षु
+3.2.22	32022	कर्मणि भृतौ
+3.2.23	32023	न शब्दश्लोककलहगाथावैरचाटुसूत्रमन्त्रपदेषु
+3.2.24	32024	स्तम्बशकृतोरिन्
+3.2.25	32025	हरतेर्दृतिनाथयोः पशौ
+3.2.26	32026	फलेग्रहिरात्मम्भरिश्च
+3.2.27	32027	छन्दसि वनसनरक्षिमथाम्
+3.2.28	32028	एजेः खश्
+3.2.29	32029	नासिकास्तनयोर्ध्माधेटोः
+3.2.30	32030	नाडीमुष्ट्योश्च
+3.2.31	32031	उदि कूले रुजिवहोः
+3.2.32	32032	वहाभ्रे लिहः
+3.2.33	32033	परिमाणे पचः
+3.2.34	32034	मितनखे च
+3.2.35	32035	विध्वरुषोस्तुदः
+3.2.36	32036	असूर्यललाटयोर्दृशितपोः
+3.2.37	32037	उग्रम्पश्येरम्मदपाणिन्धमाश्च
+3.2.38	32038	प्रियवशे वदः खच्
+3.2.39	32039	द्विषत्परयोस्तापेः
+3.2.40	32040	वाचि यमो व्रते
+3.2.41	32041	पूःसर्वयोर्दारिसहोः
+3.2.42	32042	सर्वकूलाभ्रकरीषेषु कषः
+3.2.43	32043	मेघर्तिभयेषु कृञः
+3.2.44	32044	क्षेमप्रियमद्रेऽण् च
+3.2.45	32045	आशिते भुवः करणभावयोः
+3.2.46	32046	संज्ञायां भृतॄवृजिधारिसहितपिदमः
+3.2.47	32047	गमश्च
+3.2.48	32048	अन्तात्यन्ताध्वदूरपारसर्वानन्तेषु डः
+3.2.49	32049	आशिषि हनः
+3.2.50	32050	अपे क्लेशतमसोः
+3.2.51	32051	कुमारशीर्षयोर्णिनिः
+3.2.52	32052	लक्षणे जायापत्योष्टक्
+3.2.53	32053	अमनुष्यकर्तृके च
+3.2.54	32054	शक्तौ हस्तिकपाटयोः
+3.2.55	32055	पाणिघताडघौ शिल्पिनि
+3.2.56	32056	आढ्यसुभगस्थूलपलितनग्नान्धप्रियेषु च्व्यर्थेष्वच्वौ कृञः करणे ख्युन्
+3.2.57	32057	कर्तरि भुवः खिष्णुच्खुकञौ
+3.2.58	32058	स्पृशोऽनुदके क्विन्
+3.2.59	32059	ऋत्विग्दधृक्स्रग्दिगुष्णिगञ्चुयुजिक्रुञ्चां च
+3.2.60	32060	त्यदादिषु दृशोऽनालोचने कञ् च
+3.2.61	32061	सत्सूद्विषद्रुहदुहयुजविदभिदच्छिदजिनीराजामुपसर्गेऽपि क्विप्
+3.2.62	32062	भजो ण्विः
+3.2.63	32063	छन्दसि सहः
+3.2.64	32064	वहश्च
+3.2.65	32065	कव्यपुरीषपुरीष्येषु ञ्युट्
+3.2.66	32066	हव्येऽनन्तः पादम्
+3.2.67	32067	जनसनखनक्रमगमो विट्
+3.2.68	32068	अदोऽनन्ने
+3.2.69	32069	क्रव्ये च
+3.2.70	32070	दुहः कब् घश्च
+3.2.71	32071	मन्त्रे श्वेतवहोक्थशस्पुरोडाशो ण्विन्
+3.2.72	32072	अवे यजः
+3.2.73	32073	विजुपे छन्दसि
+3.2.74	32074	आतो मनिन्क्वनिब्वनिपश्च
+3.2.75	32075	अन्येभ्योऽपि दृश्यन्ते
+3.2.76	32076	क्विप् च
+3.2.77	32077	स्थः क च
+3.2.78	32078	सुप्यजातौ णिनिस्ताच्छील्ये
+3.2.79	32079	कर्तर्युपमाने
+3.2.80	32080	व्रते
+3.2.81	32081	बहुलमाभीक्ष्ण्ये
+3.2.82	32082	मनः
+3.2.83	32083	आत्ममाने खश्च
+3.2.84	32084	भूते
+3.2.85	32085	करणे यजः
+3.2.86	32086	कर्मणि हनः
+3.2.87	32087	ब्रह्मभ्रूणवृत्रेषु क्विप्
+3.2.88	32088	बहुलं छन्दसि
+3.2.89	32089	सुकर्मपापमन्त्रपुण्येषु कृञः
+3.2.90	32090	सोमे सुञः
+3.2.91	32091	अग्नौ चेः
+3.2.92	32092	कर्मण्यग्न्याख्यायाम्
+3.2.93	32093	कर्मणीनिविक्रियः
+3.2.94	32094	दृशेः क्वनिप्
+3.2.95	32095	राजनि युधिकृञः
+3.2.96	32096	सहे च
+3.2.97	32097	सप्तम्यां जनेर्डः
+3.2.98	32098	पञ्चम्यामजातौ
+3.2.99	32099	उपसर्गे च संज्ञायाम्
+3.2.100	32100	अनौ कर्मणि
+3.2.101	32101	अन्येष्वपि दृश्यते
+3.2.102	32102	निष्ठा
+3.2.103	32103	सुयजोर्ङ्वनिप्
+3.2.104	32104	जीर्यतेरतृन्
+3.2.105	32105	छन्दसि लिट्
+3.2.106	32106	लिटः कानज्वा
+3.2.107	32107	क्वसुश्च
+3.2.108	32108	भाषायां सदवसश्रुवः
+3.2.109	32109	उपेयिवाननाश्वाननूचानश्च
+3.2.110	32110	लुङ्
+3.2.111	32111	अनद्यतने लङ्
+3.2.112	32112	अभिज्ञावचने लृट्
+3.2.113	32113	न यदि
+3.2.114	32114	विभाषा साकाङ्क्षे
+3.2.115	32115	परोक्षे लिट्
+3.2.116	32116	हशश्वतोर्लङ् च
+3.2.117	32117	प्रश्ने चासन्नकाले
+3.2.118	32118	लट् स्मे
+3.2.119	32119	अपरोक्षे च
+3.2.120	32120	ननौ पृष्टप्रतिवचने
+3.2.121	32121	नन्वोर्विभाषा
+3.2.122	32122	पुरि लुङ् चास्मे
+3.2.123	32123	वर्तमाने लट्
+3.2.124	32124	लटः शतृशानचावप्रथमासमानाधिकरणे
+3.2.125	32125	सम्बोधने च
+3.2.126	32126	लक्षणहेत्वोः क्रियायाः
+3.2.127	32127	तौ सत्
+3.2.128	32128	पूङ्यजोः शानन्
+3.2.129	32129	ताच्छील्यवयोवचनशक्तिषु चानश्
+3.2.130	32130	इङ्धार्योः शत्रकृच्छ्रिणि
+3.2.131	32131	द्विषोऽमित्रे
+3.2.132	32132	सुञो यज्ञसंयोगे
+3.2.133	32133	अर्हः प्रशंसायाम्
+3.2.134	32134	आक्वेस्तच्छीलतद्धर्मतत्साधुकारिषु
+3.2.135	32135	तृन्
+3.2.136	32136	अलंकृञ्निराकृञ्प्रजनोत्पचोत्पतोन्मदरुच्यपत्रपवृतुवृधुसहचर इष्णुच्
+3.2.137	32137	णेश्छन्दसि
+3.2.138	32138	भुवश्च
+3.2.139	32139	ग्लाजिस्थश्च क्स्नुः
+3.2.140	32140	त्रसिगृधिधृषिक्षिपेः क्नुः
+3.2.141	32141	शमित्यष्टाभ्यो घिनुण्
+3.2.142	32142	संपृचानुरुधाङ्यमाङ्यसपरिसृसंसृजपरिदेविसंज्वरपरिक्षिपपरिरटपरिवदपरिदहपरिमुहदुषद्विषद्रुहदुहयुजाक्रीडविविचत्यजरजभजातिचरापचरामुषाभ्याहनश्च
+3.2.143	32143	वौ कषलसकत्थस्रम्भः
+3.2.144	32144	अपे च लषः
+3.2.145	32145	प्रे लपसृद्रुमथवदवसः
+3.2.146	32146	निन्दहिंसक्लिशखादविनाशपरिक्षिपपरिरटपरिवादिव्याभाषासूञो वुञ्
+3.2.147	32147	देविक्रुशोश्चोपसर्गे
+3.2.148	32148	चलनशब्दार्थादकर्मकाद्युच्
+3.2.149	32149	अनुदात्तेतश्च हलादेः
+3.2.150	32150	जुचङ्क्रम्यदन्द्रम्यसृगृधिज्वलशुचलषपतपदः
+3.2.151	32151	क्रुधमण्डार्थेभ्यश्च
+3.2.152	32152	न यः
+3.2.153	32153	सूददीपदीक्षश्च
+3.2.154	32154	लषपतपदस्थाभूवृषहनकमगमशॄभ्य उकञ्
+3.2.155	32155	जल्पभिक्षकुट्टलुण्टवृङः षाकन्
+3.2.156	32156	प्रजोरिनिः
+3.2.157	32157	जिदृक्षिविश्रीण्वमाव्यथाभ्यमपरिभूप्रसूभ्यश्च
+3.2.158	32158	स्पृहिगृहिपतिदयिनिद्रातन्द्राश्रद्धाभ्य आलुच्
+3.2.159	32159	दाधेट्सिशदसदो रुः
+3.2.160	32160	सृघस्यदः क्मरच्
+3.2.161	32161	भञ्जभासमिदो घुरच्
+3.2.162	32162	विदिभिदिच्छिदेः कुरच्
+3.2.163	32163	इण्नश्जिसर्त्तिभ्यः क्वरप्
+3.2.164	32164	गत्वरश्च
+3.2.165	32165	जागुरूकः
+3.2.166	32166	यजजपदशां यङः
+3.2.167	32167	नमिकम्पिस्म्यजसकमहिंसदीपो रः
+3.2.168	32168	सनाशंसभिक्ष उः
+3.2.169	32169	विन्दुरिच्छुः
+3.2.170	32170	क्याच्छन्दसि
+3.2.171	32171	आदृगमहनजनः किकिनौ लिट् च
+3.2.172	32172	स्वपितृषोर्नजिङ्
+3.2.173	32173	शॄवन्द्योरारुः
+3.2.174	32174	भियः क्रुक्लुकनौ
+3.2.175	32175	स्थेशभासपिसकसो वरच्
+3.2.176	32176	यश्च यङः
+3.2.177	32177	भ्राजभासधुर्विद्युतोर्जिपॄजुग्रावस्तुवः क्विप्
+3.2.178	32178	अन्येभ्योऽपि दृश्यते
+3.2.179	32179	भुवः संज्ञाऽन्तरयोः
+3.2.180	32180	विप्रसम्भ्यो ड्वसंज्ञायाम्
+3.2.181	32181	धः कर्मणि ष्ट्रन्
+3.2.182	32182	दाम्नीशसयुयुजस्तुतुदसिसिचमिहपतदशनहः करणे
+3.2.183	32183	हलसूकरयोः पुवः
+3.2.184	32184	अर्तिलूधूसूखनसहचर इत्रः
+3.2.185	32185	पुवः संज्ञायाम्
+3.2.186	32186	कर्तरि चर्षिदेवतयोः
+3.2.187	32187	ञीतः क्तः
+3.2.188	32188	मतिबुद्धिपूजार्थेभ्यश्च
+3.3.1	33001	उणादयो बहुलम्
+3.3.2	33002	भूतेऽपि दृश्यन्ते
+3.3.3	33003	भविष्यति गम्यादयः
+3.3.4	33004	यावत्पुरानिपातयोर्लट्
+3.3.5	33005	विभाषा कदाकर्ह्योः
+3.3.6	33006	किंवृत्ते लिप्सायाम्
+3.3.7	33007	लिप्स्यमानसिद्धौ च
+3.3.8	33008	लोडर्थलक्षणे च
+3.3.9	33009	लिङ् चोर्ध्वमौहूर्तिके
+3.3.10	33010	तुमुन्ण्वुलौ क्रियायां क्रियार्थायाम्
+3.3.11	33011	भाववचनाश्च
+3.3.12	33012	अण् कर्मणि च
+3.3.13	33013	लृट् शेषे च
+3.3.14	33014	लृटः सद् वा
+3.3.15	33015	अनद्यतने लुट्
+3.3.16	33016	पदरुजविशस्पृशो घञ्
+3.3.17	33017	सृ स्थिरे
+3.3.18	33018	भावे
+3.3.19	33019	अकर्तरि च कारके संज्ञायाम्
+3.3.20	33020	परिमाणाख्यायां सर्वेभ्यः
+3.3.21	33021	इङश्च
+3.3.22	33022	उपसर्गे रुवः
+3.3.23	33023	समि युद्रुदुवः
+3.3.24	33024	श्रिणीभुवोऽनुपसर्गे
+3.3.25	33025	वौ क्षुश्रुवः
+3.3.26	33026	अवोदोर्नियः
+3.3.27	33027	प्रे द्रुस्तुस्रुवः
+3.3.28	33028	निरभ्योः पूल्वोः
+3.3.29	33029	उन्न्योर्ग्रः
+3.3.30	33030	कॄ धान्ये
+3.3.31	33031	यज्ञे समि स्तुवः
+3.3.32	33032	प्रे स्त्रोऽयज्ञे
+3.3.33	33033	प्रथने वावशब्दे
+3.3.34	33034	छन्दोनाम्नि च
+3.3.35	33035	उदि ग्रहः
+3.3.36	33036	समि मुष्टौ
+3.3.37	33037	परिन्योर्नीणोर्द्यूताभ्रेषयोः
+3.3.38	33038	परावनुपात्यय इणः
+3.3.39	33039	व्युपयोः शेतेः पर्याये
+3.3.40	33040	हस्तादाने चेरस्तेये
+3.3.41	33041	निवासचितिशरीरोपसमाधानेष्वादेश्च कः
+3.3.42	33042	संघे चानौत्तराधर्ये
+3.3.43	33043	कर्मव्यतिहारे णच् स्त्रियाम्
+3.3.44	33044	अभिविधौ भाव इनुण्
+3.3.45	33045	आक्रोशेऽवन्योर्ग्रहः
+3.3.46	33046	प्रे लिप्सायाम्
+3.3.47	33047	परौ यज्ञे
+3.3.48	33048	नौ वृ धान्ये
+3.3.49	33049	उदि श्रयतियौतिपूद्रुवः
+3.3.50	33050	विभाषाऽऽङि रुप्लुवोः
+3.3.51	33051	अवे ग्रहो वर्षप्रतिबन्धे
+3.3.52	33052	प्रे वणिजाम्
+3.3.53	33053	रश्मौ च
+3.3.54	33054	वृणोतेराच्छादने
+3.3.55	33055	परौ भुवोऽवज्ञाने
+3.3.56	33056	एरच्
+3.3.57	33057	ॠदोरप्
+3.3.58	33058	ग्रहवृदृनिश्चिगमश्च
+3.3.59	33059	उपसर्गेऽदः
+3.3.60	33060	नौ ण च
+3.3.61	33061	व्यधजपोरनुपसर्गे
+3.3.62	33062	स्वनहसोर्वा
+3.3.63	33063	यमः समुपनिविषु च
+3.3.64	33064	नौ गदनदपठस्वनः
+3.3.65	33065	क्वणो वीणायां च
+3.3.66	33066	नित्यं पणः परिमाणे
+3.3.67	33067	मदोऽनुपसर्गे
+3.3.68	33068	प्रमदसम्मदौ हर्षे
+3.3.69	33069	समुदोरजः पशुषु
+3.3.70	33070	अक्षेषु ग्लहः
+3.3.71	33071	प्रजने सर्तेः
+3.3.72	33072	ह्वः सम्प्रसारणं च न्यभ्युपविषु
+3.3.73	33073	आङि युद्धे
+3.3.74	33074	निपानमाहावः
+3.3.75	33075	भावेऽनुपसर्गस्य
+3.3.76	33076	हनश्च वधः
+3.3.77	33077	मूर्तौ घनः
+3.3.78	33078	अन्तर्घनो देशे
+3.3.79	33079	अगारैकदेशे प्रघणः प्रघाणश्च
+3.3.80	33080	उद्घनोऽत्याधानम्
+3.3.81	33081	अपघनोऽङ्गम्
+3.3.82	33082	करणेऽयोविद्रुषु
+3.3.83	33083	स्तम्बे क च
+3.3.84	33084	परौ घः
+3.3.85	33085	उपघ्न आश्रये
+3.3.86	33086	संघोद्घौ गणप्रशंसयोः
+3.3.87	33087	निघो निमितम्
+3.3.88	33088	ड्वितः क्त्रिः
+3.3.89	33089	ट्वितोऽथुच्
+3.3.90	33090	यजयाचयतविच्छप्रच्छरक्षो नङ्
+3.3.91	33091	स्वपो नन्
+3.3.92	33092	उपसर्गे घोः किः
+3.3.93	33093	कर्मण्यधिकरणे च
+3.3.94	33094	स्त्रियां क्तिन्
+3.3.95	33095	स्थागापापचो भावे
+3.3.96	33096	मन्त्रे वृषेषपचमनविदभूवीरा उदात्तः
+3.3.97	33097	ऊतियूतिजूतिसातिहेतिकीर्तयश्च
+3.3.98	33098	व्रजयजोर्भावे क्यप्
+3.3.99	33099	संज्ञायां समजनिषदनिपतमनविदषुञ्शीङ्भृञिणः
+3.3.100	33100	कृञः श च
+3.3.101	33101	इच्छा
+3.3.102	33102	अ प्रत्ययात्
+3.3.103	33103	गुरोश्च हलः
+3.3.104	33104	षिद्भिदादिभ्योऽङ्
+3.3.105	33105	चिन्तिपूजिकथिकुम्बिचर्चश्च
+3.3.106	33106	आतश्चोपसर्गे
+3.3.107	33107	ण्यासश्रन्थो युच्
+3.3.108	33108	रोगाख्यायां ण्वुल् बहुलम्
+3.3.109	33109	संज्ञायाम्
+3.3.110	33110	विभाषाऽऽख्यानपरिप्रश्नयोरिञ् च
+3.3.111	33111	पर्यायार्हर्णोत्पत्तिषु ण्वुच्
+3.3.112	33112	आक्रोशे नञ्यनिः
+3.3.113	33113	कृत्यल्युटो बहुलम्
+3.3.114	33114	नपुंसके भावे क्तः
+3.3.115	33115	ल्युट् च
+3.3.116	33116	कर्मणि च येन संस्पर्शात् कर्तुः शरीरसुखम्
+3.3.117	33117	करणाधिकरणयोश्च
+3.3.118	33118	पुंसि संज्ञायां घः प्रायेण
+3.3.119	33119	गोचरसंचरवहव्रजव्यजापणनिगमाश्च
+3.3.120	33120	अवे तॄस्त्रोर्घञ्
+3.3.121	33121	हलश्च
+3.3.122	33122	अध्यायन्यायोद्यावसंहाराधारावायाश्च
+3.3.123	33123	उदङ्कोऽनुदके
+3.3.124	33124	जालमानायः
+3.3.125	33125	खनो घ च
+3.3.126	33126	ईषद्दुःसुषु कृच्छ्राकृच्छ्रार्थेषु खल्
+3.3.127	33127	कर्तृकर्मणोश्च भूकृञोः
+3.3.128	33128	आतो युच्
+3.3.129	33129	छन्दसि गत्यर्थेभ्यः
+3.3.130	33130	अन्येभ्योऽपि दृश्यते
+3.3.131	33131	वर्तमानसामीप्ये वर्तमानवद्वा
+3.3.132	33132	आशंसायां भूतवच्च
+3.3.133	33133	क्षिप्रवचने लृट्
+3.3.134	33134	आशंसावचने लिङ्
+3.3.135	33135	नानद्यतनवत् क्रियाप्रबन्धसामीप्ययोः
+3.3.136	33136	भविष्यति मर्यादावचनेऽवरस्मिन्
+3.3.137	33137	कालविभागे चानहोरात्राणाम्
+3.3.138	33138	परस्मिन् विभाषा
+3.3.139	33139	लिङ्निमित्ते लृङ् क्रियातिपत्तौ
+3.3.140	33140	भूते च
+3.3.141	33141	वोताप्योः
+3.3.142	33142	गर्हायां लडपिजात्वोः
+3.3.143	33143	विभाषा कथमि लिङ् च
+3.3.144	33144	किंवृत्ते लिङ्लृटौ
+3.3.145	33145	अनवकॢप्त्यमर्षयोरकिंवृत्तेऽपि
+3.3.146	33146	किंकिलास्त्यर्थेषु लृट्
+3.3.147	33147	जातुयदोर्लिङ्
+3.3.148	33148	यच्चयत्रयोः
+3.3.149	33149	गर्हायां च
+3.3.150	33150	चित्रीकरणे च
+3.3.151	33151	शेषे लृडयदौ
+3.3.152	33152	उताप्योः समर्थयोर्लिङ्
+3.3.153	33153	कामप्रवेदनेऽकच्चिति
+3.3.154	33154	सम्भावनेऽलमिति चेत् सिद्धाप्रयोगे
+3.3.155	33155	विभाषा धातौ सम्भावनवचनेऽयदि
+3.3.156	33156	हेतुहेतुमतोर्लिङ्
+3.3.157	33157	इच्छार्थेषु लिङ्लोटौ
+3.3.158	33158	समानकर्तृकेषु तुमुन्
+3.3.159	33159	लिङ् च
+3.3.160	33160	इच्छार्थेभ्यो विभाषा वर्तमाने
+3.3.161	33161	विधिनिमन्त्रणामन्त्रणाधीष्टसंप्रश्नप्रार्थनेषु लिङ्
+3.3.162	33162	लोट् च
+3.3.163	33163	प्रैषातिसर्गप्राप्तकालेषु कृत्याश्च
+3.3.164	33164	लिङ् चोर्ध्वमौहूर्तिके
+3.3.165	33165	स्मे लोट्
+3.3.166	33166	अधीष्टे च
+3.3.167	33167	कालसमयवेलासु तुमुन्
+3.3.168	33168	लिङ् यदि
+3.3.169	33169	अर्हे कृत्यतृचश्च
+3.3.170	33170	आवश्यकाधमर्ण्ययोर्णिनिः
+3.3.171	33171	कृत्याश्च
+3.3.172	33172	शकि लिङ् च
+3.3.173	33173	आशिषि लिङ्लोटौ
+3.3.174	33174	क्तिच्क्तौ च संज्ञायाम्
+3.3.175	33175	माङि लुङ्
+3.3.176	33176	स्मोत्तरे लङ् च
+3.4.1	34001	धातुसम्बन्धे प्रत्ययाः
+3.4.2	34002	क्रियासमभिहारे लोट्; लोटो हिस्वौ; वा च तध्वमोः
+3.4.3	34003	समुच्चयेऽन्यतरस्याम्
+3.4.4	34004	यथाविध्यनुप्रयोगः पूर्वस्मिन्
+3.4.5	34005	समुच्चये सामान्यवचनस्य
+3.4.6	34006	छन्दसि लुङ्लङ्लिटः
+3.4.7	34007	लिङर्थे लेट्
+3.4.8	34008	उपसंवादाशङ्कयोश्च
+3.4.9	34009	तुमर्थे सेसेनसेऽसेन्क्सेकसेनध्यैअध्यैन्कध्यैकध्यैन्शध्यैशध्यैन्तवैतवेङ्तवेनः
+3.4.10	34010	प्रयै रोहिष्यै अव्यथिष्यै
+3.4.11	34011	दृशे विख्ये च
+3.4.12	34012	शकि णमुल्कमुलौ
+3.4.13	34013	ईश्वरे तोसुन्कसुनौ
+3.4.14	34014	कृत्यार्थे तवैकेन्केन्यत्वनः
+3.4.15	34015	अवचक्षे च
+3.4.16	34016	भावलक्षणे स्थेण्कृञ्वदिचरिहुतमिजनिभ्यस्तोसुन्
+3.4.17	34017	सृपितृदोः कसुन्
+3.4.18	34018	अलङ्खल्वोः प्रतिषेधयोः प्राचां क्त्वा
+3.4.19	34019	उदीचां माङो व्यतीहारे
+3.4.20	34020	परावरयोगे च
+3.4.21	34021	समानकर्तृकयोः पूर्वकाले
+3.4.22	34022	आभीक्ष्ण्ये णमुल् च
+3.4.23	34023	न यद्यनाकाङ्क्षे
+3.4.24	34024	विभाषाऽग्रेप्रथमपूर्वेषु
+3.4.25	34025	कर्मण्याक्रोशे कृञः खमुञ्
+3.4.26	34026	स्वादुमि णमुल्
+3.4.27	34027	अन्यथैवंकथमित्थंसु सिद्धाप्रयोगश्चेत्
+3.4.28	34028	यथातथयोरसूयाप्रतिवचने
+3.4.29	34029	कर्मणि दृशिविदोः साकल्ये
+3.4.30	34030	यावति विन्दजीवोः
+3.4.31	34031	चर्मोदरयोः पूरेः
+3.4.32	34032	वर्षप्रमाण ऊलोपश्चास्यान्यतरस्याम्
+3.4.33	34033	चेले क्नोपेः
+3.4.34	34034	निमूलसमूलयोः कषः
+3.4.35	34035	शुष्कचूर्णरूक्षेषु पिषः
+3.4.36	34036	समूलाकृतजीवेषु हन्कृञ्ग्रहः
+3.4.37	34037	करणे हनः
+3.4.38	34038	स्नेहने पिषः
+3.4.39	34039	हस्ते वर्त्तिग्रहोः
+3.4.40	34040	स्वे पुषः
+3.4.41	34041	अधिकरणे बन्धः
+3.4.42	34042	संज्ञायाम्
+3.4.43	34043	कर्त्रोर्जीवपुरुषयोर्नशिवहोः
+3.4.44	34044	ऊर्ध्वे शुषिपूरोः
+3.4.45	34045	उपमाने कर्मणि च
+3.4.46	34046	कषादिषु यथाविध्यनुप्रयोगः
+3.4.47	34047	उपदंशस्तृतीयायाम्
+3.4.48	34048	हिंसार्थानां च समानकर्मकाणाम्
+3.4.49	34049	सप्तम्यां चोपपीडरुधकर्षः
+3.4.50	34050	समासत्तौ
+3.4.51	34051	प्रमाणे च
+3.4.52	34052	अपादाने परीप्सायाम्
+3.4.53	34053	द्वितीयायां च
+3.4.54	34054	स्वाङ्गेऽध्रुवे
+3.4.55	34055	परिक्लिश्यमाने च
+3.4.56	34056	विशिपतिपदिस्कन्दां व्याप्यमानासेव्यमानयोः
+3.4.57	34057	अस्यतितृषोः क्रियाऽन्तरे कालेषु
+3.4.58	34058	नाम्न्यादिशिग्रहोः
+3.4.59	34059	अव्ययेऽयथाभिप्रेताख्याने कृञः क्त्वाणमुलौ
+3.4.60	34060	तिर्यच्यपवर्गे
+3.4.61	34061	स्वाङ्गे तस्प्रत्यये कृभ्वोः
+3.4.62	34062	नाधाऽर्थप्रत्यये च्व्यर्थे
+3.4.63	34063	तूष्णीमि भुवः
+3.4.64	34064	अन्वच्यानुलोम्ये
+3.4.65	34065	शकधृषज्ञाग्लाघटरभलभक्रमसहार्हास्त्यर्थेषु तुमुन्
+3.4.66	34066	पर्याप्तिवचनेष्वलमर्थेषु
+3.4.67	34067	कर्तरि कृत्
+3.4.68	34068	भव्यगेयप्रवचनीयोपस्थानीयजन्याप्लाव्यापात्या वा
+3.4.69	34069	लः कर्मणि च भावे चाकर्मकेभ्यः
+3.4.70	34070	तयोरेव कृत्यक्तखलर्थाः
+3.4.71	34071	आदिकर्मणि क्तः कर्तरि च
+3.4.72	34072	गत्यर्थाकर्मकश्लिषशीङ्स्थाऽऽसवसजनरुहजीर्यतिभ्यश्च
+3.4.73	34073	दाशगोघ्नौ सम्प्रदाने
+3.4.74	34074	भीमादयोऽपादाने
+3.4.75	34075	ताभ्यामन्यत्रोणादयः
+3.4.76	34076	क्तोऽधिकरणे च ध्रौव्यगतिप्रत्यवसानार्थेभ्यः
+3.4.77	34077	लस्य
+3.4.78	34078	तिप्तस्झिसिप्थस्थमिब्वस्मस् तातांझथासाथांध्वमिड्वहिमहिङ्
+3.4.79	34079	टित आत्मनेपदानां टेरे
+3.4.80	34080	थासस्से
+3.4.81	34081	लिटस्तझयोरेशिरेच्
+3.4.82	34082	परस्मैपदानां णलतुसुस्थलथुसणल्वमाः
+3.4.83	34083	विदो लटो वा
+3.4.84	34084	ब्रुवः पञ्चानामादित आहो ब्रुवः
+3.4.85	34085	लोटो लङ्वत्
+3.4.86	34086	एरुः
+3.4.87	34087	सेर्ह्यपिच्च
+3.4.88	34088	वा छन्दसि
+3.4.89	34089	मेर्निः
+3.4.90	34090	आमेतः
+3.4.91	34091	सवाभ्यां वामौ
+3.4.92	34092	आडुत्तमस्य पिच्च
+3.4.93	34093	एत ऐ
+3.4.94	34094	लेटोऽडाटौ
+3.4.95	34095	आत ऐ
+3.4.96	34096	वैतोऽन्यत्र
+3.4.97	34097	इतश्च लोपः परस्मैपदेषु
+3.4.98	34098	स उत्तमस्य
+3.4.99	34099	नित्यं ङितः
+3.4.100	34100	इतश्च
+3.4.101	34101	तस्थस्थमिपां तांतंतामः
+3.4.102	34102	लिङस्सीयुट्
+3.4.103	34103	यासुट् परस्मैपदेषूदात्तो ङिच्च
+3.4.104	34104	किदाशिषि
+3.4.105	34105	झस्य रन्
+3.4.106	34106	इटोऽत्
+3.4.107	34107	सुट् तिथोः
+3.4.108	34108	झेर्जुस्
+3.4.109	34109	सिजभ्यस्तविदिभ्यश्च
+3.4.110	34110	आतः
+3.4.111	34111	लङः शाकटायनस्यैव
+3.4.112	34112	द्विषश्च
+3.4.113	34113	तिङ्शित्सार्वधातुकम्
+3.4.114	34114	आर्धधातुकं शेषः
+3.4.115	34115	लिट् च
+3.4.116	34116	लिङाशिषि
+3.4.117	34117	छन्दस्युभयथा
+4.1.1	41001	ङ्याप्प्रातिपदिकात्
+4.1.2	41002	स्वौजसमौट्छष्टाभ्याम्भिस्ङेभ्याम्भ्यस्ङसिभ्याम्भ्यस्ङसोसाङ्ङ्योस्सुप्
+4.1.3	41003	स्त्रियाम्
+4.1.4	41004	अजाद्यतष्टाप्
+4.1.5	41005	ऋन्नेभ्यो ङीप्
+4.1.6	41006	उगितश्च
+4.1.7	41007	वनो र च
+4.1.8	41008	पादोऽन्यतरस्याम्
+4.1.9	41009	टाबृचि
+4.1.10	41010	न षट्स्वस्रादिभ्यः
+4.1.11	41011	मनः
+4.1.12	41012	अनो बहुव्रीहेः
+4.1.13	41013	डाबुभाभ्यामन्यतरस्याम्
+4.1.14	41014	अनुपसर्जनात्
+4.1.15	41015	टिड्ढाणञ्द्वयसज्दघ्नञ्मात्रच्तयप्ठक्ठञ्कञ्क्वरपः
+4.1.16	41016	यञश्च
+4.1.17	41017	प्राचां ष्फ तद्धितः
+4.1.18	41018	सर्वत्र लोहितादिकतन्तेभ्यः
+4.1.19	41019	कौरव्यमाण्डूकाभ्यां च
+4.1.20	41020	वयसि प्रथमे
+4.1.21	41021	द्विगोः
+4.1.22	41022	अपरिमाणबिस्ताचितकम्बल्येभ्यो न तद्धितलुकि
+4.1.23	41023	काण्डान्तात् क्षेत्रे
+4.1.24	41024	पुरुषात् प्रमाणेऽन्यतरस्याम्
+4.1.25	41025	बहुव्रीहेरूधसो ङीष्
+4.1.26	41026	संख्याव्ययादेर्ङीप्
+4.1.27	41027	दामहायनान्ताच्च
+4.1.28	41028	अन उपधालोपिनोन्यतरस्याम्
+4.1.29	41029	नित्यं संज्ञाछन्दसोः
+4.1.30	41030	केवलमामकभागधेयपापापरसमानार्यकृत-सुमङ्गलभेषजाच्च
+4.1.31	41031	रात्रेश्चाजसौ
+4.1.32	41032	अन्तर्वत्पतिवतोर्नुक्
+4.1.33	41033	पत्युर्नो यज्ञसंयोगे
+4.1.34	41034	विभाषा सपूर्वस्य
+4.1.35	41035	नित्यं सपत्न्यादिषु
+4.1.36	41036	पूतक्रतोरै च
+4.1.37	41037	वृषाकप्यग्निकुसितकुसिदानामुदात्तः
+4.1.38	41038	मनोरौ वा
+4.1.39	41039	वर्णादनुदात्तात्तोपधात्तो नः
+4.1.40	41040	अन्यतो ङीष्
+4.1.41	41041	षिद्गौरादिभ्यश्च
+4.1.42	41042	जानपदकुण्डगोणस्थलभाजनागकालनीलकुशकामुककबराद्वृत्त्यमत्रावपनाकृत्रिमाश्राणास्थौल्यवर्णानाच्छादनायोविकारमैथुनेच्छाकेशवेशेषु
+4.1.43	41043	शोणात् प्राचाम्
+4.1.44	41044	वोतो गुणवचनात्
+4.1.45	41045	बह्वादिभ्यश्च
+4.1.46	41046	नित्यं छन्दसि
+4.1.47	41047	भुवश्च
+4.1.48	41048	पुंयोगादाख्यायाम्
+4.1.49	41049	इन्द्रवरुणभवशर्वरुद्रमृडहिमारण्ययवयवनमातुलाचार्याणामानुक्
+4.1.50	41050	क्रीतात् करणपूर्वात्
+4.1.51	41051	क्तादल्पाख्यायाम्
+4.1.52	41052	बहुव्रीहेश्चान्तोदात्तात्
+4.1.53	41053	अस्वाङ्गपूर्वपदाद्वा
+4.1.54	41054	स्वाङ्गाच्चोपसर्जनादसंयोगोपधात्
+4.1.55	41055	नासिकोदरौष्ठजङ्घादन्तकर्णशृङ्गाच्च
+4.1.56	41056	न क्रोडादिबह्वचः
+4.1.57	41057	सहनञ्विद्यमानपूर्वाच्च
+4.1.58	41058	नखमुखात् संज्ञायाम्
+4.1.59	41059	दीर्घजिह्वी च च्छन्दसि
+4.1.60	41060	दिक्पूर्वपदान्ङीप्
+4.1.61	41061	वाहः
+4.1.62	41062	सख्यशिश्वीति भाषायाम्
+4.1.63	41063	जातेरस्त्रीविषयादयोपधात्
+4.1.64	41064	पाककर्णपर्णपुष्पफलमूलवालोत्तरपदाच्च
+4.1.65	41065	इतो मनुष्यजातेः
+4.1.66	41066	ऊङुतः
+4.1.67	41067	बाह्वन्तात् संज्ञायाम्
+4.1.68	41068	पङ्गोश्च
+4.1.69	41069	ऊरूत्तरपदादौपम्ये
+4.1.70	41070	संहितशफलक्षणवामादेश्च
+4.1.71	41071	कद्रुकमण्डल्वोश्छन्दसि
+4.1.72	41072	संज्ञायाम्
+4.1.73	41073	शार्ङ्गरवाद्यञो ङीन्
+4.1.74	41074	यङश्चाप्
+4.1.75	41075	आवट्याच्च
+4.1.76	41076	तद्धिताः
+4.1.77	41077	यूनस्तिः
+4.1.78	41078	अणिञोरनार्षयोर्गुरूपोत्तमयोः ष्यङ् गोत्रे
+4.1.79	41079	गोत्रावयवात्
+4.1.80	41080	क्रौड्यादिभ्यश्च
+4.1.81	41081	दैवयज्ञिशौचिवृक्षिसात्यमुग्रिकाण्ठेविद्धिभ्योऽन्यतरस्याम्
+4.1.82	41082	समर्थानां प्रथमाद्वा
+4.1.83	41083	प्राग्दीव्यतोऽण्
+4.1.84	41084	अश्वपत्यादिभ्यश्च
+4.1.85	41085	दित्यदित्यादित्यपत्युत्तरपदाण्ण्यः
+4.1.86	41086	उत्सादिभ्योऽञ्
+4.1.87	41087	स्त्रीपुंसाभ्यां नञ्स्नञौ भवनात्
+4.1.88	41088	द्विगोर्लुगनपत्ये
+4.1.89	41089	गोत्रेऽलुगचि
+4.1.90	41090	यूनि लुक्
+4.1.91	41091	फक्फिञोरन्यतरस्याम्
+4.1.92	41092	तस्यापत्यम्
+4.1.93	41093	एको गोत्रे
+4.1.94	41094	गोत्राद्यून्यस्त्रियाम्
+4.1.95	41095	अत इञ्
+4.1.96	41096	बाह्वादिभ्यश्च
+4.1.97	41097	सुधातुरकङ् च
+4.1.98	41098	गोत्रे कुञ्जादिभ्यश्च्फञ्
+4.1.99	41099	नडादिभ्यः फक्
+4.1.100	41100	हरितादिभ्योऽञः
+4.1.101	41101	यञिञोश्च
+4.1.102	41102	शरद्वच्छुनकदर्भाद्भृगुवत्साग्रायणेषु
+4.1.103	41103	द्रोणपर्वतजीवन्तादन्यतरस्याम्
+4.1.104	41104	अनृष्यानन्तर्ये बिदादिभ्योऽञ्
+4.1.105	41105	गर्गादिभ्यो यञ्
+4.1.106	41106	मधुबभ्र्वोर्ब्राह्मणकौशिकयोः
+4.1.107	41107	कपिबोधादाङ्गिरसे
+4.1.108	41108	वतण्डाच्च
+4.1.109	41109	लुक् स्त्रियाम्
+4.1.110	41110	अश्वादिभ्यः फञ्
+4.1.111	41111	भर्गात् त्रैगर्ते
+4.1.112	41112	शिवादिभ्योऽण्
+4.1.113	41113	अवृद्धाभ्यो नदीमानुषीभ्यस्तन्नामिकाभ्यः
+4.1.114	41114	ऋष्यन्धकवृष्णिकुरुभ्यश्च
+4.1.115	41115	मातुरुत् संख्यासम्भद्रपूर्वायाः
+4.1.116	41116	कन्यायाः कनीन च
+4.1.117	41117	विकर्णशुङ्गच्छगलाद्वत्सभरद्वाजात्रिषु
+4.1.118	41118	पीलाया वा
+4.1.119	41119	ढक् च मण्डूकात्
+4.1.120	41120	स्त्रीभ्यो ढक्
+4.1.121	41121	द्व्यचः
+4.1.122	41122	इतश्चानिञः
+4.1.123	41123	शुभ्रादिभ्यश्च
+4.1.124	41124	विकर्णकुषीतकात् काश्यपे
+4.1.125	41125	भ्रुवो वुक् च
+4.1.126	41126	कल्याण्यादीनामिनङ्
+4.1.127	41127	कुलटाया वा
+4.1.128	41128	चटकाया ऐरक्
+4.1.129	41129	गोधाया ढ्रक्
+4.1.130	41130	आरगुदीचाम्
+4.1.131	41131	क्षुद्राभ्यो वा
+4.1.132	41132	पितृष्वसुश्छण्
+4.1.133	41133	ढकि लोपः
+4.1.134	41134	मातृष्वसुश्च
+4.1.135	41135	चतुष्पाद्भ्यो ढञ्
+4.1.136	41136	गृष्ट्यादिभ्यश्च
+4.1.137	41137	राजश्वशुराद्यत्
+4.1.138	41138	क्षत्राद्घः
+4.1.139	41139	कुलात् खः
+4.1.140	41140	अपूर्वपदादन्यतरस्यां यड्ढकञौ
+4.1.141	41141	महाकुलादञ्खञौ
+4.1.142	41142	दुष्कुलाड्ढक्
+4.1.143	41143	स्वसुश्छः
+4.1.144	41144	भ्रातुर्व्यच्च
+4.1.145	41145	व्यन् सपत्ने
+4.1.146	41146	रेवत्यादिभ्यष्ठक्
+4.1.147	41147	गोत्रस्त्रियाः कुत्सने ण च
+4.1.148	41148	वृद्धाट्ठक् सौवीरेषु बहुलम्
+4.1.149	41149	फेश्छ च
+4.1.150	41150	फाण्टाहृतिमिमताभ्यां णफिञौ
+4.1.151	41151	कुर्वादिभ्यो ण्यः
+4.1.152	41152	सेनान्तलक्षणकारिभ्यश्च
+4.1.153	41153	उदीचामिञ्
+4.1.154	41154	तिकादिभ्यः फिञ्
+4.1.155	41155	कौसल्यकार्मार्याभ्यां च
+4.1.156	41156	अणो द्व्यचः
+4.1.157	41157	उदीचां वृद्धादगोत्रात्
+4.1.158	41158	वाकिनादीनां कुक् च
+4.1.159	41159	पुत्रान्तादन्यतरस्याम्
+4.1.160	41160	प्राचामवृद्धात् फिन् बहुलम्
+4.1.161	41161	मनोर्जातावञ्यतौ षुक् च
+4.1.162	41162	अपत्यं पौत्रप्रभृति गोत्रम्
+4.1.163	41163	जीवति तु वंश्ये युवा
+4.1.164	41164	भ्रातरि च ज्यायसि
+4.1.165	41165	वान्यस्मिन् सपिण्डे स्थविरतरे जीवति
+4.1.166	41166	वृद्धस्य च पूजायाम्
+4.1.167	41167	यूनश्च कुत्सायाम्
+4.1.168	41168	जनपदशब्दात् क्षत्रियादञ्
+4.1.169	41169	साल्वेयगान्धारिभ्यां च
+4.1.170	41170	द्व्यञ्मगधकलिङ्गसूरमसादण्
+4.1.171	41171	वृद्धेत्कोसलाजादाञ्ञ्यङ्
+4.1.172	41172	कुरुनादिभ्यो ण्यः
+4.1.173	41173	साल्वावयवप्रत्यग्रथकलकूटाश्मकादिञ्
+4.1.174	41174	ते तद्राजाः
+4.1.175	41175	कम्बोजाल्लुक्
+4.1.176	41176	स्त्रियामवन्तिकुन्तिकुरुभ्यश्च
+4.1.177	41177	अतश्च
+4.1.178	41178	न प्राच्यभर्गादियौधेयादिभ्यः
+4.2.1	42001	तेन रक्तं रागात्
+4.2.2	42002	लाक्षारोचनाशकलकर्दमाट्ठक्
+4.2.3	42003	नक्षत्रेण युक्तः कालः
+4.2.4	42004	लुबविशेषे
+4.2.5	42005	संज्ञायां श्रवणाश्वत्थाभ्याम्
+4.2.6	42006	द्वन्द्वाच्छः
+4.2.7	42007	दृष्टं साम
+4.2.8	42008	कलेर्ढक्
+4.2.9	42009	वामदेवाड्ड्यड्ड्यौ
+4.2.10	42010	परिवृतो रथः
+4.2.11	42011	पाण्डुकम्बलादिनिः
+4.2.12	42012	द्वैपवैयाघ्रादञ्
+4.2.13	42013	कौमारापूर्ववचने
+4.2.14	42014	तत्रोद्धृतममत्रेभ्यः
+4.2.15	42015	स्थण्डिलाच्छयितरि व्रते
+4.2.16	42016	संस्कृतं भक्षाः
+4.2.17	42017	शूलोखाद्यत्
+4.2.18	42018	दध्नष्ठक्
+4.2.19	42019	उदश्वितोऽन्यतरस्याम्
+4.2.20	42020	क्षीराड्ढञ्
+4.2.21	42021	सास्मिन् पौर्णमासीति संज्ञायाम्
+4.2.22	42022	आग्रहायण्यश्वत्थाट्ठक्
+4.2.23	42023	विभाषा फाल्गुनीश्रवणाकार्त्तिकीचैत्रीभ्यः
+4.2.24	42024	सास्य देवता
+4.2.25	42025	कस्येत्
+4.2.26	42026	शुक्राद्घन्
+4.2.27	42027	अपोनप्त्रपान्नप्तृभ्यां घः
+4.2.28	42028	छ च
+4.2.29	42029	महेन्द्राद्घाणौ च
+4.2.30	42030	सोमाट्ट्यण्
+4.2.31	42031	वाय्वृतुपित्रुषसो यत्
+4.2.32	42032	द्यावापृथिवीशुनासीरमरुत्वदग्नीषोमवास्तोष्पतिगृहमेधाच्छ च
+4.2.33	42033	अग्नेर्ढक्
+4.2.34	42034	कालेभ्यो भववत्
+4.2.35	42035	महाराजप्रोष्ठपदाट्ठञ्
+4.2.36	42036	पितृव्यमातुलमातामहपितामहाः
+4.2.37	42037	तस्य समूहः
+4.2.38	42038	भिक्षादिभ्योऽण्
+4.2.39	42039	गोत्रोक्षोष्ट्रोरभ्रराजराजन्यराजपुत्रवत्समनुष्याजाद्वुञ्
+4.2.40	42040	केदाराद्यञ् च
+4.2.41	42041	ठञ् कवचिनश्च
+4.2.42	42042	ब्राह्मणमाणववाडवाद्यन्
+4.2.43	42043	ग्रामजनबन्धुसहायेभ्यः तल्
+4.2.44	42044	अनुदात्तादेरञ्
+4.2.45	42045	खण्डिकादिभ्यश्च
+4.2.46	42046	चरणेभ्यो धर्मवत्
+4.2.47	42047	अचित्तहस्तिधेनोष्ठक्
+4.2.48	42048	केशाश्वाभ्यां यञ्छावन्यतरस्याम्
+4.2.49	42049	पाशादिभ्यो यः
+4.2.50	42050	खलगोरथात्
+4.2.51	42051	इनित्रकट्यचश्च
+4.2.52	42052	विषयो देशे
+4.2.53	42053	राजन्यादिभ्यो वुञ्
+4.2.54	42054	भौरिक्याद्यैषुकार्यादिभ्यो विधल्भक्तलौ
+4.2.55	42055	सोऽस्यादिरिति च्छन्दसः प्रगाथेषु
+4.2.56	42056	संग्रामे प्रयोजनयोद्धृभ्यः
+4.2.57	42057	तदस्यां प्रहरणमिति क्रीडायाम् णः
+4.2.58	42058	घञः साऽस्यां क्रियेति ञः
+4.2.59	42059	तदधीते तद्वेद
+4.2.60	42060	क्रतूक्थादिसूत्रान्ताट्ठक्
+4.2.61	42061	क्रमादिभ्यो वुन्
+4.2.62	42062	अनुब्राह्मणादिनिः
+4.2.63	42063	वसन्तादिभ्यष्ठक्
+4.2.64	42064	प्रोक्ताल्लुक्
+4.2.65	42065	सूत्राच्च कोपधात्
+4.2.66	42066	छन्दोब्राह्मणानि च तद्विषयाणि
+4.2.67	42067	तदस्मिन्नस्तीति देशे तन्नाम्नि
+4.2.68	42068	तेन निर्वृत्तम्
+4.2.69	42069	तस्य निवासः
+4.2.70	42070	अदूरभवश्च
+4.2.71	42071	ओरञ्
+4.2.72	42072	मतोश्च बह्वजङ्गात्
+4.2.73	42073	बह्वचः कूपेषु
+4.2.74	42074	उदक् च विपाशः
+4.2.75	42075	संकलादिभ्यश्च
+4.2.76	42076	स्त्रीषु सौवीरसाल्वप्राक्षु
+4.2.77	42077	सुवास्त्वादिभ्योऽण्
+4.2.78	42078	रोणी
+4.2.79	42079	कोपधाच्च
+4.2.80	42080	वुञ्छण्कठजिलसेनिरढञ्ण्ययफक्फिञिञ्ञ्यकक्ठकोऽरीहणकृशाश्वर्श्यकुमुदकाशतृणप्रेक्षाऽश्मसखिसंकाशबलपक्षकर्णसुतंगमप्रगदिन्वराहकुमुदादिभ्यः
+4.2.81	42081	जनपदे लुप्
+4.2.82	42082	वरणादिभ्यश्च
+4.2.83	42083	शर्कराया वा
+4.2.84	42084	ठक्छौ च
+4.2.85	42085	नद्यां मतुप्
+4.2.86	42086	मध्वादिभ्यश्च
+4.2.87	42087	कुमुदनडवेतसेभ्यो ड्मतुप्
+4.2.88	42088	नडशादाड्ड्वलच्
+4.2.89	42089	शिखाया वलच्
+4.2.90	42090	उत्करादिभ्यश्छः
+4.2.91	42091	नडादीनां कुक् च
+4.2.92	42092	शेषे
+4.2.93	42093	राष्ट्रावारपाराद्घखौ
+4.2.94	42094	ग्रामाद्यखञौ
+4.2.95	42095	कत्र्यादिभ्यो ढकञ्
+4.2.96	42096	कुलकुक्षिग्रीवाभ्यः श्वास्यलंकारेषु
+4.2.97	42097	नद्यादिभ्यो ढक्
+4.2.98	42098	दक्षिणापश्चात्पुरसस्त्यक्
+4.2.99	42099	कापिश्याः ष्फक्
+4.2.100	42100	रंकोरमनुष्येऽण् च
+4.2.101	42101	द्युप्रागपागुदक्प्रतीचो यत्
+4.2.102	42102	कन्थायाष्ठक्
+4.2.103	42103	वर्णौ वुक्
+4.2.104	42104	अव्ययात्त्यप्
+4.2.105	42105	ऐषमोह्यःश्वसोऽन्यतरस्याम्
+4.2.106	42106	तीररूप्योत्तरपदादञ्ञौ
+4.2.107	42107	दिक्पूर्वपदादसंज्ञायां ञः
+4.2.108	42108	मद्रेभ्योऽञ्
+4.2.109	42109	उदीच्यग्रामाच्च बह्वचोऽन्तोदात्तात्
+4.2.110	42110	प्रस्थोत्तरपदपलद्यादिकोपधादण्
+4.2.111	42111	कण्वादिभ्यो गोत्रे
+4.2.112	42112	इञश्च
+4.2.113	42113	न द्व्यचः प्राच्यभरतेषु
+4.2.114	42114	वृद्धाच्छः
+4.2.115	42115	भवतष्ठक्छसौ
+4.2.116	42116	काश्यादिभ्यष्ठञ्ञिठौ
+4.2.117	42117	वाहीकग्रामेभ्यश्च
+4.2.118	42118	विभाषोशीनरेषु
+4.2.119	42119	ओर्देशे ठञ्
+4.2.120	42120	वृद्धात् प्राचाम्
+4.2.121	42121	धन्वयोपधाद्वुञ्
+4.2.122	42122	प्रस्थपुरवहान्ताच्च
+4.2.123	42123	रोपधेतोः प्राचाम्
+4.2.124	42124	जनपदतदवध्योश्च
+4.2.125	42125	अवृद्धादपि बहुवचनविषयात्
+4.2.126	42126	कच्छाग्निवक्त्रवर्त्तोत्तरपदात्
+4.2.127	42127	धूमादिभ्यश्च
+4.2.128	42128	नगरात् कुत्सनप्रावीण्ययोः
+4.2.129	42129	अरण्यान्मनुष्ये
+4.2.130	42130	विभाषा कुरुयुगन्धराभ्याम्
+4.2.131	42131	मद्रवृज्योः कन्
+4.2.132	42132	कोपधादण्
+4.2.133	42133	कच्छादिभ्यश्च
+4.2.134	42134	मनुष्यतत्स्थयोर्वुञ्
+4.2.135	42135	अपदातौ साल्वात्
+4.2.136	42136	गोयवाग्वोश्च
+4.2.137	42137	गर्तोत्तरपदाच्छः
+4.2.138	42138	गहादिभ्यश्च
+4.2.139	42139	प्राचां कटादेः
+4.2.140	42140	राज्ञः क च
+4.2.141	42141	वृद्धादकेकान्तखोपधात्
+4.2.142	42142	कन्थापलदनगरग्रामहृदोत्तरपदात्
+4.2.143	42143	पर्वताच्च
+4.2.144	42144	विभाषाऽमनुष्ये
+4.2.145	42145	कृकणपर्णाद्भारद्वाजे
+4.3.1	43001	युष्मदस्मदोरन्यतरस्यां खञ् च
+4.3.2	43002	तस्मिन्नणि च युष्माकास्माकौ
+4.3.3	43003	तवकममकावेकवचने
+4.3.4	43004	अर्धाद्यत्
+4.3.5	43005	परावराधमोत्तमपूर्वाच्च
+4.3.6	43006	दिक्पूर्वपदाट्ठञ् च
+4.3.7	43007	ग्रामजनपदैकदेशादञ्ठञौ
+4.3.8	43008	मध्यान्मः
+4.3.9	43009	अ साम्प्रतिके
+4.3.10	43010	द्वीपादनुसमुद्रं यञ्
+4.3.11	43011	कालाट्ठञ्
+4.3.12	43012	श्राद्धे शरदः
+4.3.13	43013	विभाषा रोगातपयोः
+4.3.14	43014	निशाप्रदोषाभ्यां च
+4.3.15	43015	श्वसस्तुट् च
+4.3.16	43016	संधिवेलाद्यृतुनक्षत्रेभ्योऽण्
+4.3.17	43017	प्रावृष एण्यः
+4.3.18	43018	वर्षाभ्यष्ठक्
+4.3.19	43019	छन्दसि ठञ्
+4.3.20	43020	वसन्ताच्च
+4.3.21	43021	हेमन्ताच्च
+4.3.22	43022	सर्वत्राण् च तलोपश्च
+4.3.23	43023	सायंचिरम्प्राह्णेप्रगेऽव्ययेभ्यष्ट्युट्युलौ तुट् च
+4.3.24	43024	विभाषा पूर्वाह्णापराह्णाभ्याम्
+4.3.25	43025	तत्र जातः
+4.3.26	43026	प्रावृषष्ठप्
+4.3.27	43027	संज्ञायां शरदो वुञ्
+4.3.28	43028	पूर्वाह्णापराह्णार्द्रामूलप्रदोषावस्कराद्वुन्
+4.3.29	43029	पथः पन्थ च
+4.3.30	43030	अमावास्याया वा
+4.3.31	43031	अ च
+4.3.32	43032	सिन्ध्वपकराभ्यां कन्
+4.3.33	43033	अणञौ च
+4.3.34	43034	श्रविष्ठाफल्गुन्यनुराधास्वातितिष्यपुनर्वसुहस्तविशाखाषाढाबहुलाल्लुक्
+4.3.35	43035	स्थानान्तगोशालखरशालाच्च
+4.3.36	43036	वत्सशालाभिजिदश्वयुक्छतभिषजो वा
+4.3.37	43037	नक्षत्रेभ्यो बहुलम्
+4.3.38	43038	कृतलब्धक्रीतकुशलाः
+4.3.39	43039	प्रायभवः
+4.3.40	43040	उपजानूपकर्णोपनीवेष्ठक्
+4.3.41	43041	संभूते
+4.3.42	43042	कोशाड्ढञ्
+4.3.43	43043	कालात् साधुपुष्प्यत्पच्यमानेषु
+4.3.44	43044	उप्ते च
+4.3.45	43045	आश्वयुज्या वुञ्
+4.3.46	43046	ग्रीष्मवसन्तादन्यतरस्याम्
+4.3.47	43047	देयमृणे
+4.3.48	43048	कलाप्यश्वत्थयवबुसाद्वुन्
+4.3.49	43049	ग्रीष्मावरसमाद्वुञ्
+4.3.50	43050	संवत्सराग्रहायणीभ्यां ठञ् च
+4.3.51	43051	व्याहरति मृगः
+4.3.52	43052	तदस्य सोढम्
+4.3.53	43053	तत्र भवः
+4.3.54	43054	दिगादिभ्यो यत्
+4.3.55	43055	शरीरावयवाच्च
+4.3.56	43056	दृतिकुक्षिकलशिवस्त्यस्त्यहेर्ढञ्
+4.3.57	43057	ग्रीवाभ्योऽण् च
+4.3.58	43058	गम्भीराञ्ञ्यः
+4.3.59	43059	अव्ययीभावाच्च
+4.3.60	43060	अन्तःपूर्वपदाट्ठञ्
+4.3.61	43061	ग्रामात् पर्यनुपूर्वात्
+4.3.62	43062	जिह्वामूलाङ्गुलेश्छः
+4.3.63	43063	वर्गान्ताच्च
+4.3.64	43064	अशब्दे यत्खावन्यतरस्याम्
+4.3.65	43065	कर्णललाटात् कनलंकारे
+4.3.66	43066	तस्य व्याख्यान इति च व्याख्यातव्यनाम्नः
+4.3.67	43067	बह्वचोऽन्तोदात्ताट्ठञ्
+4.3.68	43068	क्रतुयज्ञेभ्यश्च
+4.3.69	43069	अध्यायेष्वेवर्षेः
+4.3.70	43070	पौरोडाशपुरोडाशात् ष्ठन्
+4.3.71	43071	छन्दसो यदणौ
+4.3.72	43072	द्व्यजृद्ब्राह्मणर्क्प्रथमाध्वरपुरश्चरणनामाख्याताट्ठक्
+4.3.73	43073	अणृगयनादिभ्यः
+4.3.74	43074	तत आगतः
+4.3.75	43075	ठगायस्थानेभ्यः
+4.3.76	43076	शुण्डिकादिभ्योऽण्
+4.3.77	43077	विद्यायोनिसंबन्धेभ्यो वुञ्
+4.3.78	43078	ऋतष्ठञ्
+4.3.79	43079	पितुर्यच्च
+4.3.80	43080	गोत्रादङ्कवत्
+4.3.81	43081	हेतुमनुष्येभ्योऽन्यतरस्यां रूप्यः
+4.3.82	43082	मयट् च
+4.3.83	43083	प्रभवति
+4.3.84	43084	विदूराञ्ञ्यः
+4.3.85	43085	तद्गच्छति पथिदूतयोः
+4.3.86	43086	अभिनिष्क्रामति द्वारम्
+4.3.87	43087	अधिकृत्य कृते ग्रन्थे
+4.3.88	43088	शिशुक्रन्दयमसभद्वन्द्वेन्द्रजननादिभ्यश्छः
+4.3.89	43089	सोऽस्य निवासः
+4.3.90	43090	अभिजनश्च
+4.3.91	43091	आयुधजीविभ्यश्छः पर्वते
+4.3.92	43092	शण्डिकादिभ्यो ञ्यः
+4.3.93	43093	सिन्धुतक्षशिलादिभ्योऽणञौ
+4.3.94	43094	तूदीशलातुरवर्मतीकूचवाराड्ढक्छण्ढञ्यकः
+4.3.95	43095	भक्तिः
+4.3.96	43096	अचित्ताददेशकालाट्ठक्
+4.3.97	43097	महाराजाट्ठञ्
+4.3.98	43098	वासुदेवार्जुनाभ्यां वुन्
+4.3.99	43099	गोत्रक्षत्रियाख्येभ्यो बहुलं वुञ्
+4.3.100	43100	जनपदिनां जनपदवत् सर्वं जनपदेन समानशब्दानां बहुवचने
+4.3.101	43101	तेन प्रोक्तम्
+4.3.102	43102	तित्तिरिवरतन्तुखण्डिकोखाच्छण्
+4.3.103	43103	काश्यपकौशिकाभ्यामृषिभ्यां णिनिः
+4.3.104	43104	कलापिवैशम्पायनान्तेवासिभ्यश्च
+4.3.105	43105	पुराणप्रोक्तेषु ब्राह्मणकल्पेषु
+4.3.106	43106	शौनकादिभ्यश्छन्दसि
+4.3.107	43107	कठचरकाल्लुक्
+4.3.108	43108	कलापिनोऽण्
+4.3.109	43109	छगलिनो ढिनुक्
+4.3.110	43110	पाराशर्यशिलालिभ्यां भिक्षुनटसूत्रयोः
+4.3.111	43111	कर्मन्दकृशाश्वादिनिः
+4.3.112	43112	तेनैकदिक्
+4.3.113	43113	तसिश्च
+4.3.114	43114	उरसो यच्च
+4.3.115	43115	उपज्ञाते
+4.3.116	43116	कृते ग्रन्थे
+4.3.117	43117	संज्ञायाम्
+4.3.118	43118	कुलालादिभ्यो वुञ्
+4.3.119	43119	क्षुद्राभ्रमरवटरपादपादञ्
+4.3.120	43120	तस्येदम्
+4.3.121	43121	रथाद्यत्
+4.3.122	43122	पत्रपूर्वादञ्
+4.3.123	43123	पत्राध्वर्युपरिषदश्च
+4.3.124	43124	हलसीराट्ठक्
+4.3.125	43125	द्वन्द्वाद्वुन् वैरमैथुनिकयोः
+4.3.126	43126	गोत्रचरणाद्वुञ्
+4.3.127	43127	संघाङ्कलक्षणेष्वञ्यञिञामण्
+4.3.128	43128	शाकलाद्वा
+4.3.129	43129	छन्दोगौक्थिकयाज्ञिकबह्वृचनटाञ्ञ्यः
+4.3.130	43130	न दण्डमाणवान्तेवासिषु
+4.3.131	43131	रैवतिकादिभ्यश्छः
+4.3.132	43132	कौपिञ्जलहास्तिपदादण्
+4.3.133	43133	आथर्वणिकस्येकलोपश्च
+4.3.134	43134	तस्य विकारः
+4.3.135	43135	अवयवे च प्राण्योषधिवृक्षेभ्यः
+4.3.136	43136	बिल्वादिभ्योऽण्
+4.3.137	43137	कोपधाच्च
+4.3.138	43138	त्रपुजतुनोः षुक्
+4.3.139	43139	ओरञ्
+4.3.140	43140	अनुदात्तादेश्च
+4.3.141	43141	पलाशादिभ्यो वा
+4.3.142	43142	शम्याष्ट्लञ्
+4.3.143	43143	मयड्वैतयोर्भाषायामभक्ष्याच्छादनयोः
+4.3.144	43144	नित्यं वृद्धशरादिभ्यः
+4.3.145	43145	गोश्च पुरीषे
+4.3.146	43146	पिष्टाच्च
+4.3.147	43147	संज्ञायां कन्
+4.3.148	43148	व्रीहेः पुरोडाशे
+4.3.149	43149	असंज्ञायां तिलयवाभ्याम्
+4.3.150	43150	द्व्यचश्छन्दसि
+4.3.151	43151	नोत्वद्वर्ध्रबिल्वात्
+4.3.152	43152	तालादिभ्योऽण्
+4.3.153	43153	जातरूपेभ्यः परिमाणे
+4.3.154	43154	प्राणिरजतादिभ्योऽञ्
+4.3.155	43155	ञितश्च तत्प्रत्ययात्
+4.3.156	43156	क्रीतवत् परिमाणात्
+4.3.157	43157	उष्ट्राद्वुञ्
+4.3.158	43158	उमोर्णयोर्वा
+4.3.159	43159	एण्या ढञ्
+4.3.160	43160	गोपयसोर्यत्
+4.3.161	43161	द्रोश्च
+4.3.162	43162	माने वयः
+4.3.163	43163	फले लुक्
+4.3.164	43164	प्लक्षादिभ्योऽण्
+4.3.165	43165	जम्ब्वा वा
+4.3.166	43166	लुप् च
+4.3.167	43167	हरीतक्यादिभ्यश्च
+4.3.168	43168	कंसीयपरशव्ययोर्यञञौ लुक् च
+4.4.1	44001	प्राग्वहतेष्ठक्
+4.4.2	44002	तेन दीव्यति खनति जयति जितम्
+4.4.3	44003	संस्कृतम्
+4.4.4	44004	कुलत्थकोपधादण्
+4.4.5	44005	तरति
+4.4.6	44006	गोपुच्छाट्ठञ्
+4.4.7	44007	नौद्व्यचष्ठन्
+4.4.8	44008	चरति
+4.4.9	44009	आकर्षात् ष्ठल्
+4.4.10	44010	पर्पादिभ्यः ष्ठन्
+4.4.11	44011	श्वगणाट्ठञ्च
+4.4.12	44012	वेतनादिभ्यो जीवति
+4.4.13	44013	वस्नक्रयविक्रयाट्ठन्
+4.4.14	44014	आयुधाच्छ च
+4.4.15	44015	हरत्युत्सङ्गादिभ्यः
+4.4.16	44016	भस्त्रादिभ्यः ष्ठन्
+4.4.17	44017	विभाषा विवधवीवधात्
+4.4.18	44018	अण् कुटिलिकायाः
+4.4.19	44019	निर्वृत्तेऽक्षद्यूतादिभ्यः
+4.4.20	44020	क्त्रेर्मम् नित्यम्
+4.4.21	44021	अपमित्ययाचिताभ्यां कक्कनौ
+4.4.22	44022	संसृष्टे
+4.4.23	44023	चूर्णादिनिः
+4.4.24	44024	लवणाल्लुक्
+4.4.25	44025	मुद्गादण्
+4.4.26	44026	व्यञ्जनैरुपसिक्ते
+4.4.27	44027	ओजस्सहोऽम्भसा वर्तते
+4.4.28	44028	तत् प्रत्यनुपूर्वमीपलोमकूलम्
+4.4.29	44029	परिमुखं च
+4.4.30	44030	प्रयच्छति गर्ह्यम्
+4.4.31	44031	कुसीददशैकादशात् ष्ठन्ष्ठचौ
+4.4.32	44032	उञ्छति
+4.4.33	44033	रक्षति
+4.4.34	44034	शब्ददर्दुरं करोति
+4.4.35	44035	पक्षिमत्स्यमृगान् हन्ति
+4.4.36	44036	परिपन्थं च तिष्ठति
+4.4.37	44037	माथोत्तरपदपदव्यनुपदं धावति
+4.4.38	44038	आक्रन्दाट्ठञ्च
+4.4.39	44039	पदोत्तरपदं गृह्णाति
+4.4.40	44040	प्रतिकण्ठार्थललामं च
+4.4.41	44041	धर्मं चरति
+4.4.42	44042	प्रतिपथमेति ठंश्च
+4.4.43	44043	समवायान् समवैति
+4.4.44	44044	परिषदो ण्यः
+4.4.45	44045	सेनाया वा
+4.4.46	44046	संज्ञायां ललाटकुक्कुट्यौ पश्यति
+4.4.47	44047	तस्य धर्म्यम्
+4.4.48	44048	अण् महिष्यादिभ्यः
+4.4.49	44049	ऋतोऽञ्
+4.4.50	44050	अवक्रयः
+4.4.51	44051	तदस्य पण्यम्
+4.4.52	44052	लवणाट्ठञ्
+4.4.53	44053	किशरादिभ्यः ष्ठन्
+4.4.54	44054	शलालुनोऽन्यतरस्याम्
+4.4.55	44055	शिल्पम्
+4.4.56	44056	मड्डुकझर्झरादणन्यतरस्याम्
+4.4.57	44057	प्रहरणम्
+4.4.58	44058	परश्वधाट्ठञ्च
+4.4.59	44059	शक्तियष्ट्योरीकक्
+4.4.60	44060	अस्तिनास्तिदिष्टं मतिः
+4.4.61	44061	शीलम्
+4.4.62	44062	छत्रादिभ्यो णः
+4.4.63	44063	कर्माध्ययने वृत्तम्
+4.4.64	44064	बह्वच्पूर्वपदाट्ठच्
+4.4.65	44065	हितं भक्षाः
+4.4.66	44066	तदस्मै दीयते नियुक्तम्
+4.4.67	44067	श्राणामांसौदनाट्टिठन्
+4.4.68	44068	भक्तादणन्यतरस्याम्
+4.4.69	44069	तत्र नियुक्तः
+4.4.70	44070	अगारान्ताट्ठन्
+4.4.71	44071	अध्यायिन्यदेशकालात्
+4.4.72	44072	कठिनान्तप्रस्तारसंस्थानेषु व्यवहरति
+4.4.73	44073	निकटे वसति
+4.4.74	44074	आवसथात् ष्ठल्
+4.4.75	44075	प्राग्घिताद्यत्
+4.4.76	44076	तद्वहति रथयुगप्रासङ्गम्
+4.4.77	44077	धुरो यड्ढकौ
+4.4.78	44078	खः सर्वधुरात्
+4.4.79	44079	एकधुराल्लुक् च
+4.4.80	44080	शकटादण्
+4.4.81	44081	हलसीराट्ठक्
+4.4.82	44082	संज्ञायां जन्याः
+4.4.83	44083	विध्यत्यधनुषा
+4.4.84	44084	धनगणं लब्धा
+4.4.85	44085	अन्नाण्णः
+4.4.86	44086	वशं गतः
+4.4.87	44087	पदमस्मिन् दृश्यम्
+4.4.88	44088	मूलमस्याबर्हि
+4.4.89	44089	संज्ञायां धेनुष्या
+4.4.90	44090	गृहपतिना संयुक्ते ञ्यः
+4.4.91	44091	नौवयोधर्मविषमूलमूलसीतातुलाभ्यस्तार्यतुल्यप्राप्यवध्यानाम्यसमसमितसम्मितेषु
+4.4.92	44092	धर्मपथ्यर्थन्यायादनपेते
+4.4.93	44093	छन्दसो निर्मिते
+4.4.94	44094	उरसोऽण् च
+4.4.95	44095	हृदयस्य प्रियः
+4.4.96	44096	बन्धने चर्षौ
+4.4.97	44097	मतजनहलात् करणजल्पकर्षेषु
+4.4.98	44098	तत्र साधुः
+4.4.99	44099	प्रतिजनादिभ्यः खञ्
+4.4.100	44100	भक्ताण्णः
+4.4.101	44101	परिषदो ण्यः
+4.4.102	44102	कथादिभ्यष्ठक्
+4.4.103	44103	गुडादिभ्यष्ठञ्
+4.4.104	44104	पथ्यतिथिवसतिस्वपतेर्ढञ्
+4.4.105	44105	सभाया यः
+4.4.106	44106	ढश्छन्दसि
+4.4.107	44107	समानतीर्थे वासी
+4.4.108	44108	समानोदरे शयित ओ चोदात्तः
+4.4.109	44109	सोदराद्यः
+4.4.110	44110	भवे छन्दसि
+4.4.111	44111	पाथोनदीभ्यां ड्यण्
+4.4.112	44112	वेशन्तहिमवद्भ्यामण्
+4.4.113	44113	स्रोतसो विभाषा ड्यड्ड्यौ
+4.4.114	44114	सगर्भसयूथसनुताद्यन्
+4.4.115	44115	तुग्राद्घन्
+4.4.116	44116	अग्राद्यत्
+4.4.117	44117	घच्छौ च
+4.4.118	44118	समुद्राभ्राद्घः
+4.4.119	44119	बर्हिषि दत्तम्
+4.4.120	44120	दूतस्य भागकर्मणी
+4.4.121	44121	रक्षोयातूनां हननी
+4.4.122	44122	रेवतीजगतीहविष्याभ्यः प्रशस्ये
+4.4.123	44123	असुरस्य स्वम्
+4.4.124	44124	मायायामण्
+4.4.125	44125	तद्वानासामुपधानो मन्त्र इतीष्टकासु लुक् च मतोः
+4.4.126	44126	अश्विमानण्
+4.4.127	44127	वयस्यासु मूर्ध्नो मतुप्
+4.4.128	44128	मत्वर्थे मासतन्वोः
+4.4.129	44129	मधोर्ञ च
+4.4.130	44130	ओजसोऽहनि यत्खौ
+4.4.131	44131	वेशोयशआदेर्भगाद्यल्
+4.4.132	44132	ख च
+4.4.133	44133	पूर्वैः कृतमिनयौ च
+4.4.134	44134	अद्भिः संस्कृतम्
+4.4.135	44135	सहस्रेण संमितौ घः
+4.4.136	44136	मतौ च
+4.4.137	44137	सोममर्हति यः
+4.4.138	44138	मये च
+4.4.139	44139	मधोः
+4.4.140	44140	वसोः समूहे च
+4.4.141	44141	नक्षत्राद्घः
+4.4.142	44142	सर्वदेवात् तातिल्
+4.4.143	44143	शिवशमरिष्टस्य करे
+4.4.144	44144	भावे च
+5.1.1	51001	प्राक् क्रीताच्छः
+5.1.2	51002	उगवादिभ्यो यत्
+5.1.3	51003	कम्बलाच्च संज्ञायाम्
+5.1.4	51004	विभाषा हविरपूपादिभ्यः
+5.1.5	51005	तस्मै हितम्
+5.1.6	51006	शरीरावयवाद्यत्
+5.1.7	51007	खलयवमाषतिलवृषब्रह्मणश्च
+5.1.8	51008	अजाविभ्यां थ्यन्
+5.1.9	51009	आत्मन्विश्वजनभोगोत्तरपदात् खः
+5.1.10	51010	सर्वपुरुषाभ्यां णढञौ
+5.1.11	51011	माणवचरकाभ्यां खञ्
+5.1.12	51012	तदर्थं विकृतेः प्रकृतौ
+5.1.13	51013	छदिरुपधिबलेर्ढञ्
+5.1.14	51014	ऋषभोपानहोर्ञ्यः
+5.1.15	51015	चर्मणोऽञ्
+5.1.16	51016	तदस्य तदस्मिन् स्यादिति
+5.1.17	51017	परिखाया ढञ्
+5.1.18	51018	प्राग्वतेष्ठञ्
+5.1.19	51019	आर्हादगोपुच्छसंख्यापरिमाणाट्ठक्
+5.1.20	51020	असमासे निष्कादिभ्यः
+5.1.21	51021	शताच्च ठन्यतावशते
+5.1.22	51022	संख्याया अतिशदन्तायाः कन्
+5.1.23	51023	वतोरिड्वा
+5.1.24	51024	विंशतित्रिंशद्भ्यां ड्वुन्नसंज्ञायाम्
+5.1.25	51025	कंसाट्टिठन्
+5.1.26	51026	शूर्पादञन्यतरस्याम्
+5.1.27	51027	शतमानविंशतिकसहस्रवसनादण्
+5.1.28	51028	अध्यर्धपूर्वद्विगोर्लुगसंज्ञायाम्
+5.1.29	51029	विभाषा कार्षापणसहस्राभ्याम्
+5.1.30	51030	द्वित्रिपूर्वान्निष्कात्
+5.1.31	51031	बिस्ताच्च
+5.1.32	51032	विंशतिकात् खः
+5.1.33	51033	खार्या ईकन्
+5.1.34	51034	पणपादमाषशताद्यत्
+5.1.35	51035	शाणाद्वा
+5.1.36	51036	द्वित्रिपूर्वादण् च
+5.1.37	51037	तेन क्रीतम्
+5.1.38	51038	तस्य निमित्तं संयोगोत्पातौ
+5.1.39	51039	गोद्व्यचोऽसंख्यापरिमाणाश्वादेर्यत्
+5.1.40	51040	पुत्राच्छ च
+5.1.41	51041	सर्वभूमिपृथिवीभ्यामणञौ
+5.1.42	51042	तस्येश्वरः
+5.1.43	51043	तत्र विदित इति च
+5.1.44	51044	लोकसर्वलोकाट्ठञ्
+5.1.45	51045	तस्य वापः
+5.1.46	51046	पात्रात् ष्ठन्
+5.1.47	51047	तदस्मिन् वृद्ध्यायलाभशुल्कोपदा दीयते
+5.1.48	51048	पूरणार्धाट्ठन्
+5.1.49	51049	भागाद्यच्च
+5.1.50	51050	तद्धरति वहत्यावहति भाराद्वंशादिभ्यः
+5.1.51	51051	वस्नद्रव्याभ्यां ठन्कनौ
+5.1.52	51052	सम्भवत्यवहरति पचति
+5.1.53	51053	आढकाचितपात्रात् खोऽन्यतरस्याम्
+5.1.54	51054	द्विगोः ष्ठंश्च
+5.1.55	51055	कुलिजाल्लुक्खौ च
+5.1.56	51056	सोऽस्यांशवस्नभृतयः
+5.1.57	51057	तदस्य परिमाणम्
+5.1.58	51058	संख्यायाः संज्ञासंघसूत्राध्ययनेषु
+5.1.59	51059	पङ्क्तिविंशतित्रिंशत्चत्वारिंशत्पञ्चाशत्षष्टिसप्तत्यशीतिनवतिशतम्
+5.1.60	51060	पञ्चद्दशतौ वर्गे वा
+5.1.61	51061	सप्तनोऽञ् छन्दसि
+5.1.62	51062	त्रिंशच्चत्वारिंशतोर्ब्राह्मणे संज्ञायां डण्
+5.1.63	51063	तद् अर्हति
+5.1.64	51064	छेदादिभ्यो नित्यम्
+5.1.65	51065	शीर्षच्छेदाद्यच्च
+5.1.66	51066	दण्डादिभ्यः
+5.1.67	51067	छन्दसि च
+5.1.68	51068	पात्राद्घंश्च
+5.1.69	51069	कडङ्करदक्षिणाच्छ च
+5.1.70	51070	स्थालीबिलात्
+5.1.71	51071	यज्ञर्त्विग्भ्यां घखञौ
+5.1.72	51072	पारायणतुरायणचान्द्रायणं वर्तयति
+5.1.73	51073	संशयमापन्नः
+5.1.74	51074	योजनं गच्छति
+5.1.75	51075	पथः ष्कन्
+5.1.76	51076	पन्थो ण नित्यम्
+5.1.77	51077	उत्तरपथेनाहृतं च
+5.1.78	51078	कालात्
+5.1.79	51079	तेन निर्वृत्तम्
+5.1.80	51080	तमधीष्टो भृतो भूतो भावी
+5.1.81	51081	मासाद्वयसि यत्खञौ
+5.1.82	51082	द्विगोर्यप्
+5.1.83	51083	षण्मासाण्ण्यच्च
+5.1.84	51084	अवयसि ठंश्च
+5.1.85	51085	समायाः खः
+5.1.86	51086	द्विगोर्वा
+5.1.87	51087	रात्र्यहस्संवत्सराच्च
+5.1.88	51088	वर्षाल्लुक् च
+5.1.89	51089	चित्तवति नित्यम्
+5.1.90	51090	षष्टिकाः षष्टिरात्रेण पच्यन्ते
+5.1.91	51091	वत्सरान्ताच्छश्छन्दसि
+5.1.92	51092	सम्परिपूर्वात् ख च
+5.1.93	51093	तेन परिजय्यलभ्यकार्यसुकरम्
+5.1.94	51094	तदस्य ब्रह्मचर्यम्
+5.1.95	51095	तस्य च दक्षिणा यज्ञाख्येभ्यः
+5.1.96	51096	तत्र च दीयते कार्यं भववत्
+5.1.97	51097	व्युष्टादिभ्योऽण्
+5.1.98	51098	तेन यथाकथाचहस्ताभ्यां णयतौ
+5.1.99	51099	सम्पादिनि
+5.1.100	51100	कर्मवेषाद्यत्
+5.1.101	51101	तस्मै प्रभवति संतापादिभ्यः
+5.1.102	51102	योगाद्यच्च
+5.1.103	51103	कर्मण उकञ्
+5.1.104	51104	समयस्तदस्य प्राप्तम्
+5.1.105	51105	ऋतोरण्
+5.1.106	51106	छन्दसि घस्
+5.1.107	51107	कालाद्यत्
+5.1.108	51108	प्रकृष्टे ठञ्
+5.1.109	51109	प्रयोजनम्
+5.1.110	51110	विशाखाषाढादण् मन्थदण्डयोः
+5.1.111	51111	अनुप्रवचनादिभ्यश्छः
+5.1.112	51112	समापनात् सपूर्वपदात्
+5.1.113	51113	ऐकागारिकट् चौरे
+5.1.114	51114	आकालिकडाद्यन्तवचने
+5.1.115	51115	तेन तुल्यं क्रिया चेद्वतिः
+5.1.116	51116	तत्र तस्येव
+5.1.117	51117	तदर्हम्
+5.1.118	51118	उपसर्गाच्छन्दसि धात्वर्थे
+5.1.119	51119	तस्य भावस्त्वतलौ
+5.1.120	51120	आ च त्वात्
+5.1.121	51121	न नञ्पूर्वात्तत्पुरुषादचतुरसंगतलवणवटयुधकतरसलसेभ्यः
+5.1.122	51122	पृथ्वादिभ्य इमनिज्वा
+5.1.123	51123	वर्णदृढादिभ्यः ष्यञ् च
+5.1.124	51124	गुणवचनब्राह्मणादिभ्यः कर्मणि च
+5.1.125	51125	स्तेनाद्यन्नलोपश्च
+5.1.126	51126	सख्युर्यः
+5.1.127	51127	कपिज्ञात्योर्ढक्
+5.1.128	51128	पत्यन्तपुरोहितादिभ्यो यक्
+5.1.129	51129	प्राणभृज्जातिवयोवचनोद्गात्रादिभ्योऽञ्
+5.1.130	51130	हायनान्तयुवादिभ्योऽण्
+5.1.131	51131	इगन्ताच्च लघुपूर्वात्
+5.1.132	51132	योपधाद्गुरूपोत्तमाद्वुञ्
+5.1.133	51133	द्वन्द्वमनोज्ञादिभ्यश्च
+5.1.134	51134	गोत्रचरणाच्श्लाघात्याकारतदवेतेषु
+5.1.135	51135	होत्राभ्यश्छः
+5.1.136	51136	ब्रह्मणस्त्वः
+5.2.1	52001	धान्यानां भवने क्षेत्रे खञ्
+5.2.2	52002	व्रीहिशाल्योर्ढक्
+5.2.3	52003	यवयवकषष्टिकाद्यत्
+5.2.4	52004	विभाषा तिलमाषोमाभङ्गाऽणुभ्यः
+5.2.5	52005	सर्वचर्मणः कृतः खखञौ
+5.2.6	52006	यथामुखसंमुखस्य दर्शनः खः
+5.2.7	52007	तत्सर्वादेः पथ्यङ्गकर्मपत्रपात्रं व्याप्नोति
+5.2.8	52008	आप्रपदं प्राप्नोति
+5.2.9	52009	अनुपदसर्वान्नायानयं बद्धाभक्षयतिनेयेषु
+5.2.10	52010	परोवरपरम्परपुत्रपौत्रमनुभवति
+5.2.11	52011	अवारपारात्यन्तानुकामं गामी
+5.2.12	52012	समांसमां विजायते
+5.2.13	52013	अद्यश्वीनाऽवष्टब्धे
+5.2.14	52014	आगवीनः
+5.2.15	52015	अनुग्वलंगामी
+5.2.16	52016	अध्वनो यत्खौ
+5.2.17	52017	अभ्यमित्राच्छ च
+5.2.18	52018	गोष्ठात् खञ् भूतपूर्वे
+5.2.19	52019	अश्वस्यैकाहगमः
+5.2.20	52020	शालीनकौपीने अधृष्टाकार्ययोः
+5.2.21	52021	व्रातेन जीवति
+5.2.22	52022	साप्तपदीनं सख्यम्
+5.2.23	52023	हैयंगवीनं संज्ञायाम्
+5.2.24	52024	तस्य पाकमूले पील्वादिकर्णादिभ्यः कुणब्जाहचौ
+5.2.25	52025	पक्षात्तिः
+5.2.26	52026	तेन वित्तश्चुञ्चुप्चणपौ
+5.2.27	52027	विनञ्भ्यां नानाञौ नसह
+5.2.28	52028	वेः शालच्छङ्कटचौ
+5.2.29	52029	सम्प्रोदश्च कटच्
+5.2.30	52030	अवात् कुटारच्च
+5.2.31	52031	नते नासिकायाः संज्ञायां टीटञ्नाटज्भ्रटचः
+5.2.32	52032	नेर्बिडज्बिरीसचौ
+5.2.33	52033	इनच्पिटच्चिकचि च
+5.2.34	52034	उपाधिभ्यां त्यकन्नासन्नारूढयोः
+5.2.35	52035	कर्मणि घटोऽठच्
+5.2.36	52036	तदस्य संजातं तारकादिभ्य इतच्
+5.2.37	52037	प्रमाणे द्वयसज्दघ्नञ्मात्रचः
+5.2.38	52038	पुरुषहस्तिभ्यामण् च
+5.2.39	52039	यद्तदेतेभ्यः परिमाणे वतुप्
+5.2.40	52040	किमिदंभ्यां वो घः
+5.2.41	52041	किमः संख्यापरिमाणे डति च
+5.2.42	52042	संख्याया अवयवे तयप्
+5.2.43	52043	द्वित्रिभ्यां तयस्यायज्वा
+5.2.44	52044	उभादुदात्तो नित्यम्
+5.2.45	52045	तदस्मिन्नधिकमिति दशान्ताड्डः
+5.2.46	52046	शदन्तविंशतेश्च
+5.2.47	52047	संख्याया गुणस्य निमाने मयट्
+5.2.48	52048	तस्य पूरणे डट्
+5.2.49	52049	नान्तादसंख्यादेर्मट्
+5.2.50	52050	थट् चच्छन्दसि
+5.2.51	52051	षट्कतिकतिपयचतुरां थुक्
+5.2.52	52052	बहुपूगगणसंघस्य तिथुक्
+5.2.53	52053	वतोरिथुक्
+5.2.54	52054	द्वेस्तीयः
+5.2.55	52055	त्रेः सम्प्रसारणं च
+5.2.56	52056	विंशत्यादिभ्यस्तमडन्यतरस्याम्
+5.2.57	52057	नित्यं शतादिमासार्धमाससंवत्सराच्च
+5.2.58	52058	षष्ट्यादेश्चासंख्यादेः
+5.2.59	52059	मतौ छः सूक्तसाम्नोः
+5.2.60	52060	अध्यायानुवाकयोर्लुक्
+5.2.61	52061	विमुक्तादिभ्योऽण्
+5.2.62	52062	गोषदादिभ्यो वुन्
+5.2.63	52063	तत्र कुशलः पथः
+5.2.64	52064	आकर्षादिभ्यः कन्
+5.2.65	52065	धनहिरण्यात् कामे
+5.2.66	52066	स्वाङ्गेभ्यः प्रसिते
+5.2.67	52067	उदराट्ठगाद्यूने
+5.2.68	52068	सस्येन परिजातः
+5.2.69	52069	अंशं हारी
+5.2.70	52070	तन्त्रादचिरापहृते
+5.2.71	52071	ब्राह्मणकोष्णिके संज्ञायाम्
+5.2.72	52072	शीतोष्णाभ्यां कारिणि
+5.2.73	52073	अधिकम्
+5.2.74	52074	अनुकाभिकाभीकः कमिता
+5.2.75	52075	पार्श्वेनान्विच्छति
+5.2.76	52076	अयःशूलदण्डाजिनाभ्यां ठक्ठञौ
+5.2.77	52077	तावतिथं ग्रहणमिति लुग्वा
+5.2.78	52078	स एषां ग्रामणीः
+5.2.79	52079	शृङ्खलमस्य बन्धनं करभे
+5.2.80	52080	उत्क उन्मनाः
+5.2.81	52081	कालप्रयोजनाद्रोगे
+5.2.82	52082	तदस्मिन्नन्नं प्राये संज्ञायाम्
+5.2.83	52083	कुल्माषादञ्
+5.2.84	52084	श्रोत्रियंश्छन्दोऽधीते
+5.2.85	52085	श्राद्धमनेन भुक्तमिनिठनौ
+5.2.86	52086	पूर्वादिनिः
+5.2.87	52087	सपूर्वाच्च
+5.2.88	52088	इष्टादिभ्यश्च
+5.2.89	52089	छन्दसि परिपन्थिपरिपरिणौ पर्यवस्थातरि
+5.2.90	52090	अनुपद्यन्वेष्टा
+5.2.91	52091	साक्षाद्द्रष्टरि संज्ञायाम्
+5.2.92	52092	क्षेत्रियच् परक्षेत्रे चिकित्स्यः
+5.2.93	52093	इन्द्रियमिन्द्रलिंगमिन्द्रदृष्टमिन्द्रसृष्टमिन्द्रजुष्टमिन्द्रदत्तमिति वा
+5.2.94	52094	तदस्यास्त्यस्मिन्निति मतुप्
+5.2.95	52095	रसादिभ्यश्च
+5.2.96	52096	प्राणिस्थादातो लजन्यतरस्याम्
+5.2.97	52097	सिध्मादिभ्यश्च
+5.2.98	52098	वत्सांसाभ्यां कामबले
+5.2.99	52099	फेनादिलच् च
+5.2.100	52100	लोमादिपामादिपिच्छादिभ्यः शनेलचः
+5.2.101	52101	प्रज्ञाश्रद्धार्चाभ्यो णः
+5.2.102	52102	तपःसहस्राभ्यां विनीनी
+5.2.103	52103	अण् च
+5.2.104	52104	सिकताशर्कराभ्यां च
+5.2.105	52105	देशे लुबिलचौ च
+5.2.106	52106	दन्त उन्नत उरच्
+5.2.107	52107	ऊषसुषिमुष्कमधो रः
+5.2.108	52108	द्युद्रुभ्यां मः
+5.2.109	52109	केशाद्वोऽन्यतरस्याम्
+5.2.110	52110	गाण्ड्यजगात् संज्ञायाम्
+5.2.111	52111	काण्डाण्डादीरन्नीरचौ
+5.2.112	52112	रजःकृष्यासुतिपरिषदो वलच्
+5.2.113	52113	दन्तशिखात् संज्ञायाम्
+5.2.114	52114	ज्योत्स्नातमिस्राशृङ्गिणोर्जस्विन्नूर्जस्वलगोमिन्मलिनमलीमसाः
+5.2.115	52115	अत इनिठनौ
+5.2.116	52116	व्रीह्यादिभ्यश्च
+5.2.117	52117	तुन्दादिभ्य इलच् च
+5.2.118	52118	एकगोपूर्वाट्ठञ् नित्यम्
+5.2.119	52119	शतसहस्रान्ताच्च निष्कात्
+5.2.120	52120	रूपादाहतप्रशंसयोर्यप्
+5.2.121	52121	अस्मायामेधास्रजो विनिः
+5.2.122	52122	बहुलं छन्दसि
+5.2.123	52123	ऊर्णाया युस्
+5.2.124	52124	वाचो ग्मिनिः
+5.2.125	52125	आलजाटचौ बहुभाषिणि
+5.2.126	52126	स्वामिन्नैश्वर्ये
+5.2.127	52127	अर्शआदिभ्योऽच्
+5.2.128	52128	द्वन्द्वोपतापगर्ह्यात् प्राणिस्थादिनिः
+5.2.129	52129	वातातिसाराभ्यां कुक् च
+5.2.130	52130	वयसि पूरणात्
+5.2.131	52131	सुखादिभ्यश्च
+5.2.132	52132	धर्मशीलवर्णान्ताच्च
+5.2.133	52133	हस्ताज्जातौ
+5.2.134	52134	वर्णाद्ब्रह्मचारिणि
+5.2.135	52135	पुष्करादिभ्यो देशे
+5.2.136	52136	बलादिभ्यो मतुबन्यतरस्याम्
+5.2.137	52137	संज्ञायां मन्माभ्याम्
+5.2.138	52138	कंशंभ्यां बभयुस्तितुतयसः
+5.2.139	52139	तुन्दिवलिवटेर्भः
+5.2.140	52140	अहंशुभमोर्युस्
+5.3.1	53001	प्राग्दिशो विभक्तिः
+5.3.2	53002	किंसर्वनामबहुभ्योऽद्व्यादिभ्यः
+5.3.3	53003	इदम इश्
+5.3.4	53004	एतेतौ रथोः
+5.3.5	53005	एतदोऽन्
+5.3.6	53006	सर्वस्य सोऽन्यतरस्यां दि
+5.3.7	53007	पञ्चम्यास्तसिल्
+5.3.8	53008	तसेश्च
+5.3.9	53009	पर्यभिभ्यां च
+5.3.10	53010	सप्तम्यास्त्रल्
+5.3.11	53011	इदमो हः
+5.3.12	53012	किमोऽत्
+5.3.13	53013	वा ह च च्छन्दसि
+5.3.14	53014	इतराभ्योऽपि दृश्यन्ते
+5.3.15	53015	सर्वैकान्यकिंयत्तदः काले दा
+5.3.16	53016	इदमो र्हिल्
+5.3.17	53017	अधुना
+5.3.18	53018	दानीं च
+5.3.19	53019	तदो दा च
+5.3.20	53020	तयोर्दार्हिलौ च च्छन्दसि
+5.3.21	53021	अनद्यतने र्हिलन्यतरस्याम्
+5.3.22	53022	सद्यःपरुत्परार्यैषमःपरेद्यव्यद्यपूर्वेद्युरन्येद्युरन्यतरेद्युरितरेद्युरपरेद्युरधरेद्युरुभयेद्युरुत्तरेद्युः
+5.3.23	53023	प्रकारवचने थाल्
+5.3.24	53024	इदमस्थमुः
+5.3.25	53025	किमश्च
+5.3.26	53026	था हेतौ च च्छन्दसि
+5.3.27	53027	दिक्शब्देभ्यः सप्तमीपञ्चमीप्रथमाभ्यो दिग्देशकालेष्वस्तातिः
+5.3.28	53028	दक्षिणोत्तराभ्यामतसुच्
+5.3.29	53029	विभाषा परावराभ्याम्
+5.3.30	53030	अञ्चेर्लुक्
+5.3.31	53031	उपर्युपरिष्टात्
+5.3.32	53032	पश्चात्
+5.3.33	53033	पश्च पश्चा च च्छन्दसि
+5.3.34	53034	उत्तराधरदक्षिणादातिः
+5.3.35	53035	एनबन्यतरस्यामदूरेऽपञ्चम्याः
+5.3.36	53036	दक्षिणादाच्
+5.3.37	53037	आहि च दूरे
+5.3.38	53038	उत्तराच्च
+5.3.39	53039	पूर्वाधरावराणामसि पुरधवश्चैषाम्
+5.3.40	53040	अस्ताति च
+5.3.41	53041	विभाषावरस्य
+5.3.42	53042	संख्याया विधार्थे धा
+5.3.43	53043	अधिकरणविचाले च
+5.3.44	53044	एकाद्धो ध्यमुञन्यतरस्याम्
+5.3.45	53045	द्वित्र्योश्च धमुञ्
+5.3.46	53046	एधाच्च
+5.3.47	53047	याप्ये पाशप्
+5.3.48	53048	पूरणाद्भागे तीयादन्
+5.3.49	53049	प्रागेकादशभ्योऽच्छन्दसि
+5.3.50	53050	षष्ठाष्टमाभ्यां ञ च
+5.3.51	53051	मानपश्वङ्गयोः कन्लुकौ च
+5.3.52	53052	एकादाकिनिच्चासहाये
+5.3.53	53053	भूतपूर्वे चरट्
+5.3.54	53054	षष्ठ्या रूप्य च
+5.3.55	53055	अतिशायने तमबिष्ठनौ
+5.3.56	53056	तिङश्च
+5.3.57	53057	द्विवचनविभज्योपपदे तरबीयसुनौ
+5.3.58	53058	अजादी गुणवचनादेव
+5.3.59	53059	तुश्छन्दसि
+5.3.60	53060	प्रशस्यस्य श्रः
+5.3.61	53061	ज्य च
+5.3.62	53062	वृद्धस्य च
+5.3.63	53063	अन्तिकबाढयोर्नेदसाधौ
+5.3.64	53064	युवाल्पयोः कनन्यतरस्याम्
+5.3.65	53065	विन्मतोर्लुक्
+5.3.66	53066	प्रशंसायां रूपप्
+5.3.67	53067	ईषदसमाप्तौ कल्पब्देश्यदेशीयरः
+5.3.68	53068	विभाषा सुपो बहुच् पुरस्तात्तु
+5.3.69	53069	प्रकारवचने जातीयर्
+5.3.70	53070	प्रागिवात्कः
+5.3.71	53071	अव्ययसर्वनाम्नामकच् प्राक् टेः
+5.3.72	53072	कस्य च दः
+5.3.73	53073	अज्ञाते
+5.3.74	53074	कुत्सिते
+5.3.75	53075	संज्ञायां कन्
+5.3.76	53076	अनुकम्पायाम्
+5.3.77	53077	नीतौ च तद्युक्तात्
+5.3.78	53078	बह्वचो मनुष्यनाम्नष्ठज्वा
+5.3.79	53079	घनिलचौ च
+5.3.80	53080	प्राचामुपादेरडज्वुचौ च
+5.3.81	53081	जातिनाम्नः कन्
+5.3.82	53082	अजिनान्तस्योत्तरपदलोपश्च
+5.3.83	53083	ठाजादावूर्ध्वं द्वितीयादचः
+5.3.84	53084	शेवलसुपरिविशालवरुणार्यमादीनां तृतीयात्
+5.3.85	53085	अल्पे
+5.3.86	53086	ह्रस्वे
+5.3.87	53087	संज्ञायां कन्
+5.3.88	53088	कुटीशमीशुण्डाभ्यो रः
+5.3.89	53089	कुत्वा डुपच्
+5.3.90	53090	कासूगोणीभ्यां ष्टरच्
+5.3.91	53091	वत्सोक्षाश्वर्षभेभ्यश्च तनुत्वे
+5.3.92	53092	किंयत्तदो निर्द्धारणे द्वयोरेकस्य डतरच्
+5.3.93	53093	वा बहूनां जातिपरिप्रश्ने डतमच्
+5.3.94	53094	एकाच्च प्राचाम्
+5.3.95	53095	अवक्षेपणे कन्
+5.3.96	53096	इवे प्रतिकृतौ
+5.3.97	53097	संज्ञायां च
+5.3.98	53098	लुम्मनुष्ये
+5.3.99	53099	जीविकार्थे चापण्ये
+5.3.100	53100	देवपथादिभ्यश्च
+5.3.101	53101	वस्तेर्ढञ्
+5.3.102	53102	शिलाया ढः
+5.3.103	53103	शाखादिभ्यो यत्
+5.3.104	53104	द्रव्यं च भव्ये
+5.3.105	53105	कुशाग्राच्छः
+5.3.106	53106	समासाच्च तद्विषयात्
+5.3.107	53107	शर्करादिभ्योऽण्
+5.3.108	53108	अङ्गुल्यादिभ्यष्ठक्
+5.3.109	53109	एकशालायाष्ठजन्यतरस्याम्
+5.3.110	53110	कर्कलोहितादीकक्
+5.3.111	53111	प्रत्नपूर्वविश्वेमात्थाल् छन्दसि
+5.3.112	53112	पूगाञ्ञ्योऽग्रामणीपूर्वात्
+5.3.113	53113	व्रातच्फञोरस्त्रियाम्
+5.3.114	53114	आयुधजीविसंघाञ्ञ्यड्वाहीकेष्वब्राह्मणराजन्यात्
+5.3.115	53115	वृकाट्टेण्यण्
+5.3.116	53116	दामन्यादित्रिगर्तषष्ठाच्छः
+5.3.117	53117	पर्श्वादियौधेयादिभ्यामणञौ
+5.3.118	53118	अभिजिद्विदभृच्छालावच्छिखावच्छमीवदूर्णावच्छ्रुमदणो यञ्
+5.3.119	53119	ञ्यादयस्तद्राजाः
+5.4.1	54001	पादशतस्य संख्यादेर्वीप्सायां वुन् लोपश्च
+5.4.2	54002	दण्डव्यवसर्गयोश्च
+5.4.3	54003	स्थूलादिभ्यः प्रकारवचने कन्
+5.4.4	54004	अनत्यन्तगतौ क्तात्
+5.4.5	54005	न सामिवचने
+5.4.6	54006	बृहत्या आच्छादने
+5.4.7	54007	अषडक्षाशितङ्ग्वलंकर्मालम्पुरुषाध्युत्तरपदात् खः
+5.4.8	54008	विभाषा अञ्चेरदिक्स्त्रियाम्
+5.4.9	54009	जात्यन्ताच्छ बन्धुनि
+5.4.10	54010	स्थानान्ताद्विभाषा सस्थानेनेति चेत्
+5.4.11	54011	किमेत्तिङव्ययघादाम्वद्रव्यप्रकर्षे
+5.4.12	54012	अमु च च्छन्दसि
+5.4.13	54013	अनुगादिनष्ठक्
+5.4.14	54014	णचः स्त्रियामञ्
+5.4.15	54015	अणिनुणः
+5.4.16	54016	विसारिणो मत्स्ये
+5.4.17	54017	संख्यायाः क्रियाभ्यावृत्तिगणने कृत्वसुच्
+5.4.18	54018	द्वित्रिचतुर्भ्यः सुच्
+5.4.19	54019	एकस्य सकृच्च
+5.4.20	54020	विभाषा बहोर्धाविप्रकृष्टकाले
+5.4.21	54021	तत्प्रकृतवचने मयट्
+5.4.22	54022	समूहवच्च बहुषु
+5.4.23	54023	अनन्तावसथेतिहभेषजाञ्ञ्यः
+5.4.24	54024	देवतान्तात्तादर्थ्ये यत्
+5.4.25	54025	पादार्घाभ्यां च
+5.4.26	54026	अतिथेर्ञ्यः
+5.4.27	54027	देवात्तल्
+5.4.28	54028	अवेः कः
+5.4.29	54029	यावादिभ्यः कन्
+5.4.30	54030	लोहितान्मणौ
+5.4.31	54031	वर्णे चानित्ये
+5.4.32	54032	रक्ते
+5.4.33	54033	कालाच्च
+5.4.34	54034	विनयादिभ्यष्ठक्
+5.4.35	54035	वाचो व्याहृतार्थायाम्
+5.4.36	54036	तद्युक्तात् कर्मणोऽण्
+5.4.37	54037	ओषधेरजातौ
+5.4.38	54038	प्रज्ञादिभ्यश्च
+5.4.39	54039	मृदस्तिकन्
+5.4.40	54040	सस्नौ प्रशंसायाम्
+5.4.41	54041	वृकज्येष्ठाभ्यां तिल्तातिलौ च च्छन्दसि
+5.4.42	54042	बह्वल्पार्थाच्छस् कारकादन्यतरस्याम्
+5.4.43	54043	संख्यैकवचनाच्च वीप्सायाम्
+5.4.44	54044	प्रतियोगे पञ्चम्यास्तसिः
+5.4.45	54045	अपादाने चाहीयरुहोः
+5.4.46	54046	अतिग्रहाव्यथनक्षेपेष्वकर्तरि तृतीयायाः
+5.4.47	54047	हीयमानपापयोगाच्च
+5.4.48	54048	षष्ठ्या व्याश्रये
+5.4.49	54049	रोगाच्चापनयने
+5.4.50	54050	अभूततद्भावे कृभ्वस्तियोगे सम्पद्यकर्तरि च्विः
+5.4.51	54051	अरुर्मनश्चक्षुश्चेतोरहोरजसां लोपश्च
+5.4.52	54052	विभाषा साति कार्त्स्न्ये
+5.4.53	54053	अभिविधौ सम्पदा च
+5.4.54	54054	तदधीनवचने
+5.4.55	54055	देये त्रा च
+5.4.56	54056	देवमनुष्यपुरुषपुरुमर्त्येभ्यो द्वितीयासप्तम्योर्बहुलम्
+5.4.57	54057	अव्यक्तानुकरणाद्द्व्यजवरार्धादनितौ डाच्
+5.4.58	54058	कृञो द्वितीयतृतीयशम्बबीजात् कृषौ
+5.4.59	54059	संख्यायाश्च गुणान्तायाः
+5.4.60	54060	समयाच्च यापनायाम्
+5.4.61	54061	सपत्त्रनिष्पत्रादतिव्यथने
+5.4.62	54062	निष्कुलान्निष्कोषणे
+5.4.63	54063	सुखप्रियादानुलोम्ये
+5.4.64	54064	दुःखात् प्रातिलोम्ये
+5.4.65	54065	शूलात् पाके
+5.4.66	54066	सत्यादशपथे
+5.4.67	54067	मद्रात् परिवापणे
+5.4.68	54068	समासान्ताः
+5.4.69	54069	न पूजनात्
+5.4.70	54070	किमः क्षेपे
+5.4.71	54071	नञस्तत्पुरुषात्
+5.4.72	54072	पथो विभाषा
+5.4.73	54073	बहुव्रीहौ संख्येये डजबहुगणात्
+5.4.74	54074	ऋक्पूरब्धूःपथामानक्षे
+5.4.75	54075	अच् प्रत्यन्ववपूर्वात् सामलोम्नः
+5.4.76	54076	अक्ष्णोऽदर्शनात्
+5.4.77	54077	अचतुरविचतुरसुचतुरस्त्रीपुंसधेन्वनडुहर्क्सामवाङ्मनसाक्षिभ्रुवदारगवोर्वष्ठीवपदष्ठीवनक्तंदिवरात्रिंदिवाहर्दिवसरजसनिःश्रेयसपुरुषायुषद्व्यायुषत्र्यायुषर्ग्यजुषजातोक्षमहोक्षवृद्धोक्षोपशुनगोष्ठश्वाः
+5.4.78	54078	ब्रह्महस्तिभ्याम् वर्च्चसः
+5.4.79	54079	अवसमन्धेभ्यस्तमसः
+5.4.80	54080	श्वसो वसीयःश्रेयसः
+5.4.81	54081	अन्ववतप्ताद्रहसः
+5.4.82	54082	प्रतेरुरसः सप्तमीस्थात्
+5.4.83	54083	अनुगवमायामे
+5.4.84	54084	द्विस्तावा त्रिस्तावा वेदिः
+5.4.85	54085	उपसर्गादध्वनः
+5.4.86	54086	तत्पुरुषस्याङ्गुलेः संख्याव्ययादेः
+5.4.87	54087	अहस्सर्वैकदेशसंख्यातपुण्याच्च रात्रेः
+5.4.88	54088	अह्नोऽह्न एतेभ्यः
+5.4.89	54089	न संख्यादेः समाहारे
+5.4.90	54090	उत्तमैकाभ्यां च
+5.4.91	54091	राजाहस्सखिभ्यष्टच्
+5.4.92	54092	गोरतद्धितलुकि
+5.4.93	54093	अग्राख्यायामुरसः
+5.4.94	54094	अनोऽश्मायस्सरसाम् जातिसंज्ञयोः
+5.4.95	54095	ग्रामकौटाभ्यां च तक्ष्णः
+5.4.96	54096	अतेः शुनः
+5.4.97	54097	उपमानादप्राणिषु
+5.4.98	54098	उत्तरमृगपूर्वाच्च सक्थ्नः
+5.4.99	54099	नावो द्विगोः
+5.4.100	54100	अर्धाच्च
+5.4.101	54101	खार्याः प्राचाम्
+5.4.102	54102	द्वित्रिभ्यामञ्जलेः
+5.4.103	54103	अनसन्तान्नपुंसकाच्छन्दसि
+5.4.104	54104	ब्रह्मणो जानपदाख्यायाम्
+5.4.105	54105	कुमहद्भ्यामन्यतरस्याम्
+5.4.106	54106	द्वन्द्वाच्चुदषहान्तात् समाहारे
+5.4.107	54107	अव्ययीभावे शरत्प्रभृतिभ्यः
+5.4.108	54108	अनश्च
+5.4.109	54109	नपुंसकादन्यतरस्याम्
+5.4.110	54110	नदीपौर्णमास्याग्रहायणीभ्यः
+5.4.111	54111	झयः
+5.4.112	54112	गिरेश्च सेनकस्य
+5.4.113	54113	बहुव्रीहौ सक्थ्यक्ष्णोः स्वाङ्गात् षच्
+5.4.114	54114	अङ्गुलेर्दारुणि
+5.4.115	54115	द्वित्रिभ्यां ष मूर्ध्नः
+5.4.116	54116	अप् पूरणीप्रमाण्योः
+5.4.117	54117	अन्तर्बहिर्भ्यां च लोम्नः
+5.4.118	54118	अञ्नासिकायाः संज्ञायां नसं चास्थूलात्
+5.4.119	54119	उपसर्गाच्च
+5.4.120	54120	सुप्रातसुश्वसुदिवशारिकुक्षचतुरश्रैणीपदाजपदप्रोष्ठपदाः
+5.4.121	54121	नञ्दुःसुभ्यो हलिसक्थ्योरन्यतरस्याम्
+5.4.122	54122	नित्यमसिच् प्रजामेधयोः
+5.4.123	54123	बहुप्रजाश्छन्दसि
+5.4.124	54124	धर्मादनिच् केवलात्
+5.4.125	54125	जम्भा सुहरिततृणसोमेभ्यः
+5.4.126	54126	दक्षिणेर्मा लुब्धयोगे
+5.4.127	54127	इच् कर्मव्यतिहारे
+5.4.128	54128	द्विदण्ड्यादिभ्यश्च
+5.4.129	54129	प्रसम्भ्यां जानुनोर्ज्ञुः
+5.4.130	54130	ऊर्ध्वाद्विभाषा
+5.4.131	54131	ऊधसोऽनङ्
+5.4.132	54132	धनुषश्च
+5.4.133	54133	वा संज्ञायाम्
+5.4.134	54134	जायाया निङ्
+5.4.135	54135	गन्धस्येदुत्पूतिसुसुरभिभ्यः
+5.4.136	54136	अल्पाख्यायाम्
+5.4.137	54137	उपमानाच्च
+5.4.138	54138	पादस्य लोपोऽहस्त्यादिभ्यः
+5.4.139	54139	कुम्भपदीषु च
+5.4.140	54140	संख्यासुपूर्वस्य
+5.4.141	54141	वयसि दन्तस्य दतृ
+5.4.142	54142	छन्दसि च
+5.4.143	54143	स्त्रियां संज्ञायाम्
+5.4.144	54144	विभाषा श्यावारोकाभ्याम्
+5.4.145	54145	अग्रान्तशुद्धशुभ्रवृषवराहेभ्यश्च
+5.4.146	54146	ककुदस्यावस्थायां लोपः
+5.4.147	54147	त्रिककुत् पर्वते
+5.4.148	54148	उद्विभ्यां काकुदस्य
+5.4.149	54149	पूर्णाद्विभाषा
+5.4.150	54150	सुहृद्दुर्हृदौ मित्रामित्रयोः
+5.4.151	54151	उरःप्रभृतिभ्यः कप्
+5.4.152	54152	इनः स्त्रियाम्
+5.4.153	54153	नद्यृतश्च
+5.4.154	54154	शेषाद्विभाषा
+5.4.155	54155	न संज्ञायाम्
+5.4.156	54156	ईयसश्च
+5.4.157	54157	वन्दिते भ्रातुः
+5.4.158	54158	ऋतश्छन्दसि
+5.4.159	54159	नाडीतन्त्र्योः स्वाङ्गे
+5.4.160	54160	निष्प्रवाणिश्च
+6.1.1	61001	एकाचो द्वे प्रथमस्य
+6.1.2	61002	अजादेर्द्वितीयस्य
+6.1.3	61003	न न्द्राः संयोगादयः
+6.1.4	61004	पूर्वोऽभ्यासः
+6.1.5	61005	उभे अभ्यस्तम्
+6.1.6	61006	जक्षित्यादयः षट्
+6.1.7	61007	तुजादीनां दीर्घोऽभ्यासस्य
+6.1.8	61008	लिटि धातोरनभ्यासस्य
+6.1.9	61009	सन्यङोः
+6.1.10	61010	श्लौ
+6.1.11	61011	चङि
+6.1.12	61012	दाश्वान् साह्वान् मीढ्वांश्च
+6.1.13	61013	ष्यङः सम्प्रसारणं पुत्रपत्योस्तत्पुरुषे
+6.1.14	61014	बन्धुनि बहुव्रीहौ
+6.1.15	61015	वचिस्वपियजादीनां किति
+6.1.16	61016	ग्रहिज्यावयिव्यधिवष्टिविचतिवृश्चतिपृच्छतिभृज्जतीनां ङिति च
+6.1.17	61017	लिट्यभ्यासस्योभयेषाम्
+6.1.18	61018	स्वापेश्चङि
+6.1.19	61019	स्वपिस्यमिव्येञां यङि
+6.1.20	61020	न वशः
+6.1.21	61021	चायः की
+6.1.22	61022	स्फायः स्फी निष्ठायाम्
+6.1.23	61023	स्त्यः प्रपूर्वस्य
+6.1.24	61024	द्रवमूर्तिस्पर्शयोः श्यः
+6.1.25	61025	प्रतेश्च
+6.1.26	61026	विभाषाऽभ्यवपूर्वस्य
+6.1.27	61027	शृतं पाके
+6.1.28	61028	प्यायः पी
+6.1.29	61029	लिड्यङोश्च
+6.1.30	61030	विभाषा श्वेः
+6.1.31	61031	णौ च संश्चङोः
+6.1.32	61032	ह्वः सम्प्रसारणम्
+6.1.33	61033	अभ्यस्तस्य च
+6.1.34	61034	बहुलं छन्दसि
+6.1.35	61035	चायः की
+6.1.36	61036	अपस्पृधेथामानृचुरानृहुश्चिच्युषेतित्याजश्राताःश्रितमाशीराशीर्त्ताः
+6.1.37	61037	न सम्प्रसारणे सम्प्रसारणम्
+6.1.38	61038	लिटि वयो यः
+6.1.39	61039	वश्चास्यान्यतरस्याम् किति
+6.1.40	61040	वेञः
+6.1.41	61041	ल्यपि च
+6.1.42	61042	ज्यश्च
+6.1.43	61043	व्यश्च
+6.1.44	61044	विभाषा परेः
+6.1.45	61045	आदेच उपदेशेऽशिति
+6.1.46	61046	न व्यो लिटि
+6.1.47	61047	स्फुरतिस्फुलत्योर्घञि
+6.1.48	61048	क्रीङ्जीनां णौ
+6.1.49	61049	सिध्यतेरपारलौकिके
+6.1.50	61050	मीनातिमिनोतिदीङां ल्यपि च
+6.1.51	61051	विभाषा लीयतेः
+6.1.52	61052	खिदेश्छन्दसि
+6.1.53	61053	अपगुरो णमुलि
+6.1.54	61054	चिस्फुरोर्णौ
+6.1.55	61055	प्रजने वीयतेः
+6.1.56	61056	बिभेतेर्हेतुभये
+6.1.57	61057	नित्यं स्मयतेः
+6.1.58	61058	सृजिदृशोर्झल्यमकिति
+6.1.59	61059	अनुदात्तस्य चर्दुपधस्यान्यतरस्याम्
+6.1.60	61060	शीर्षंश्छन्दसि
+6.1.61	61061	ये च तद्धिते
+6.1.62	61062	अचि शीर्षः
+6.1.63	61063	पद्दन्नोमास्हृन्निशसन्यूषन्दोषन्यकञ्छकन्नुदन्नासञ्छस्प्रभृतिषु
+6.1.64	61064	धात्वादेः षः सः
+6.1.65	61065	णो नः
+6.1.66	61066	लोपो व्योर्वलि
+6.1.67	61067	वेरपृक्तस्य
+6.1.68	61068	हल्ङ्याब्भ्यो दीर्घात् सुतिस्यपृक्तं हल्
+6.1.69	61069	एङ्ह्रस्वात् सम्बुद्धेः
+6.1.70	61070	शेश्छन्दसि बहुलम्
+6.1.71	61071	ह्रस्वस्य पिति कृति तुक्
+6.1.72	61072	संहितायाम्
+6.1.73	61073	छे च
+6.1.74	61074	आङ्माङोश्च
+6.1.75	61075	दीर्घात्
+6.1.76	61076	पदान्ताद्वा
+6.1.77	61077	इको यणचि
+6.1.78	61078	एचोऽयवायावः
+6.1.79	61079	वान्तो यि प्रत्यये
+6.1.80	61080	धातोस्तन्निमित्तस्यैव
+6.1.81	61081	क्षय्यजय्यौ शक्यार्थे
+6.1.82	61082	क्रय्यस्तदर्थे
+6.1.83	61083	भय्यप्रवय्ये च च्छन्दसि
+6.1.84	61084	एकः पूर्वपरयोः
+6.1.85	61085	अन्तादिवच्च
+6.1.86	61086	षत्वतुकोरसिद्धः
+6.1.87	61087	आद्गुणः
+6.1.88	61088	वृद्धिरेचि
+6.1.89	61089	एत्येधत्यूठ्सु
+6.1.90	61090	आटश्च
+6.1.91	61091	उपसर्गादृति धातौ
+6.1.92	61092	वा सुप्यापिशलेः
+6.1.93	61093	औतोऽम्शसोः
+6.1.94	61094	एङि पररूपम्
+6.1.95	61095	ओमाङोश्च
+6.1.96	61096	उस्यपदान्तात्
+6.1.97	61097	अतो गुणे
+6.1.98	61098	अव्यक्तानुकरणस्यात इतौ
+6.1.99	61099	नाम्रेडितस्यान्त्यस्य तु वा
+6.1.100	61100	नित्यमाम्रेडिते डाचि
+6.1.101	61101	अकः सवर्णे दीर्घः
+6.1.102	61102	प्रथमयोः पूर्वसवर्णः
+6.1.103	61103	तस्माच्छसो नः पुंसि
+6.1.104	61104	नादिचि
+6.1.105	61105	दीर्घाज्जसि च
+6.1.106	61106	वा छन्दसि
+6.1.107	61107	अमि पूर्वः
+6.1.108	61108	सम्प्रसारणाच्च
+6.1.109	61109	एङः पदान्तादति
+6.1.110	61110	ङसिङसोश्च
+6.1.111	61111	ऋत उत्
+6.1.112	61112	ख्यत्यात् परस्य
+6.1.113	61113	अतो रोरप्लुतादप्लुते
+6.1.114	61114	हशि च
+6.1.115	61115	प्रकृत्याऽन्तःपादमव्यपरे
+6.1.116	61116	अव्यादवद्यादवक्रमुरव्रतायमवन्त्ववस्युषु च
+6.1.117	61117	यजुष्युरः
+6.1.118	61118	आपोजुषाणोवृष्णोवर्षिष्ठेऽम्बेऽम्बालेऽम्बिकेपूर्वे
+6.1.119	61119	अङ्ग इत्यादौ च
+6.1.120	61120	अनुदात्ते च कुधपरे
+6.1.121	61121	अवपथासि च
+6.1.122	61122	सर्वत्र विभाषा गोः
+6.1.123	61123	अवङ् स्फोटायनस्य
+6.1.124	61124	इन्द्रे च
+6.1.125	61125	प्लुतप्रगृह्या अचि नित्यम्
+6.1.126	61126	आङोऽनुनासिकश्छन्दसि
+6.1.127	61127	इकोऽसवर्णे शाकल्यस्य ह्रस्वश्च
+6.1.128	61128	ऋत्यकः
+6.1.129	61129	अप्लुतवदुपस्थिते
+6.1.130	61130	ई३ चाक्रवर्मणस्य
+6.1.131	61131	दिव उत्
+6.1.132	61132	एतत्तदोः सुलोपोऽकोरनञ्समासे हलि
+6.1.133	61133	स्यश्छन्दसि बहुलम्
+6.1.134	61134	सोऽचि लोपे चेत् पादपूरणम्
+6.1.135	61135	सुट् कात् पूर्वः
+6.1.136	61136	अडभ्यासव्यवायेऽपि
+6.1.137	61137	सम्पर्युपेभ्यः करोतौ भूषणे
+6.1.138	61138	समवाये च
+6.1.139	61139	उपात् प्रतियत्नवैकृतवाक्याध्याहारेषु
+6.1.140	61140	किरतौ लवने
+6.1.141	61141	हिंसायां प्रतेश्च
+6.1.142	61142	अपाच्चतुष्पाच्छकुनिष्वालेखने
+6.1.143	61143	कुस्तुम्बुरूणि जातिः
+6.1.144	61144	अपरस्पराः क्रियासातत्ये
+6.1.145	61145	गोष्पदं सेवितासेवितप्रमाणेषु
+6.1.146	61146	आस्पदं प्रतिष्ठायाम्
+6.1.147	61147	आश्चर्यमनित्ये
+6.1.148	61148	वर्चस्केऽवस्करः
+6.1.149	61149	अपस्करो रथाङ्गम्
+6.1.150	61150	विष्किरः शकुनौ वा
+6.1.151	61151	ह्रस्वाच्चन्द्रोत्तरपदे मन्त्रे
+6.1.152	61152	प्रतिष्कशश्च कशेः
+6.1.153	61153	प्रस्कण्वहरिश्चन्द्रावृषी
+6.1.154	61154	मस्करमस्करिणौ वेणुपरिव्राजकयोः
+6.1.155	61155	कास्तीराजस्तुन्दे नगरे
+6.1.156	61156	कारस्करो वृक्षः
+6.1.157	61157	पारस्करप्रभृतीनि च संज्ञायाम्
+6.1.158	61158	अनुदात्तं पदमेकवर्जम्
+6.1.159	61159	कर्षात्वतो घञोऽन्त उदात्तः
+6.1.160	61160	उञ्छादीनां च
+6.1.161	61161	अनुदात्तस्य च यत्रोदात्तलोपः
+6.1.162	61162	धातोः
+6.1.163	61163	चितः
+6.1.164	61164	तद्धितस्य
+6.1.165	61165	कितः
+6.1.166	61166	तिसृभ्यो जसः
+6.1.167	61167	चतुरः शसि
+6.1.168	61168	सावेकाचस्तृतीयादिर्विभक्तिः
+6.1.169	61169	अन्तोदात्तादुत्तरपदादन्यतरस्यामनित्यसमासे
+6.1.170	61170	अञ्चेश्छन्दस्यसर्वनामस्थानम्
+6.1.171	61171	ऊडिदम्पदाद्यप्पुम्रैद्युभ्यः
+6.1.172	61172	अष्टनो दीर्घात्
+6.1.173	61173	शतुरनुमो नद्यजादी
+6.1.174	61174	उदात्तयणो हल्पूर्वात्
+6.1.175	61175	नोङ्धात्वोः
+6.1.176	61176	ह्रस्वनुड्भ्यां मतुप्
+6.1.177	61177	नामन्यतरस्याम्
+6.1.178	61178	ङ्याश्छन्दसि बहुलम्
+6.1.179	61179	षट्त्रिचतुर्भ्यो हलादिः
+6.1.180	61180	झल्युपोत्तमम्
+6.1.181	61181	विभाषा भाषायाम्
+6.1.182	61182	न गोश्वन्त्साववर्णराडङ्क्रुङ्कृद्भ्यः
+6.1.183	61183	दिवो झल्
+6.1.184	61184	नृ चान्यतरस्याम्
+6.1.185	61185	तित्स्वरितम्
+6.1.186	61186	तास्यनुदात्तेन्ङिददुपदेशाल्लसार्वधातुकमनुदात्तमह्न्विङोः
+6.1.187	61187	आदिः सिचोऽन्यतरस्याम्
+6.1.188	61188	स्वपादिहिंसामच्यनिटि
+6.1.189	61189	अभ्यस्तानामादिः
+6.1.190	61190	अनुदात्ते च
+6.1.191	61191	सर्वस्य सुपि
+6.1.192	61192	भीह्रीभृहुमदजनधनदरिद्राजागरां प्रत्ययात् पूर्वम् पिति
+6.1.193	61193	लिति
+6.1.194	61194	आदिर्णमुल्यन्यतरस्याम्
+6.1.195	61195	अचः कर्तृयकि
+6.1.196	61196	थलि च सेटीडन्तो वा
+6.1.197	61197	ञ्नित्यादिर्नित्यम्
+6.1.198	61198	आमन्त्रितस्य च
+6.1.199	61199	पथिमथोः सर्वनामस्थाने
+6.1.200	61200	अन्तश्च तवै युगपत्
+6.1.201	61201	क्षयो निवासे
+6.1.202	61202	जयः करणम्
+6.1.203	61203	वृषादीनां च
+6.1.204	61204	संज्ञायामुपमानम्
+6.1.205	61205	निष्ठा च द्व्यजनात्
+6.1.206	61206	शुष्कधृष्टौ
+6.1.207	61207	आशितः कर्ता
+6.1.208	61208	रिक्ते विभाषा
+6.1.209	61209	जुष्टार्पिते च छन्दसि
+6.1.210	61210	नित्यं मन्त्रे
+6.1.211	61211	युष्मदस्मदोर्ङसि
+6.1.212	61212	ङयि च
+6.1.213	61213	यतोऽनावः
+6.1.214	61214	ईडवन्दवृशंसदुहां ण्यतः
+6.1.215	61215	विभाषा वेण्विन्धानयोः
+6.1.216	61216	त्यागरागहासकुहश्वठक्रथानाम्
+6.1.217	61217	उपोत्तमं रिति
+6.1.218	61218	चङ्यन्यतरस्याम्
+6.1.219	61219	मतोः पूर्वमात् संज्ञायां स्त्रियाम्
+6.1.220	61220	अन्तोऽवत्याः
+6.1.221	61221	ईवत्याः
+6.1.222	61222	चौ
+6.1.223	61223	समासस्य
+6.2.1	62001	बहुव्रीहौ प्रकृत्या पूर्वपदम्
+6.2.2	62002	तत्पुरुषे तुल्यार्थतृतीयासप्तम्युपमानाव्ययद्वितीयाकृत्याः
+6.2.3	62003	वर्णो वर्णेष्वनेते
+6.2.4	62004	गाधलवणयोः प्रमाणे
+6.2.5	62005	दायाद्यं दायादे
+6.2.6	62006	प्रतिबन्धि चिरकृच्छ्रयोः
+6.2.7	62007	पदेऽपदेशे
+6.2.8	62008	निवाते वातत्राणे
+6.2.9	62009	शारदेऽनार्तवे
+6.2.10	62010	अध्वर्युकषाययोर्जातौ
+6.2.11	62011	सदृशप्रतिरूपयोः सादृश्ये
+6.2.12	62012	द्विगौ प्रमाणे
+6.2.13	62013	गन्तव्यपण्यं वाणिजे
+6.2.14	62014	मात्रोपज्ञोपक्रमच्छाये नपुंसके
+6.2.15	62015	सुखप्रिययोर्हिते
+6.2.16	62016	प्रीतौ च
+6.2.17	62017	स्वं स्वामिनि
+6.2.18	62018	पत्यावैश्वर्ये
+6.2.19	62019	न भूवाक्चिद्दिधिषु
+6.2.20	62020	वा भुवनम्
+6.2.21	62021	आशङ्काबाधनेदीयस्सु संभावने
+6.2.22	62022	पूर्वे भूतपूर्वे
+6.2.23	62023	सविधसनीडसमर्यादसवेशसदेशेषु सामीप्ये
+6.2.24	62024	विस्पष्टादीनि गुणवचनेषु
+6.2.25	62025	श्रज्याऽवमकन्पापवत्सु भावे कर्मधारये
+6.2.26	62026	कुमारश्च
+6.2.27	62027	आदिः प्रत्येनसि
+6.2.28	62028	पूगेष्वन्यतरस्याम्
+6.2.29	62029	इगन्तकालकपालभगालशरावेषु द्विगौ
+6.2.30	62030	बह्वन्यतरस्याम्
+6.2.31	62031	दिष्टिवितस्त्योश्च
+6.2.32	62032	सप्तमी सिद्धशुष्कपक्वबन्धेष्वकालात्
+6.2.33	62033	परिप्रत्युपापा वर्ज्यमानाहोरात्रावयवेषु
+6.2.34	62034	राजन्यबहुवचनद्वन्द्वेऽन्धकवृष्णिषु
+6.2.35	62035	संख्या
+6.2.36	62036	आचार्योपसर्जनश्चान्तेवासी
+6.2.37	62037	कार्तकौजपादयश्च
+6.2.38	62038	महान् व्रीह्यपराह्णगृष्टीष्वासजाबालभारभारतहैलिहिलरौरवप्रवृद्धेषु
+6.2.39	62039	क्षुल्लकश्च वैश्वदेवे
+6.2.40	62040	उष्ट्रः सादिवाम्योः
+6.2.41	62041	गौः सादसादिसारथिषु
+6.2.42	62042	कुरुगार्हपतरिक्तगुर्वसूतजरत्यश्लीलदृढरूपापारेवडवातैतिलकद्रूःपण्यकम्बलो दासीभाराणां च
+6.2.43	62043	चतुर्थी तदर्थे
+6.2.44	62044	अर्थे
+6.2.45	62045	क्ते च
+6.2.46	62046	कर्मधारयेऽनिष्ठा
+6.2.47	62047	अहीने द्वितीया
+6.2.48	62048	तृतीया कर्मणि
+6.2.49	62049	गतिरनन्तरः
+6.2.50	62050	तादौ च निति कृत्यतौ
+6.2.51	62051	तवै चान्तश्च युगपत्
+6.2.52	62052	अनिगन्तोऽञ्चतौ वप्रत्यये
+6.2.53	62053	न्यधी च
+6.2.54	62054	ईषदन्यतरस्याम्
+6.2.55	62055	हिरण्यपरिमाणं धने
+6.2.56	62056	प्रथमोऽचिरोपसम्पत्तौ
+6.2.57	62057	कतरकतमौ कर्मधारये
+6.2.58	62058	आर्यो ब्राह्मणकुमारयोः
+6.2.59	62059	राजा च
+6.2.60	62060	षष्ठी प्रत्येनसि
+6.2.61	62061	क्ते नित्यार्थे
+6.2.62	62062	ग्रामः शिल्पिनि
+6.2.63	62063	राजा च प्रशंसायाम्
+6.2.64	62064	आदिरुदात्तः
+6.2.65	62065	सप्तमीहारिणौ धर्म्येऽहरणे
+6.2.66	62066	युक्ते च
+6.2.67	62067	विभाषाऽध्यक्षे
+6.2.68	62068	पापं च शिल्पिनि
+6.2.69	62069	गोत्रान्तेवासिमाणवब्राह्मणेषु क्षेपे
+6.2.70	62070	अङ्गानि मैरेये
+6.2.71	62071	भक्ताख्यास्तदर्थेषु
+6.2.72	62072	गोबिडालसिंहसैन्धवेषूपमाने
+6.2.73	62073	अके जीविकाऽर्थे
+6.2.74	62074	प्राचां क्रीडायाम्
+6.2.75	62075	अणि नियुक्ते
+6.2.76	62076	शिल्पिनि चाकृञः
+6.2.77	62077	संज्ञायां च
+6.2.78	62078	गोतन्तियवं पाले
+6.2.79	62079	णिनि
+6.2.80	62080	उपमानं शब्दार्थप्रकृतावेव
+6.2.81	62081	युक्तारोह्यादयश्च
+6.2.82	62082	दीर्घकाशतुषभ्राष्ट्रवटं जे
+6.2.83	62083	अन्त्यात् पूर्वं बह्वचः
+6.2.84	62084	ग्रामेऽनिवसन्तः
+6.2.85	62085	घोषादिषु च
+6.2.86	62086	छात्र्यादयः शालायाम्
+6.2.87	62087	प्रस्थेऽवृद्धमकर्क्यादीनाम्
+6.2.88	62088	मालादीनां च
+6.2.89	62089	अमहन्नवं नगरेऽनुदीचाम्
+6.2.90	62090	अर्मे चावर्णं द्व्यच्त्र्यच्
+6.2.91	62091	न भूताधिकसंजीवमद्राश्मकज्जलम्
+6.2.92	62092	अन्तः
+6.2.93	62093	सर्वं गुणकार्त्स्न्ये
+6.2.94	62094	संज्ञायां गिरिनिकाययोः
+6.2.95	62095	कुमार्यां वयसि
+6.2.96	62096	उदकेऽकेवले
+6.2.97	62097	द्विगौ क्रतौ
+6.2.98	62098	सभायां नपुंसके
+6.2.99	62099	पुरे प्राचाम्
+6.2.100	62100	अरिष्टगौडपूर्वे च
+6.2.101	62101	न हास्तिनफलकमार्देयाः
+6.2.102	62102	कुसूलकूपकुम्भशालं बिले
+6.2.103	62103	दिक्शब्दा ग्रामजनपदाख्यानचानराटेषु
+6.2.104	62104	आचार्योपसर्जनश्चान्तेवासिनि
+6.2.105	62105	उत्तरपदवृद्धौ सर्वं च
+6.2.106	62106	बहुव्रीहौ विश्वं संज्ञायाम्
+6.2.107	62107	उदराश्वेषुषु
+6.2.108	62108	क्षेपे
+6.2.109	62109	नदी बन्धुनि
+6.2.110	62110	निष्ठोपसर्गपूर्वमन्यतरस्याम्
+6.2.111	62111	उत्तरपदादिः
+6.2.112	62112	कर्णो वर्णलक्षणात्
+6.2.113	62113	संज्ञौपम्ययोश्च
+6.2.114	62114	कण्ठपृष्ठग्रीवाजंघं च
+6.2.115	62115	शृङ्गमवस्थायां च
+6.2.116	62116	नञो जरमरमित्रमृताः
+6.2.117	62117	सोर्मनसी अलोमोषसी
+6.2.118	62118	क्रत्वादयश्च
+6.2.119	62119	आद्युदात्तं द्व्यच् छन्दसि
+6.2.120	62120	वीरवीर्यौ च
+6.2.121	62121	कूलतीरतूलमूलशालाऽक्षसममव्ययीभावे
+6.2.122	62122	कंसमन्थशूर्पपाय्यकाण्डं द्विगौ
+6.2.123	62123	तत्पुरुषे शालायां नपुंसके
+6.2.124	62124	कन्था च
+6.2.125	62125	आदिश्चिहणादीनाम्
+6.2.126	62126	चेलखेटकटुककाण्डं गर्हायाम्
+6.2.127	62127	चीरमुपमानम्
+6.2.128	62128	पललसूपशाकं मिश्रे
+6.2.129	62129	कूलसूदस्थलकर्षाः संज्ञायाम्
+6.2.130	62130	अकर्मधारये राज्यम्
+6.2.131	62131	वर्ग्यादयश्च
+6.2.132	62132	पुत्रः पुंभ्यः
+6.2.133	62133	नाचार्यराजर्त्विक्संयुक्तज्ञात्याख्येभ्यः
+6.2.134	62134	चूर्णादीन्यप्राणिषष्ठ्याः
+6.2.135	62135	षट् च काण्डादीनि
+6.2.136	62136	कुण्डं वनम्
+6.2.137	62137	प्रकृत्या भगालम्
+6.2.138	62138	शितेर्नित्याबह्वज्बहुव्रीहावभसत्
+6.2.139	62139	गतिकारकोपपदात् कृत्
+6.2.140	62140	उभे वनस्पत्यादिषु युगपत्
+6.2.141	62141	देवताद्वन्द्वे च
+6.2.142	62142	नोत्तरपदेऽनुदात्तादावपृथिवीरुद्रपूषमन्थिषु
+6.2.143	62143	अन्तः
+6.2.144	62144	थाथघञ्क्ताजबित्रकाणाम्
+6.2.145	62145	सूपमानात् क्तः
+6.2.146	62146	संज्ञायामनाचितादीनाम्
+6.2.147	62147	प्रवृद्धादीनां च
+6.2.148	62148	कारकाद्दत्तश्रुतयोरेवाशिषि
+6.2.149	62149	इत्थम्भूतेन कृतमिति च
+6.2.150	62150	अनो भावकर्मवचनः
+6.2.151	62151	मन्क्तिन्व्याख्यानशयनासनस्थानयाजकादिक्रीताः
+6.2.152	62152	सप्तम्याः पुण्यम्
+6.2.153	62153	ऊनार्थकलहं तृतीयायाः
+6.2.154	62154	मिश्रं चानुपसर्गमसंधौ
+6.2.155	62155	नञो गुणप्रतिषेधे सम्पाद्यर्हहितालमर्थास्तद्धिताः
+6.2.156	62156	ययतोश्चातदर्थे
+6.2.157	62157	अच्कावशक्तौ
+6.2.158	62158	आक्रोशे च
+6.2.159	62159	संज्ञायाम्
+6.2.160	62160	कृत्योकेष्णुच्चार्वादयश्च
+6.2.161	62161	विभाषा तृन्नन्नतीक्ष्णशुचिषु
+6.2.162	62162	बहुव्रीहाविदमेतत्तद्भ्यः प्रथमपूरणयोः क्रियागणने
+6.2.163	62163	संख्यायाः स्तनः
+6.2.164	62164	विभाषा छन्दसि
+6.2.165	62165	संज्ञायां मित्राजिनयोः
+6.2.166	62166	व्यवायिनोऽन्तरम्
+6.2.167	62167	मुखं स्वाङ्गम्
+6.2.168	62168	नाव्ययदिक्शब्दगोमहत्स्थूलमुष्टिपृथुवत्सेभ्यः
+6.2.169	62169	निष्ठोपमानादन्यतरस्याम्
+6.2.170	62170	जातिकालसुखादिभ्योऽनाच्छादनात् क्तोऽकृतमितप्रतिपन्नाः
+6.2.171	62171	वा जाते
+6.2.172	62172	नञ्सुभ्याम्
+6.2.173	62173	कपि पूर्वम्
+6.2.174	62174	ह्रस्वान्तेऽन्त्यात् पूर्वम्
+6.2.175	62175	बहोर्नञ्वदुत्तरपदभूम्नि
+6.2.176	62176	न गुणादयोऽवयवाः
+6.2.177	62177	उपसर्गात् स्वाङ्गं ध्रुवमपर्शु
+6.2.178	62178	वनं समासे
+6.2.179	62179	अन्तः
+6.2.180	62180	अन्तश्च
+6.2.181	62181	न निविभ्याम्
+6.2.182	62182	परेरभितोभाविमण्डलम्
+6.2.183	62183	प्रादस्वाङ्गं संज्ञायाम्
+6.2.184	62184	निरुदकादीनि च
+6.2.185	62185	अभेर्मुखम्
+6.2.186	62186	अपाच्च
+6.2.187	62187	स्फिगपूतवीणाऽञ्जोऽध्वकुक्षिसीरनामनाम च
+6.2.188	62188	अधेरुपरिस्थम्
+6.2.189	62189	अनोरप्रधानकनीयसी
+6.2.190	62190	पुरुषश्चान्वादिष्टः
+6.2.191	62191	अतेरकृत्पदे
+6.2.192	62192	नेरनिधाने
+6.2.193	62193	प्रतेरंश्वादयस्तत्पुरुषे
+6.2.194	62194	उपाद् द्व्यजजिनमगौरादयः
+6.2.195	62195	सोरवक्षेपणे
+6.2.196	62196	विभाषोत्पुच्छे
+6.2.197	62197	द्वित्रिभ्यां पाद्दन्मूर्धसु बहुव्रीहौ
+6.2.198	62198	सक्थं चाक्रान्तात्
+6.2.199	62199	परादिश्छन्दसि बहुलम्
+6.3.1	63001	अलुगुत्तरपदे
+6.3.2	63002	पञ्चम्याः स्तोकादिभ्यः
+6.3.3	63003	ओजःसहोऽम्भस्तमसः तृतीयायाः
+6.3.4	63004	मनसः संज्ञायाम्
+6.3.5	63005	आज्ञायिनि च
+6.3.6	63006	आत्मनश्च पूरणे
+6.3.7	63007	वैयाकरणाख्यायां चतुर्थ्याः
+6.3.8	63008	परस्य च
+6.3.9	63009	हलदन्तात् सप्तम्याः संज्ञायाम्
+6.3.10	63010	कारनाम्नि च प्राचां हलादौ
+6.3.11	63011	मध्याद्गुरौ
+6.3.12	63012	अमूर्धमस्तकात् स्वाङ्गादकामे
+6.3.13	63013	बन्धे च विभाषा
+6.3.14	63014	तत्पुरुषे कृति बहुलम्
+6.3.15	63015	प्रावृट्शरत्कालदिवां जे
+6.3.16	63016	विभाषा वर्षक्षरशरवरात्
+6.3.17	63017	घकालतनेषु कालनाम्नः
+6.3.18	63018	शयवासवासिष्वकालात्
+6.3.19	63019	नेन्सिद्धबध्नातिषु
+6.3.20	63020	स्थे च भाषायाम्
+6.3.21	63021	षष्ठ्या आक्रोशे
+6.3.22	63022	पुत्रेऽन्यतरस्याम्
+6.3.23	63023	ऋतो विद्यायोनिसम्बन्धेभ्यः
+6.3.24	63024	विभाषा स्वसृपत्योः
+6.3.25	63025	आनङ् ऋतो द्वन्द्वे
+6.3.26	63026	देवताद्वन्द्वे च
+6.3.27	63027	ईदग्नेः सोमवरुणयोः
+6.3.28	63028	इद्वृद्धौ
+6.3.29	63029	दिवो द्यावा
+6.3.30	63030	दिवसश्च पृथिव्याम्
+6.3.31	63031	उषासोषसः
+6.3.32	63032	मातरपितरावुदीचाम्
+6.3.33	63033	पितरामातरा च च्छन्दसि
+6.3.34	63034	स्त्रियाः पुंवद्भाषितपुंस्कादनूङ् समानाधिकरणे स्त्रियामपूरणीप्रियाऽऽदिषु
+6.3.35	63035	तसिलादिष्वाकृत्वसुचः
+6.3.36	63036	क्यङ्मानिनोश्च
+6.3.37	63037	न कोपधायाः
+6.3.38	63038	संज्ञापूरण्योश्च
+6.3.39	63039	वृद्धिनिमित्तस्य च तद्धितस्यारक्तविकारे
+6.3.40	63040	स्वाङ्गाच्चेतोऽमानिनि
+6.3.41	63041	जातेश्च
+6.3.42	63042	पुंवत् कर्मधारयजातीयदेशीयेषु
+6.3.43	63043	घरूपकल्पचेलड्ब्रुवगोत्रमतहतेषु ङ्योऽनेकाचो ह्रस्वः
+6.3.44	63044	नद्याः शेषस्यान्यतरस्याम्
+6.3.45	63045	उगितश्च
+6.3.46	63046	आन्महतः समानाधिकरणजातीययोः
+6.3.47	63047	द्व्यष्टनः संख्यायामबहुव्रीह्यशीत्योः
+6.3.48	63048	त्रेस्त्रयः
+6.3.49	63049	विभाषा चत्वारिंशत्प्रभृतौ सर्वेषाम्
+6.3.50	63050	हृदयस्य हृल्लेखयदण्लासेषु
+6.3.51	63051	वा शोकष्यञ्रोगेषु
+6.3.52	63052	पादस्य पदाज्यातिगोपहतेषु
+6.3.53	63053	पद् यत्यतदर्थे
+6.3.54	63054	हिमकाषिहतिषु च
+6.3.55	63055	ऋचः शे
+6.3.56	63056	वा घोषमिश्रशब्देषु
+6.3.57	63057	उदकस्योदः संज्ञायाम्
+6.3.58	63058	पेषंवासवाहनधिषु च
+6.3.59	63059	एकहलादौ पूरयितव्येऽन्यतरस्याम्
+6.3.60	63060	मन्थौदनसक्तुबिन्दुवज्रभारहारवीवधगाहेषु च
+6.3.61	63061	इको ह्रस्वोऽङ्यो गालवस्य
+6.3.62	63062	एक तद्धिते च
+6.3.63	63063	ङ्यापोः संज्ञाछन्दसोर्बहुलम्
+6.3.64	63064	त्वे च
+6.3.65	63065	इष्टकेषीकामालानां चिततूलभारिषु
+6.3.66	63066	खित्यनव्ययस्य
+6.3.67	63067	अरुर्द्विषदजन्तस्य मुम्
+6.3.68	63068	इच एकाचोऽम्प्रत्ययवच्च
+6.3.69	63069	वाचंयमपुरंदरौ च
+6.3.70	63070	कारे सत्यागदस्य
+6.3.71	63071	श्येनतिलस्य पाते ञे
+6.3.72	63072	रात्रेः कृति विभाषा
+6.3.73	63073	नलोपो नञः
+6.3.74	63074	तस्मान्नुडचि
+6.3.75	63075	नभ्राण्नपान्नवेदानासत्यानमुचिनकुलनखनपुंसकनक्षत्रनक्रनाकेषु प्रकृत्या
+6.3.76	63076	एकादिश्चैकस्य चादुक्
+6.3.77	63077	नगोऽप्राणिष्वन्यतरस्याम्
+6.3.78	63078	सहस्य सः संज्ञायाम्
+6.3.79	63079	ग्रन्थान्ताधिके च
+6.3.80	63080	द्वितीये चानुपाख्ये
+6.3.81	63081	अव्ययीभावे चाकाले
+6.3.82	63082	वोपसर्जनस्य
+6.3.83	63083	प्रकृत्याऽऽशिष्यगोवत्सहलेषु
+6.3.84	63084	समानस्य छन्दस्यमूर्धप्रभृत्युदर्केषु
+6.3.85	63085	ज्योतिर्जनपदरात्रिनाभिनामगोत्ररूपस्थानवर्णवयोवचनबन्धुषु
+6.3.86	63086	चरणे ब्रह्मचारिणि
+6.3.87	63087	तीर्थे ये
+6.3.88	63088	विभाषोदरे
+6.3.89	63089	दृग्दृशवतुषु
+6.3.90	63090	इदङ्किमोरीश्की
+6.3.91	63091	आ सर्वनाम्नः
+6.3.92	63092	विष्वग्देवयोश्च टेरद्र्यञ्चतावप्रत्यये
+6.3.93	63093	समः समि
+6.3.94	63094	तिरसस्तिर्यलोपे
+6.3.95	63095	सहस्य सध्रिः
+6.3.96	63096	सध मादस्थयोश्छन्दसि
+6.3.97	63097	द्व्यन्तरुपसर्गेभ्योऽप ईत्
+6.3.98	63098	ऊदनोर्देशे
+6.3.99	63099	अषष्ठ्यतृतीयास्थस्यान्यस्य दुगाशीराशाऽऽस्थाऽऽस्थितोत्सुकोतिकारकरागच्छेषु
+6.3.100	63100	अर्थे विभाषा
+6.3.101	63101	कोः कत् तत्पुरुषेऽचि
+6.3.102	63102	रथवदयोश्च
+6.3.103	63103	तृणे च जातौ
+6.3.104	63104	का पथ्यक्षयोः
+6.3.105	63105	ईषदर्थे
+6.3.106	63106	विभाषा पुरुषे
+6.3.107	63107	कवं चोष्णे
+6.3.108	63108	पथि च च्छन्दसि
+6.3.109	63109	पृषोदरादीनि यथोपदिष्टम्
+6.3.110	63110	संख्याविसायपूर्वस्याह्नस्याहन्नन्यतरस्यां ङौ
+6.3.111	63111	ढ्रलोपे पूर्वस्य दीर्घोऽणः
+6.3.112	63112	सहिवहोरोदवर्णस्य
+6.3.113	63113	साढ्यै साढ्वा साढेति निगमे
+6.3.114	63114	संहितायाम्
+6.3.115	63115	कर्णे लक्षणस्याविष्टाष्टपञ्चमणिभिन्नछिन्नछिद्रस्रुवस्वस्तिकस्य
+6.3.116	63116	नहिवृतिवृषिव्यधिरुचिसहितनिषु क्वौ
+6.3.117	63117	वनगिर्योः संज्ञायां कोटरकिंशुलकादीनाम्
+6.3.118	63118	वले
+6.3.119	63119	मतौ बह्वचोऽनजिरादीनाम्
+6.3.120	63120	शरादीनां च
+6.3.121	63121	इकः वहेऽपीलोः
+6.3.122	63122	उपसर्गस्य घञ्यमनुष्ये बहुलम्
+6.3.123	63123	इकः काशे
+6.3.124	63124	दस्ति
+6.3.125	63125	अष्टनः संज्ञायाम्
+6.3.126	63126	छन्दसि च
+6.3.127	63127	चितेः कपि
+6.3.128	63128	विश्वस्य वसुराटोः
+6.3.129	63129	नरे संज्ञायाम्
+6.3.130	63130	मित्रे चर्षौ
+6.3.131	63131	मन्त्रे सोमाश्वेन्द्रियविश्वदेव्यस्य मतौ
+6.3.132	63132	ओषधेश्च विभक्तावप्रथमायाम्
+6.3.133	63133	ऋचि तुनुघमक्षुतङ्कुत्रोरुष्याणाम्
+6.3.134	63134	इकः सुञि
+6.3.135	63135	द्व्यचोऽतस्तिङः
+6.3.136	63136	निपातस्य च
+6.3.137	63137	अन्येषामपि दृश्यते
+6.3.138	63138	चौ
+6.3.139	63139	सम्प्रसारणस्य
+6.4.1	64001	अङ्गस्य
+6.4.2	64002	हलः
+6.4.3	64003	नामि
+6.4.4	64004	न तिसृचतसृ
+6.4.5	64005	छन्दस्युभयथा
+6.4.6	64006	नृ च
+6.4.7	64007	नोपधायाः
+6.4.8	64008	सर्वनामस्थाने चासम्बुद्धौ
+6.4.9	64009	वा षपूर्वस्य निगमे
+6.4.10	64010	सान्तमहतः संयोगस्य
+6.4.11	64011	अप्तृन्तृच्स्वसृनप्तृनेष्टृत्वष्टृक्षत्तृहोतृपोतृप्रशास्तॄणाम्
+6.4.12	64012	इन्हन्पूषार्यम्णां शौ
+6.4.13	64013	सौ च
+6.4.14	64014	अत्वसन्तस्य चाधातोः
+6.4.15	64015	अनुनासिकस्य क्विझलोः क्ङिति
+6.4.16	64016	अज्झनगमां सनि
+6.4.17	64017	तनोतेर्विभाषा
+6.4.18	64018	क्रमश्च क्त्वि
+6.4.19	64019	च्छ्वोः शूडनुनासिके च
+6.4.20	64020	ज्वरत्वरस्रिव्यविमवामुपधायाश्च
+6.4.21	64021	राल्लोपः
+6.4.22	64022	असिद्धवदत्राभात्
+6.4.23	64023	श्नान्नलोपः
+6.4.24	64024	अनिदितां हल उपधायाः क्ङिति
+6.4.25	64025	दंशसञ्जस्वञ्जां शपि
+6.4.26	64026	रञ्जेश्च
+6.4.27	64027	घञि च भावकरणयोः
+6.4.28	64028	स्यदो जवे
+6.4.29	64029	अवोदैधौद्मप्रश्रथहिमश्रथाः
+6.4.30	64030	नाञ्चेः पूजायाम्
+6.4.31	64031	क्त्वि स्कन्दिस्यन्दोः
+6.4.32	64032	जान्तनशां विभाषा
+6.4.33	64033	भञ्जेश्च चिणि
+6.4.34	64034	शास इदङ्हलोः
+6.4.35	64035	शा हौ
+6.4.36	64036	हन्तेर्जः
+6.4.37	64037	अनुदात्तोपदेशवनतितनोत्यादीनामनुनासिक लोपो झलि क्ङिति
+6.4.38	64038	वा ल्यपि
+6.4.39	64039	न क्तिचि दीर्घश्च
+6.4.40	64040	गमः क्वौ
+6.4.41	64041	विड्वनोरनुनासिकस्यात्
+6.4.42	64042	जनसनखनां सञ्झलोः
+6.4.43	64043	ये विभाषा
+6.4.44	64044	तनोतेर्यकि
+6.4.45	64045	सनः क्तिचि लोपश्चास्यान्यतरस्याम्
+6.4.46	64046	आर्धधातुके
+6.4.47	64047	भ्रस्जो रोपधयोः रमन्यतरस्याम्
+6.4.48	64048	अतो लोपः
+6.4.49	64049	यस्य हलः
+6.4.50	64050	क्यस्य विभाषा
+6.4.51	64051	णेरनिटि
+6.4.52	64052	निष्ठायां सेटि
+6.4.53	64053	जनिता मन्त्रे
+6.4.54	64054	शमिता यज्ञे
+6.4.55	64055	अयामन्ताल्वाय्येत्न्विष्णुषु
+6.4.56	64056	ल्यपि लघुपूर्वात्
+6.4.57	64057	विभाषापः
+6.4.58	64058	युप्लुवोर्दीर्घश्छन्दसि
+6.4.59	64059	क्षियः
+6.4.60	64060	निष्ठायामण्यदर्थे
+6.4.61	64061	वाक्रोशदैन्ययोः
+6.4.62	64062	स्यसिच्सीयुट्तासिषु भावकर्मणोरुपदेशेऽज्झनग्रहदृशां वा चिण्वदिट् च
+6.4.63	64063	दीङो युडचि क्ङिति
+6.4.64	64064	आतो लोप इटि च
+6.4.65	64065	ईद्यति
+6.4.66	64066	घुमास्थागापाजहातिसां हलि
+6.4.67	64067	एर्लिङि
+6.4.68	64068	वाऽन्यस्य संयोगादेः
+6.4.69	64069	न ल्यपि
+6.4.70	64070	मयतेरिदन्यतरस्याम्
+6.4.71	64071	लुङ्लङ्लृङ्क्ष्वडुदात्तः
+6.4.72	64072	आडजादीनाम्
+6.4.73	64073	छन्दस्यपि दृश्यते
+6.4.74	64074	न माङ्योगे
+6.4.75	64075	बहुलं छन्दस्यमाङ्योगेऽपि
+6.4.76	64076	इरयो रे
+6.4.77	64077	अचि श्नुधातुभ्रुवां य्वोरियङुवङौ
+6.4.78	64078	अभ्यासस्यासवर्णे
+6.4.79	64079	स्त्रियाः
+6.4.80	64080	वाऽम्शसोः
+6.4.81	64081	इणो यण्
+6.4.82	64082	एरनेकाचोऽसंयोगपूर्वस्य
+6.4.83	64083	ओः सुपि
+6.4.84	64084	वर्षाभ्वश्च
+6.4.85	64085	न भूसुधियोः
+6.4.86	64086	छन्दस्युभयथा
+6.4.87	64087	हुश्नुवोः सार्वधातुके
+6.4.88	64088	भुवो वुग्लुङ्लिटोः
+6.4.89	64089	ऊदुपधाया गोहः
+6.4.90	64090	दोषो णौ
+6.4.91	64091	वा चित्तविरागे
+6.4.92	64092	मितां ह्रस्वः
+6.4.93	64093	चिण्णमुलोर्दीर्घोऽन्यतरस्याम्
+6.4.94	64094	खचि ह्रस्वः
+6.4.95	64095	ह्लादो निष्ठायाम्
+6.4.96	64096	छादेर्घेऽद्व्युपसर्गस्य
+6.4.97	64097	इस्मन्त्रन्क्विषु च
+6.4.98	64098	गमहनजनखनघसां लोपः क्ङित्यनङि
+6.4.99	64099	तनिपत्योश्छन्दसि
+6.4.100	64100	घसिभसोर्हलि च
+6.4.101	64101	हुझल्भ्यो हेर्धिः
+6.4.102	64102	श्रुशृणुपॄकृवृभ्यश्छन्दसि
+6.4.103	64103	अङितश्च
+6.4.104	64104	चिणो लुक्
+6.4.105	64105	अतो हेः
+6.4.106	64106	उतश्च प्रत्ययादसंयोगपूर्वात्
+6.4.107	64107	लोपश्चास्यान्यतरस्यां म्वोः
+6.4.108	64108	नित्यं करोतेः
+6.4.109	64109	ये च
+6.4.110	64110	अत उत् सार्वधातुके
+6.4.111	64111	श्नसोरल्लोपः
+6.4.112	64112	श्नाऽभ्यस्तयोरातः
+6.4.113	64113	ई हल्यघोः
+6.4.114	64114	इद्दरिद्रस्य
+6.4.115	64115	भियोऽन्यतरस्याम्
+6.4.116	64116	जहातेश्च
+6.4.117	64117	आ च हौ
+6.4.118	64118	लोपो यि
+6.4.119	64119	घ्वसोरेद्धावभ्यासलोपश्च
+6.4.120	64120	अत एकहल्मध्येऽनादेशादेर्लिटि
+6.4.121	64121	थलि च सेटि
+6.4.122	64122	तॄफलभजत्रपश्च
+6.4.123	64123	राधो हिंसायाम्
+6.4.124	64124	वा जॄभ्रमुत्रसाम्
+6.4.125	64125	फणां च सप्तानाम्
+6.4.126	64126	न शसददवादिगुणानाम्
+6.4.127	64127	अर्वणस्त्रसावनञः
+6.4.128	64128	मघवा बहुलम्
+6.4.129	64129	भस्य
+6.4.130	64130	पादः पत्
+6.4.131	64131	वसोः सम्प्रसारणम्
+6.4.132	64132	वाह ऊठ्
+6.4.133	64133	श्वयुवमघोनामतद्धिते
+6.4.134	64134	अल्लोपोऽनः
+6.4.135	64135	षपूर्वहन्धृतराज्ञामणि
+6.4.136	64136	विभाषा ङिश्योः
+6.4.137	64137	न संयोगाद्वमन्तात्
+6.4.138	64138	अचः
+6.4.139	64139	उद ईत्
+6.4.140	64140	आतो धातोः
+6.4.141	64141	मन्त्रेष्वाङ्यादेरात्मनः
+6.4.142	64142	ति विंशतेर्डिति
+6.4.143	64143	टेः
+6.4.144	64144	नस्तद्धिते
+6.4.145	64145	अह्नष्टखोरेव
+6.4.146	64146	ओर्गुणः
+6.4.147	64147	ढे लोपोऽकद्र्वाः
+6.4.148	64148	यस्येति च
+6.4.149	64149	सूर्यतिष्यागस्त्यमत्स्यानां य उपधायाः
+6.4.150	64150	हलस्तद्धितस्य
+6.4.151	64151	आपत्यस्य च तद्धितेऽनाति
+6.4.152	64152	क्यच्व्योश्च
+6.4.153	64153	बिल्वकादिभ्यश्छस्य लुक्
+6.4.154	64154	तुरिष्ठेमेयस्सु
+6.4.155	64155	टेः
+6.4.156	64156	स्थूलदूरयुवह्रस्वक्षिप्रक्षुद्राणां यणादिपरं पूर्वस्य च गुणः
+6.4.157	64157	प्रियस्थिरस्फिरोरुबहुलगुरुवृद्धतृप्रदीर्घवृन्दारकाणां प्रस्थस्फवर्बंहिगर्वर्षित्रब्द्राघिवृन्दाः
+6.4.158	64158	बहोर्लोपो भू च बहोः
+6.4.159	64159	इष्ठस्य यिट् च
+6.4.160	64160	ज्यादादीयसः
+6.4.161	64161	र ऋतो हलादेर्लघोः
+6.4.162	64162	विभाषर्जोश्छन्दसि
+6.4.163	64163	प्रकृत्यैकाच्
+6.4.164	64164	इनण्यनपत्ये
+6.4.165	64165	गाथिविदथिकेशिगणिपणिनश्च
+6.4.166	64166	संयोगादिश्च
+6.4.167	64167	अन्
+6.4.168	64168	ये चाभावकर्मणोः
+6.4.169	64169	आत्माध्वानौ खे
+6.4.170	64170	न मपूर्वोऽपत्येऽवर्मणः
+6.4.171	64171	ब्राह्मोऽजातौ
+6.4.172	64172	कार्मस्ताच्छील्ये
+6.4.173	64173	औक्षमनपत्ये
+6.4.174	64174	दाण्डिनायनहास्तिनायनाथर्वणिकजैह्माशिनेयवाशिनायनिभ्रौणहत्यधैवत्यसारवैक्ष्वाकमैत्रेयहिरण्मयानि
+6.4.175	64175	ऋत्व्यवास्त्व्यवास्त्वमाध्वीहिरण्ययानि च्छन्दसि
+7.1.1	71001	युवोरनाकौ
+7.1.2	71002	आयनेयीनीयियः फढखच्छघां प्रत्ययादीनाम्
+7.1.3	71003	झोऽन्तः
+7.1.4	71004	अदभ्यस्तात्
+7.1.5	71005	आत्मनेपदेष्वनतः
+7.1.6	71006	शीङो रुट्
+7.1.7	71007	वेत्तेर्विभाषा
+7.1.8	71008	बहुलं छन्दसि
+7.1.9	71009	अतो भिस ऐस्
+7.1.10	71010	बहुलं छन्दसि
+7.1.11	71011	नेदमदसोरकोः
+7.1.12	71012	टाङसिङसामिनात्स्याः
+7.1.13	71013	ङेर्यः
+7.1.14	71014	सर्वनाम्नः स्मै
+7.1.15	71015	ङसिङ्योः स्मात्स्मिनौ
+7.1.16	71016	पूर्वादिभ्यो नवभ्यो वा
+7.1.17	71017	जसः शी
+7.1.18	71018	औङ आपः
+7.1.19	71019	नपुंसकाच्च
+7.1.20	71020	जश्शसोः शिः
+7.1.21	71021	अष्टाभ्य औश्
+7.1.22	71022	षड्भ्यो लुक्
+7.1.23	71023	स्वमोर्नपुंसकात्
+7.1.24	71024	अतोऽम्
+7.1.25	71025	अद्ड् डतरादिभ्यः पञ्चभ्यः
+7.1.26	71026	नेतराच्छन्दसि
+7.1.27	71027	युष्मदस्मद्भ्यां ङसोऽश्
+7.1.28	71028	ङे प्रथमयोरम्
+7.1.29	71029	शसो न
+7.1.30	71030	भ्यसो भ्यम्
+7.1.31	71031	पञ्चम्या अत्
+7.1.32	71032	एकवचनस्य च
+7.1.33	71033	साम आकम्
+7.1.34	71034	आत औ णलः
+7.1.35	71035	तुह्योस्तातङ्ङाशिष्यन्यतरस्याम्
+7.1.36	71036	विदेः शतुर्वसुः
+7.1.37	71037	समासेऽनञ्पूर्वे क्त्वो ल्यप्
+7.1.38	71038	क्त्वाऽपि छन्दसि
+7.1.39	71039	सुपां सुलुक्पूर्वसवर्णाऽऽच्छेयाडाड्यायाजालः
+7.1.40	71040	अमो मश्
+7.1.41	71041	लोपस्त आत्मनेपदेषु
+7.1.42	71042	ध्वमो ध्वात्
+7.1.43	71043	यजध्वैनमिति च
+7.1.44	71044	तस्य तात्
+7.1.45	71045	तप्तनप्तनथनाश्च
+7.1.46	71046	इदन्तो मसि
+7.1.47	71047	क्त्वो यक्
+7.1.48	71048	इष्ट्वीनमिति च
+7.1.49	71049	स्नात्व्यादयश्च
+7.1.50	71050	आज्जसेरसुक्
+7.1.51	71051	अश्वक्षीरवृषलवणानामात्मप्रीतौ क्यचि
+7.1.52	71052	आमि सर्वनाम्नः सुट्
+7.1.53	71053	त्रेस्त्रयः
+7.1.54	71054	ह्रस्वनद्यापो नुट्
+7.1.55	71055	षट्चतुर्भ्यश्च
+7.1.56	71056	श्रीग्रामण्योश्छन्दसि
+7.1.57	71057	गोः पादान्ते
+7.1.58	71058	इदितो नुम् धातोः
+7.1.59	71059	शे मुचादीनाम्
+7.1.60	71060	मस्जिनशोर्झलि
+7.1.61	71061	रधिजभोरचि
+7.1.62	71062	नेट्यलिटि रधेः
+7.1.63	71063	रभेरशब्लिटोः
+7.1.64	71064	लभेश्च
+7.1.65	71065	आङो यि
+7.1.66	71066	उपात् प्रशंसायाम्
+7.1.67	71067	उपसर्गात् खल्घञोः
+7.1.68	71068	न सुदुर्भ्यां केवलाभ्याम्
+7.1.69	71069	विभाषा चिण्णमुलोः
+7.1.70	71070	उगिदचां सर्वनामस्थानेऽधातोः
+7.1.71	71071	युजेरसमासे
+7.1.72	71072	नपुंसकस्य झलचः
+7.1.73	71073	इकोऽचि विभक्तौ
+7.1.74	71074	तृतीयादिषु भाषितपुंस्कं पुंवद्गालवस्य
+7.1.75	71075	अस्थिदधिसक्थ्यक्ष्णामनङुदात्तः
+7.1.76	71076	छन्दस्यपि दृश्यते
+7.1.77	71077	ई च द्विवचने
+7.1.78	71078	नाभ्यस्ताच्छतुः
+7.1.79	71079	वा नपुंसकस्य
+7.1.80	71080	आच्छीनद्योर्नुम्
+7.1.81	71081	शप्श्यनोर्नित्यम्
+7.1.82	71082	सावनडुहः
+7.1.83	71083	दृक्स्ववस्स्वतवसां छन्दसि
+7.1.84	71084	दिव औत्
+7.1.85	71085	पथिमथ्यृभुक्षामात्
+7.1.86	71086	इतोऽत् सर्वनामस्थाने
+7.1.87	71087	थो न्थः
+7.1.88	71088	भस्य टेर्लोपः
+7.1.89	71089	पुंसोऽसुङ्
+7.1.90	71090	गोतो णित्
+7.1.91	71091	णलुत्तमो वा
+7.1.92	71092	सख्युरसम्बुद्धौ
+7.1.93	71093	अनङ् सौ
+7.1.94	71094	ऋदुशनस्पुरुदंसोऽनेहसां च
+7.1.95	71095	तृज्वत् क्रोष्टुः
+7.1.96	71096	स्त्रियां च
+7.1.97	71097	विभाषा तृतीयादिष्वचि
+7.1.98	71098	चतुरनडुहोरामुदात्तः
+7.1.99	71099	अम् सम्बुद्धौ
+7.1.100	71100	ॠत इद्धातोः
+7.1.101	71101	उपधायाश्च
+7.1.102	71102	उदोष्ठ्यपूर्वस्य
+7.1.103	71103	बहुलं छन्दसि
+7.2.1	72001	सिचि वृद्धिः परस्मैपदेषु
+7.2.2	72002	अतो ल्रान्तस्य
+7.2.3	72003	वदव्रजहलन्तस्याचः
+7.2.4	72004	नेटि
+7.2.5	72005	ह्म्यन्तक्षणश्वसजागृणिश्व्येदिताम्
+7.2.6	72006	ऊर्णोतेर्विभाषा
+7.2.7	72007	अतो हलादेर्लघोः
+7.2.8	72008	नेड् वशि कृति
+7.2.9	72009	तितुत्रतथसिसुसरकसेषु च
+7.2.10	72010	एकाच उपदेशेऽनुदात्तात्
+7.2.11	72011	श्र्युकः किति
+7.2.12	72012	सनि ग्रहगुहोश्च
+7.2.13	72013	कृसृभृवृस्तुद्रुस्रुश्रुवो लिटि
+7.2.14	72014	श्वीदितो निष्ठायाम्
+7.2.15	72015	यस्य विभाषा
+7.2.16	72016	आदितश्च
+7.2.17	72017	विभाषा भावादिकर्मणोः
+7.2.18	72018	क्षुब्धस्वान्तध्वान्तलग्नम्लिष्टविरिब्धफाण्टबाढानि मन्थमनस्तमःसक्ताविस्पष्टस्वरानायासभृशेषु
+7.2.19	72019	धृषिशसी वैयात्ये
+7.2.20	72020	दृढः स्थूलबलयोः
+7.2.21	72021	प्रभौ परिवृढः
+7.2.22	72022	कृच्छ्रगहनयोः कषः
+7.2.23	72023	घुषिरविशब्दने
+7.2.24	72024	अर्देः संनिविभ्यः
+7.2.25	72025	अभेश्चाविदूर्ये
+7.2.26	72026	णेरध्ययने वृत्तम्
+7.2.27	72027	वा दान्तशान्तपूर्णदस्तस्पष्टच्छन्नज्ञप्ताः
+7.2.28	72028	रुष्यमत्वरसंघुषास्वनाम्
+7.2.29	72029	हृषेर्लोमसु
+7.2.30	72030	अपचितश्च
+7.2.31	72031	ह्रु ह्वरेश्छन्दसि
+7.2.32	72032	अपरिह्वृताश्च
+7.2.33	72033	सोमे ह्वरितः
+7.2.34	72034	ग्रसितस्कभितस्तभितोत्तभितचत्तविकस्ताविशस्तृशंस्तृशास्तृतरुतृतरूतृवरुतृवरूतृवरूत्रीरुज्ज्वलितिक्षरितिक्षमितिवमित्यमितीति च
+7.2.35	72035	आर्धधातुकस्येड् वलादेः
+7.2.36	72036	स्नुक्रमोरनात्मनेपदनिमित्ते
+7.2.37	72037	ग्रहोऽलिटि दीर्घः
+7.2.38	72038	वॄतो वा
+7.2.39	72039	न लिङि
+7.2.40	72040	सिचि च परस्मैपदेषु
+7.2.41	72041	इट् सनि वा
+7.2.42	72042	लिङ्सिचोरात्मनेपदेषु
+7.2.43	72043	ऋतश्च संयोगादेः
+7.2.44	72044	स्वरतिसूतिसूयतिधूञूदितो वा
+7.2.45	72045	रधादिभ्यश्च
+7.2.46	72046	निरः कुषः
+7.2.47	72047	इण्निष्ठायाम्
+7.2.48	72048	तीषसहलुभरुषरिषः
+7.2.49	72049	सनीवन्तर्धभ्रस्जदम्भुश्रिस्वृयूर्णुभरज्ञपिसनाम्
+7.2.50	72050	क्लिशः क्त्वानिष्ठयोः
+7.2.51	72051	पूङश्च
+7.2.52	72052	वसतिक्षुधोरिट्
+7.2.53	72053	अञ्चेः पूजायाम्
+7.2.54	72054	लुभो विमोहने
+7.2.55	72055	जॄव्रश्च्योः क्त्वि
+7.2.56	72056	उदितो वा
+7.2.57	72057	सेऽसिचि कृतचृतच्छृदतृदनृतः
+7.2.58	72058	गमेरिट् परस्मैपदेषु
+7.2.59	72059	न वृद्भ्यश्चतुर्भ्यः
+7.2.60	72060	तासि च कॢपः
+7.2.61	72061	अचस्तास्वत् थल्यनिटो नित्यम्
+7.2.62	72062	उपदेशेऽत्वतः
+7.2.63	72063	ऋतो भारद्वाजस्य
+7.2.64	72064	बभूथाततन्थजगृम्भववर्थेति निगमे
+7.2.65	72065	विभाषा सृजिदृशोः
+7.2.66	72066	इडत्त्यर्तिव्ययतीनाम्
+7.2.67	72067	वस्वेकाजाद्घसाम्
+7.2.68	72068	विभाषा गमहनविदविशाम्
+7.2.69	72069	सनिंससनिवांसम्
+7.2.70	72070	ऋद्धनोः स्ये
+7.2.71	72071	अञ्जेः सिचि
+7.2.72	72072	स्तुसुधूञ्भ्यः परस्मैपदेषु
+7.2.73	72073	यमरमनमातां सक् च
+7.2.74	72074	स्मिपूङ्रञ्ज्वशां सनि
+7.2.75	72075	किरश्च पञ्चभ्यः
+7.2.76	72076	रुदादिभ्यः सार्वधातुके
+7.2.77	72077	ईशः से
+7.2.78	72078	ईडजनोर्ध्वे च
+7.2.79	72079	लिङः सलोपोऽनन्त्यस्य
+7.2.80	72080	अतो येयः
+7.2.81	72081	आतो ङितः
+7.2.82	72082	आने मुक्
+7.2.83	72083	ईदासः
+7.2.84	72084	अष्टन आ विभक्तौ
+7.2.85	72085	रायो हलि
+7.2.86	72086	युष्मदस्मदोरनादेशे
+7.2.87	72087	द्वितीयायां च
+7.2.88	72088	प्रथमायाश्च द्विवचने भाषायाम्
+7.2.89	72089	योऽचि
+7.2.90	72090	शेषे लोपः
+7.2.91	72091	मपर्यन्तस्य
+7.2.92	72092	युवावौ द्विवचने
+7.2.93	72093	यूयवयौ जसि
+7.2.94	72094	त्वाहौ सौ
+7.2.95	72095	तुभ्यमह्यौ ङयि
+7.2.96	72096	तवममौ ङसि
+7.2.97	72097	त्वमावेकवचने
+7.2.98	72098	प्रत्ययोत्तरपदयोश्च
+7.2.99	72099	त्रिचतुरोः स्त्रियां तिसृचतसृ
+7.2.100	72100	अचि र ऋतः
+7.2.101	72101	जराया जरसन्यतरस्याम्
+7.2.102	72102	त्यदादीनामः
+7.2.103	72103	किमः कः
+7.2.104	72104	कु तिहोः
+7.2.105	72105	क्वाति
+7.2.106	72106	तदोः सः सावनन्त्ययोः
+7.2.107	72107	अदस औ सुलोपश्च
+7.2.108	72108	इदमो मः
+7.2.109	72109	दश्च
+7.2.110	72110	यः सौ
+7.2.111	72111	इदोऽय् पुंसि
+7.2.112	72112	अनाप्यकः
+7.2.113	72113	हलि लोपः
+7.2.114	72114	मृजेर्वृद्धिः
+7.2.115	72115	अचो ञ्णिति
+7.2.116	72116	अत उपधायाः
+7.2.117	72117	तद्धितेष्वचामादेः
+7.2.118	72118	किति च
+7.3.1	73001	देविकाशिंशपादित्यवाड्दीर्घसत्रश्रेयसामात्
+7.3.2	73002	केकयमित्त्रयुप्रलयानां यादेरियः
+7.3.3	73003	न य्वाभ्यां पदान्ताभ्याम् पूर्वौ तु ताभ्यामैच्
+7.3.4	73004	द्वारादीनां च
+7.3.5	73005	न्यग्रोधस्य च केवलस्य
+7.3.6	73006	न कर्मव्यतिहारे
+7.3.7	73007	स्वागतादीनां च
+7.3.8	73008	श्वादेरिञि
+7.3.9	73009	पदान्तस्यान्यतरस्याम्
+7.3.10	73010	उत्तरपदस्य
+7.3.11	73011	अवयवादृतोः
+7.3.12	73012	सुसर्वार्धाज्जनपदस्य
+7.3.13	73013	दिशोऽमद्राणाम्
+7.3.14	73014	प्राचां ग्रामनगराणाम्
+7.3.15	73015	संख्यायाः संवत्सरसंख्यस्य च
+7.3.16	73016	वर्षस्याभविष्यति
+7.3.17	73017	परिमाणान्तस्यासंज्ञाशाणयोः
+7.3.18	73018	जे प्रोष्ठपदानाम्
+7.3.19	73019	हृद्भगसिन्ध्वन्ते पूर्वपदस्य च
+7.3.20	73020	अनुशतिकादीनां च
+7.3.21	73021	देवताद्वन्द्वे च
+7.3.22	73022	नेन्द्रस्य परस्य
+7.3.23	73023	दीर्घाच्च वरुणस्य
+7.3.24	73024	प्राचां नगरान्ते
+7.3.25	73025	जङ्गलधेनुवलजान्तस्य विभाषितमुत्तरम्
+7.3.26	73026	अर्धात् परिमाणस्य पूर्वस्य तु वा
+7.3.27	73027	नातः परस्य
+7.3.28	73028	प्रवाहणस्य ढे
+7.3.29	73029	तत्प्रत्ययस्य च
+7.3.30	73030	नञः शुचीश्वरक्षेत्रज्ञकुशलनिपुणानाम्
+7.3.31	73031	यथातथयथापुरयोः पर्यायेण
+7.3.32	73032	हनस्तोऽचिण्णलोः
+7.3.33	73033	आतो युक् चिण्कृतोः
+7.3.34	73034	नोदात्तोपदेशस्य मान्तस्यानाचमेः
+7.3.35	73035	जनिवध्योश्च
+7.3.36	73036	अर्तिह्रीव्लीरीक्नूयीक्ष्माय्यातां पुङ्णौ
+7.3.37	73037	शाच्छासाह्वाव्यावेपां युक्
+7.3.38	73038	वो विधूनने जुक्
+7.3.39	73039	लीलोर्नुग्लुकावन्यतरस्यां स्नेहविपातने
+7.3.40	73040	भियो हेतुभये षुक्
+7.3.41	73041	स्फायो वः
+7.3.42	73042	शदेरगतौ तः
+7.3.43	73043	रुहः पोऽन्यतरस्याम्
+7.3.44	73044	प्रत्ययस्थात् कात् पूर्वस्यात इदाप्यसुपः
+7.3.45	73045	न यासयोः
+7.3.46	73046	उदीचामातः स्थाने यकपूर्वायाः
+7.3.47	73047	भस्त्रैषाऽजाज्ञाद्वास्वानञ्पूर्वाणामपि
+7.3.48	73048	अभाषितपुंस्काच्च
+7.3.49	73049	आदाचार्याणाम्
+7.3.50	73050	ठस्येकः
+7.3.51	73051	इसुसुक्तान्तात् कः
+7.3.52	73052	चजोः कु घिण्ण्यतोः
+7.3.53	73053	न्यङ्क्वादीनां च
+7.3.54	73054	हो हन्तेर्ञ्णिन्नेषु
+7.3.55	73055	अभ्यासाच्च
+7.3.56	73056	हेरचङि
+7.3.57	73057	सन्लिटोर्जेः
+7.3.58	73058	विभाषा चेः
+7.3.59	73059	न क्वादेः
+7.3.60	73060	अजिव्रज्योश्च
+7.3.61	73061	भुजन्युब्जौ पाण्युपतापयोः
+7.3.62	73062	प्रयाजानुयाजौ यज्ञाङ्गे
+7.3.63	73063	वञ्चेर्गतौ
+7.3.64	73064	ओक उचः के
+7.3.65	73065	ण्य आवश्यके
+7.3.66	73066	यजयाचरुचप्रवचर्चश्च
+7.3.67	73067	वचोऽशब्दसंज्ञायाम्
+7.3.68	73068	प्रयोज्यनियोज्यौ शक्यार्थे
+7.3.69	73069	भोज्यं भक्ष्ये
+7.3.70	73070	घोर्लोपो लेटि वा
+7.3.71	73071	ओतः श्यनि
+7.3.72	73072	क्सस्याचि
+7.3.73	73073	लुग्वा दुहदिहलिहगुहामात्मनेपदे दन्त्ये
+7.3.74	73074	शमामष्टानां दीर्घः श्यनि
+7.3.75	73075	ष्ठिवुक्लमुचमां शिति
+7.3.76	73076	क्रमः परस्मैपदेषु
+7.3.77	73077	इषुगमियमां छः
+7.3.78	73078	पाघ्राध्मास्थाम्नादाण्दृश्यर्त्तिसर्त्तिशदसदां पिबजिघ्रधमतिष्ठमनयच्छपश्यर्च्छधौशीयसीदाः
+7.3.79	73079	ज्ञाजनोर्जा
+7.3.80	73080	प्वादीनां ह्रस्वः
+7.3.81	73081	मीनातेर्निगमे
+7.3.82	73082	मिदेर्गुणः
+7.3.83	73083	जुसि च
+7.3.84	73084	सार्वधातुकार्धधातुकयोः
+7.3.85	73085	जाग्रोऽविचिण्णल्ङित्सु
+7.3.86	73086	पुगन्तलघूपधस्य च
+7.3.87	73087	नाभ्यस्तस्याचि पिति सार्वधातुके
+7.3.88	73088	भूसुवोस्तिङि
+7.3.89	73089	उतो वृद्धिर्लुकि हलि
+7.3.90	73090	ऊर्णोतेर्विभाषा
+7.3.91	73091	गुणोऽपृक्ते
+7.3.92	73092	तृणह इम्
+7.3.93	73093	ब्रुव ईट्
+7.3.94	73094	यङो वा
+7.3.95	73095	तुरुस्तुशम्यमः सार्वधातुके
+7.3.96	73096	अस्तिसिचोऽपृक्ते
+7.3.97	73097	बहुलं छन्दसि
+7.3.98	73098	रुदश्च पञ्चभ्यः
+7.3.99	73099	अड्गार्ग्यगालवयोः
+7.3.100	73100	अदः सर्वेषाम्
+7.3.101	73101	अतो दीर्घो यञि
+7.3.102	73102	सुपि च
+7.3.103	73103	बहुवचने झल्येत्
+7.3.104	73104	ओसि च
+7.3.105	73105	आङि चापः
+7.3.106	73106	सम्बुद्धौ च
+7.3.107	73107	अम्बाऽर्थनद्योर्ह्रस्वः
+7.3.108	73108	ह्रस्वस्य गुणः
+7.3.109	73109	जसि च
+7.3.110	73110	ऋतो ङिसर्वनामस्थानयोः
+7.3.111	73111	घेर्ङिति
+7.3.112	73112	आण्नद्याः
+7.3.113	73113	याडापः
+7.3.114	73114	सर्वनाम्नः स्याड्ढ्रस्वश्च
+7.3.115	73115	विभाषा द्वितीयातृतीयाभ्याम्
+7.3.116	73116	ङेराम्नद्याम्नीभ्यः
+7.3.117	73117	इदुद्भ्याम्
+7.3.118	73118	औत्
+7.3.119	73119	अच्च घेः
+7.3.120	73120	आङो नाऽस्त्रियाम्
+7.4.1	74001	णौ चङ्युपधाया ह्रस्वः
+7.4.2	74002	नाग्लोपिशास्वृदिताम्
+7.4.3	74003	भ्राजभासभाषदीपजीवमीलपीडामन्यतरस्याम्
+7.4.4	74004	लोपः पिबतेरीच्चाभ्यासस्य
+7.4.5	74005	तिष्ठतेरित्
+7.4.6	74006	जिघ्रतेर्वा
+7.4.7	74007	उर्ऋत्
+7.4.8	74008	नित्यं छन्दसि
+7.4.9	74009	दयतेर्दिगि लिटि
+7.4.10	74010	ऋतश्च संयोगादेर्गुणः
+7.4.11	74011	ऋच्छत्यॄताम्
+7.4.12	74012	शॄदॄप्रां ह्रस्वो वा
+7.4.13	74013	केऽणः
+7.4.14	74014	न कपि
+7.4.15	74015	आपोऽन्यतरस्याम्
+7.4.16	74016	ऋदृशोऽङि गुणः
+7.4.17	74017	अस्यतेस्थुक्
+7.4.18	74018	श्वयतेरः
+7.4.19	74019	पतः पुम्
+7.4.20	74020	वच उम्
+7.4.21	74021	शीङः सार्वधातुके गुणः
+7.4.22	74022	अयङ् यि क्ङिति
+7.4.23	74023	उपसर्गाद्ध्रस्व ऊहतेः
+7.4.24	74024	एतेर्लिङि
+7.4.25	74025	अकृत्सार्वधातुकयोर्दीर्घः
+7.4.26	74026	च्वौ च
+7.4.27	74027	रीङ् ऋतः
+7.4.28	74028	रिङ् शयग्लिङ्क्षु
+7.4.29	74029	गुणोऽर्तिसंयोगाद्योः
+7.4.30	74030	यङि च
+7.4.31	74031	ई घ्राध्मोः
+7.4.32	74032	अस्य च्वौ
+7.4.33	74033	क्यचि च
+7.4.34	74034	अशनायोदन्यधनाया बुभुक्षापिपासागर्द्धेषु
+7.4.35	74035	न च्छन्दस्यपुत्रस्य
+7.4.36	74036	दुरस्युर्द्रविणस्युर्वृषण्यतिरिषण्यति
+7.4.37	74037	अश्वाघस्यात्
+7.4.38	74038	देवसुम्नयोर्यजुषि काठके
+7.4.39	74039	कव्यध्वरपृतनस्यर्चि लोपः
+7.4.40	74040	द्यतिस्यतिमास्थामित्ति किति
+7.4.41	74041	शाच्छोरन्यतरस्याम्
+7.4.42	74042	दधातेर्हिः
+7.4.43	74043	जहातेश्च क्त्वि
+7.4.44	74044	विभाषा छन्दसि
+7.4.45	74045	सुधितवसुधितनेमधितधिष्वधिषीय च
+7.4.46	74046	दो दद् घोः
+7.4.47	74047	अच उपसर्गात्तः
+7.4.48	74048	अपो भि
+7.4.49	74049	सः स्यार्द्धधातुके
+7.4.50	74050	तासस्त्योर्लोपः
+7.4.51	74051	रि च
+7.4.52	74052	ह एति
+7.4.53	74053	यीवर्णयोर्दीधीवेव्योः
+7.4.54	74054	सनि मीमाघुरभलभशकपतपदामच इस्
+7.4.55	74055	आप्ज्ञप्यृधामीत्
+7.4.56	74056	दम्भ इच्च
+7.4.57	74057	मुचोऽकर्मकस्य गुणो वा
+7.4.58	74058	अत्र लोपोऽभ्यासस्य
+7.4.59	74059	ह्रस्वः
+7.4.60	74060	हलादिः शेषः
+7.4.61	74061	शर्पूर्वाः खयः
+7.4.62	74062	कुहोश्चुः
+7.4.63	74063	न कवतेर्यङि
+7.4.64	74064	कृषेश्छन्दसि
+7.4.65	74065	दाधर्तिदर्धर्तिदर्धर्षिबोभूतुतेतिक्तेऽलर्ष्यापनीफणत्संसनिष्यदत्करिक्रत्कनिक्रदद्भरिभ्रद्दविध्वतोदविद्युतत्तरित्रतःसरीसृपतंवरीवृजन्मर्मृज्यागनीगन्तीति च
+7.4.66	74066	उरत्
+7.4.67	74067	द्युतिस्वाप्योः सम्प्रसारणम्
+7.4.68	74068	व्यथो लिटि
+7.4.69	74069	दीर्घ इणः किति
+7.4.70	74070	अत आदेः
+7.4.71	74071	तस्मान्नुड् द्विहलः
+7.4.72	74072	अश्नोतेश्च
+7.4.73	74073	भवतेरः
+7.4.74	74074	ससूवेति निगमे
+7.4.75	74075	निजां त्रयाणां गुणः श्लौ
+7.4.76	74076	भृञामित्
+7.4.77	74077	अर्तिपिपर्त्योश्च
+7.4.78	74078	बहुलं छन्दसि
+7.4.79	74079	सन्यतः
+7.4.80	74080	ओः पुयण्ज्यपरे
+7.4.81	74081	स्रवतिशृणोतिद्रवतिप्रवतिप्लवतिच्यवतीनां वा
+7.4.82	74082	गुणो यङ्लुकोः
+7.4.83	74083	दीर्घोऽकितः
+7.4.84	74084	नीग्वञ्चुस्रंसुध्वंसुभ्रंसुकसपतपदस्कन्दाम्
+7.4.85	74085	नुगतोऽनुनासिकान्तस्य
+7.4.86	74086	जपजभदहदशभञ्जपशां च
+7.4.87	74087	चरफलोश्च
+7.4.88	74088	उत् परस्यातः
+7.4.89	74089	ति च
+7.4.90	74090	रीगृदुपधस्य च
+7.4.91	74091	रुग्रिकौ च लुकि
+7.4.92	74092	ऋतश्च
+7.4.93	74093	सन्वल्लघुनि चङ्परेऽनग्लोपे
+7.4.94	74094	दीर्घो लघोः
+7.4.95	74095	अत् स्मृदॄत्वरप्रथम्रदस्तॄस्पशाम्
+7.4.96	74096	विभाषा वेष्टिचेष्ट्योः
+7.4.97	74097	ई च गणः
+8.1.1	81001	सर्वस्य द्वे
+8.1.2	81002	तस्य परमाम्रेडितम्
+8.1.3	81003	अनुदात्तं च
+8.1.4	81004	नित्यवीप्सयोः
+8.1.5	81005	परेर्वर्जने
+8.1.6	81006	प्रसमुपोदः पादपूरणे
+8.1.7	81007	उपर्यध्यधसः सामीप्ये
+8.1.8	81008	वाक्यादेरामन्त्रितस्यासूयासम्मतिकोपकुत्सनभर्त्सनेषु
+8.1.9	81009	एकं बहुव्रीहिवत्
+8.1.10	81010	आबाधे च
+8.1.11	81011	कर्मधारयवत् उत्तरेषु
+8.1.12	81012	प्रकारे गुणवचनस्य
+8.1.13	81013	अकृच्छ्रे प्रियसुखयोरन्यतरस्याम्
+8.1.14	81014	यथास्वे यथायथम्
+8.1.15	81015	द्वन्द्वं रहस्यमर्यादावचनव्युत्क्रमणयज्ञपात्रप्रयोगाभिव्यक्तिषु
+8.1.16	81016	पदस्य
+8.1.17	81017	पदात्
+8.1.18	81018	अनुदात्तं सर्वमपादादौ
+8.1.19	81019	आमन्त्रितस्य च
+8.1.20	81020	युष्मदस्मदोः षष्ठीचतुर्थीद्वितीयास्थयोर्वान्नावौ
+8.1.21	81021	बहुवचनस्य वस्नसौ
+8.1.22	81022	तेमयावेकवचनस्य
+8.1.23	81023	त्वामौ द्वितीयायाः
+8.1.24	81024	न चवाहाहैवयुक्ते
+8.1.25	81025	पश्यार्थैश्चानालोचने
+8.1.26	81026	सपूर्वायाः प्रथमाया विभाषा
+8.1.27	81027	तिङो गोत्रादीनि कुत्सनाभीक्ष्ण्ययोः
+8.1.28	81028	तिङ्ङतिङः
+8.1.29	81029	न लुट्
+8.1.30	81030	निपातैर्यद्यदिहन्तकुविन्नेच्चेच्चण्कच्चिद्यत्रयुक्तम्
+8.1.31	81031	नह प्रत्यारम्भे
+8.1.32	81032	सत्यं प्रश्ने
+8.1.33	81033	अङ्गाप्रातिलोम्ये
+8.1.34	81034	हि च
+8.1.35	81035	छन्दस्यनेकमपि साकाङ्क्षम्
+8.1.36	81036	यावद्यथाभ्याम्
+8.1.37	81037	पूजायां नानन्तरम्
+8.1.38	81038	उपसर्गव्यपेतं च
+8.1.39	81039	तुपश्यपश्यताहैः पूजायाम्
+8.1.40	81040	अहो च
+8.1.41	81041	शेषे विभाषा
+8.1.42	81042	पुरा च परीप्सायाम्
+8.1.43	81043	नन्वित्यनुज्ञैषणायाम्
+8.1.44	81044	किं क्रियाप्रश्नेऽनुपसर्गमप्रतिषिद्धम्
+8.1.45	81045	लोपे विभाषा
+8.1.46	81046	एहिमन्ये प्रहासे लृट्
+8.1.47	81047	जात्वपूर्वम्
+8.1.48	81048	किम्वृत्तं च चिदुत्तरम्
+8.1.49	81049	आहो उताहो चानन्तरम्
+8.1.50	81050	शेषे विभाषा
+8.1.51	81051	गत्यर्थलोटा लृण्न चेत् कारकं सर्वान्यत्
+8.1.52	81052	लोट् च
+8.1.53	81053	विभाषितं सोपसर्गमनुत्तमम्
+8.1.54	81054	हन्त च
+8.1.55	81055	आम एकान्तरमामन्त्रितमनन्तिके
+8.1.56	81056	यद्धितुपरं छन्दसि
+8.1.57	81057	चनचिदिवगोत्रादितद्धिताम्रेडितेष्वगतेः
+8.1.58	81058	चादिषु च
+8.1.59	81059	चवायोगे प्रथमा
+8.1.60	81060	हेति क्षियायाम्
+8.1.61	81061	अहेति विनियोगे च
+8.1.62	81062	चाहलोप एवेत्यवधारणम्
+8.1.63	81063	चादिलोपे विभाषा
+8.1.64	81064	वैवावेति च च्छन्दसि
+8.1.65	81065	एकान्याभ्यां समर्थाभ्याम्
+8.1.66	81066	यद्वृत्तान्नित्यम्
+8.1.67	81067	पूजनात् पूजितमनुदात्तं काष्ठादिभ्यः
+8.1.68	81068	सगतिरपि तिङ्
+8.1.69	81069	कुत्सने च सुप्यगोत्रादौ
+8.1.70	81070	गतिर्गतौ
+8.1.71	81071	तिङि चोदात्तवति
+8.1.72	81072	आमन्त्रितं पूर्वमविद्यमानवत्
+8.1.73	81073	नामन्त्रिते समानाधिकरणे सामान्यवचनम्
+8.1.74	81074	विभाषितं विशेषवचने बहुवचनम्
+8.2.1	82001	पूर्वत्रासिद्धम्
+8.2.2	82002	नलोपः सुप्स्वरसंज्ञातुग्विधिषु कृति
+8.2.3	82003	न मु ने
+8.2.4	82004	उदात्तस्वरितयोर्यणः स्वरितोऽनुदात्तस्य
+8.2.5	82005	एकादेश उदात्तेनोदात्तः
+8.2.6	82006	स्वरितो वाऽनुदात्ते पदादौ
+8.2.7	82007	नलोपः प्रातिपदिकान्तस्य
+8.2.8	82008	न ङिसम्बुद्ध्योः
+8.2.9	82009	मादुपधायाश्च मतोर्वोऽयवादिभ्यः
+8.2.10	82010	झयः
+8.2.11	82011	संज्ञायाम्
+8.2.12	82012	आसन्दीवदष्ठीवच्चक्रीवत्कक्षीवद्रुमण्वच्चर्मण्वती
+8.2.13	82013	उदन्वानुदधौ च
+8.2.14	82014	राजन्वान् सौराज्ये
+8.2.15	82015	छन्दसीरः
+8.2.16	82016	अनो नुट्
+8.2.17	82017	नाद्घस्य
+8.2.18	82018	कृपो रो लः
+8.2.19	82019	उपसर्गस्यायतौ
+8.2.20	82020	ग्रो यङि
+8.2.21	82021	अचि विभाषा
+8.2.22	82022	परेश्च घाङ्कयोः
+8.2.23	82023	संयोगान्तस्य लोपः
+8.2.24	82024	रात्सस्य
+8.2.25	82025	धि च
+8.2.26	82026	झलो झलि
+8.2.27	82027	ह्रस्वादङ्गात्
+8.2.28	82028	इट ईटि
+8.2.29	82029	स्कोः संयोगाद्योरन्ते च
+8.2.30	82030	चोः कुः
+8.2.31	82031	हो ढः
+8.2.32	82032	दादेर्धातोर्घः
+8.2.33	82033	वा द्रुहमुहष्णुहष्णिहाम्
+8.2.34	82034	नहो धः
+8.2.35	82035	आहस्थः
+8.2.36	82036	व्रश्चभ्रस्जसृजमृजयजराजभ्राजच्छशां षः
+8.2.37	82037	एकाचो बशो भष् झषन्तस्य स्ध्वोः
+8.2.38	82038	दधस्तथोश्च
+8.2.39	82039	झलां जशोऽन्ते
+8.2.40	82040	झषस्तथोर्धोऽधः
+8.2.41	82041	षढोः कः सि
+8.2.42	82042	रदाभ्यां निष्ठातो नः पूर्वस्य च दः
+8.2.43	82043	संयोगादेरातो धातोर्यण्वतः
+8.2.44	82044	ल्वादिभ्यः
+8.2.45	82045	ओदितश्च
+8.2.46	82046	क्षियो दीर्घात्
+8.2.47	82047	श्योऽस्पर्शे
+8.2.48	82048	अञ्चोऽनपादाने
+8.2.49	82049	दिवोऽविजिगीषायाम्
+8.2.50	82050	निर्वाणोऽवाते
+8.2.51	82051	शुषः कः
+8.2.52	82052	पचो वः
+8.2.53	82053	क्षायो मः
+8.2.54	82054	प्रस्त्योऽन्यतरस्याम्
+8.2.55	82055	अनुपसर्गात् फुल्लक्षीबकृशोल्लाघाः
+8.2.56	82056	नुदविदोन्दत्राघ्राह्रीभ्योऽन्यतरस्याम्
+8.2.57	82057	न ध्याख्यापॄमूर्छिमदाम्
+8.2.58	82058	वित्तो भोगप्रत्यययोः
+8.2.59	82059	भित्तं शकलम्
+8.2.60	82060	ऋणमाधमर्ण्ये
+8.2.61	82061	नसत्तनिषत्तानुत्तप्रतूर्तसूर्तगूर्तानि छन्दसि
+8.2.62	82062	क्विन्प्रत्ययस्य कुः
+8.2.63	82063	नशेर्वा
+8.2.64	82064	मो नो धातोः
+8.2.65	82065	म्वोश्च
+8.2.66	82066	ससजुषो रुः
+8.2.67	82067	अवयाःश्वेतवाःपुरोडाश्च
+8.2.68	82068	अहन्
+8.2.69	82069	रोऽसुपि
+8.2.70	82070	अम्नरूधरवरित्युभयथा छन्दसि
+8.2.71	82071	भुवश्च महाव्याहृतेः
+8.2.72	82072	वसुस्रंसुध्वंस्वनडुहां दः
+8.2.73	82073	तिप्यनस्तेः
+8.2.74	82074	सिपि धातो रुर्वा
+8.2.75	82075	दश्च
+8.2.76	82076	र्वोरुपधाया दीर्घ इकः
+8.2.77	82077	हलि च
+8.2.78	82078	उपधायां च
+8.2.79	82079	न भकुर्छुराम्
+8.2.80	82080	अदसोऽसेर्दादु दो मः
+8.2.81	82081	एत ईद्बहुवचने
+8.2.82	82082	वाक्यस्य टेः प्लुत उदात्तः
+8.2.83	82083	प्रत्यभिवादेऽशूद्रे
+8.2.84	82084	दूराद्धूते च
+8.2.85	82085	हैहेप्रयोगे हैहयोः
+8.2.86	82086	गुरोरनृतोऽनन्त्यस्याप्येकैकस्य प्राचाम्
+8.2.87	82087	ओमभ्यादाने
+8.2.88	82088	ये यज्ञकर्मणि
+8.2.89	82089	प्रणवष्टेः
+8.2.90	82090	याज्याऽन्तः
+8.2.91	82091	ब्रूहिप्रेष्यश्रौषड्वौषडावहानामादेः
+8.2.92	82092	अग्नीत्प्रेषणे परस्य च
+8.2.93	82093	विभाषा पृष्टप्रतिवचने हेः
+8.2.94	82094	निगृह्यानुयोगे च
+8.2.95	82095	आम्रेडितं भर्त्सने
+8.2.96	82096	अङ्गयुक्तं तिङ् आकाङ्क्षम्
+8.2.97	82097	विचार्यमाणानाम्
+8.2.98	82098	पूर्वं तु भाषायाम्
+8.2.99	82099	प्रतिश्रवणे च
+8.2.100	82100	अनुदात्तं प्रश्नान्ताभिपूजितयोः
+8.2.101	82101	चिदिति चोपमाऽर्थे प्रयुज्यमाने
+8.2.102	82102	उपरिस्विदासीदिति च
+8.2.103	82103	स्वरितमाम्रेडितेऽसूयासम्मतिकोपकुत्सनेषु
+8.2.104	82104	क्षियाऽऽशीःप्रैषेषु तिङ् आकाङ्क्षम्
+8.2.105	82105	अनन्त्यस्यापि प्रश्नाख्यानयोः
+8.2.106	82106	प्लुतावैच इदुतौ
+8.2.107	82107	एचोऽप्रगृह्यस्यादूराद्धूते पूर्वस्यार्धस्यादुत्तरस्येदुतौ
+8.2.108	82108	तयोर्य्वावचि संहितायाम्
+8.3.1	83001	मतुवसो रु सम्बुद्धौ छन्दसि
+8.3.2	83002	अत्रानुनासिकः पूर्वस्य तु वा
+8.3.3	83003	आतोऽटि नित्यम्
+8.3.4	83004	अनुनासिकात् परोऽनुस्वारः
+8.3.5	83005	समः सुटि
+8.3.6	83006	पुमः खय्यम्परे
+8.3.7	83007	नश्छव्यप्रशान्
+8.3.8	83008	उभयथर्क्षु
+8.3.9	83009	दीर्घादटि समानपादे
+8.3.10	83010	नॄन् पे
+8.3.11	83011	स्वतवान् पायौ
+8.3.12	83012	कानाम्रेडिते
+8.3.13	83013	ढो ढे लोपः
+8.3.14	83014	रो रि
+8.3.15	83015	खरवसानयोर्विसर्जनीयः
+8.3.16	83016	रोः सुपि
+8.3.17	83017	भोभगोअघोअपूर्वस्य योऽशि
+8.3.18	83018	व्योर्लघुप्रयत्नतरः शाकटायनस्य
+8.3.19	83019	लोपः शाकल्यस्य
+8.3.20	83020	ओतो गार्ग्यस्य
+8.3.21	83021	उञि च पदे
+8.3.22	83022	हलि सर्वेषाम्
+8.3.23	83023	मोऽनुस्वारः
+8.3.24	83024	नश्चापदान्तस्य झलि
+8.3.25	83025	मो राजि समः क्वौ
+8.3.26	83026	हे मपरे वा
+8.3.27	83027	नपरे नः
+8.3.28	83028	ङ्णोः कुक्टुक् शरि
+8.3.29	83029	डः सि धुट्
+8.3.30	83030	नश्च
+8.3.31	83031	शि तुक्
+8.3.32	83032	ङमो ह्रस्वादचि ङमुण्नित्यम्
+8.3.33	83033	मय उञो वो वा
+8.3.34	83034	विसर्जनीयस्य सः
+8.3.35	83035	शर्परे विसर्जनीयः
+8.3.36	83036	वा शरि
+8.3.37	83037	कुप्वोः ≍क≍पौ च
+8.3.38	83038	सोऽपदादौ
+8.3.39	83039	इणः षः
+8.3.40	83040	नमस्पुरसोर्गत्योः
+8.3.41	83041	इदुदुपधस्य चाप्रत्ययस्य
+8.3.42	83042	तिरसोऽन्यतरस्याम्
+8.3.43	83043	द्विस्त्रिश्चतुरिति कृत्वोऽर्थे
+8.3.44	83044	इसुसोः सामर्थ्ये
+8.3.45	83045	नित्यं समासेऽनुत्तरपदस्थस्य
+8.3.46	83046	अतः कृकमिकंसकुम्भपात्रकुशाकर्णीष्वनव्ययस्य
+8.3.47	83047	अधःशिरसी पदे
+8.3.48	83048	कस्कादिषु च
+8.3.49	83049	छन्दसि वाऽप्राम्रेडितयोः
+8.3.50	83050	कःकरत्करतिकृधिकृतेष्वनदितेः
+8.3.51	83051	पञ्चम्याः परावध्यर्थे
+8.3.52	83052	पातौ च बहुलम्
+8.3.53	83053	षष्ठ्याः पतिपुत्रपृष्ठपारपदपयस्पोषेषु
+8.3.54	83054	इडाया वा
+8.3.55	83055	अपदान्तस्य मूर्धन्यः
+8.3.56	83056	सहेः साडः सः
+8.3.57	83057	इण्कोः
+8.3.58	83058	नुम्विसर्जनीयशर्व्यवायेऽपि
+8.3.59	83059	आदेशप्रत्यययोः
+8.3.60	83060	शासिवसिघसीनां च
+8.3.61	83061	स्तौतिण्योरेव षण्यभ्यासात्
+8.3.62	83062	सः स्विदिस्वदिसहीनां च
+8.3.63	83063	प्राक्सितादड्व्यवायेऽपि
+8.3.64	83064	स्थाऽऽदिष्वभ्यासेन चाभ्यासस्य
+8.3.65	83065	उपसर्गात् सुनोतिसुवतिस्यतिस्तौतिस्तोभतिस्थासेनयसेधसिचसञ्जस्वञ्जाम्
+8.3.66	83066	सदिरप्रतेः
+8.3.67	83067	स्तम्भेः
+8.3.68	83068	अवाच्चालम्बनाविदूर्ययोः
+8.3.69	83069	वेश्च स्वनो भोजने
+8.3.70	83070	परिनिविभ्यः सेवसितसयसिवुसहसुट्स्तुस्वञ्जाम्
+8.3.71	83071	सिवादीनां वाऽड्व्यवायेऽपि
+8.3.72	83072	अनुविपर्यभिनिभ्यः स्यन्दतेरप्राणिषु
+8.3.73	83073	वेः स्कन्देरनिष्ठायाम्
+8.3.74	83074	परेश्च
+8.3.75	83075	परिस्कन्दः प्राच्यभरतेषु
+8.3.76	83076	स्फुरतिस्फुलत्योर्निर्निविभ्यः
+8.3.77	83077	वेः स्कभ्नातेर्नित्यम्
+8.3.78	83078	इणः षीध्वंलुङ्लिटां धोऽङ्गात्
+8.3.79	83079	विभाषेटः
+8.3.80	83080	समासेऽङ्गुलेः सङ्गः
+8.3.81	83081	भीरोः स्थानम्
+8.3.82	83082	अग्नेः स्तुत्स्तोमसोमाः
+8.3.83	83083	ज्योतिरायुषः स्तोमः
+8.3.84	83084	मातृपितृभ्यां स्वसा
+8.3.85	83085	मातुःपितुर्भ्यामन्यतरस्याम्
+8.3.86	83086	अभिनिसः स्तनः शब्दसंज्ञायाम्
+8.3.87	83087	उपसर्गप्रादुर्भ्यामस्तिर्यच्परः
+8.3.88	83088	सुविनिर्दुर्भ्यः सुपिसूतिसमाः
+8.3.89	83089	निनदीभ्यां स्नातेः कौशले
+8.3.90	83090	सूत्रं प्रतिष्णातम्
+8.3.91	83091	कपिष्ठलो गोत्रे
+8.3.92	83092	प्रष्ठोऽग्रगामिनि
+8.3.93	83093	वृक्षासनयोर्विष्टरः
+8.3.94	83094	छन्दोनाम्नि च
+8.3.95	83095	गवियुधिभ्यां स्थिरः
+8.3.96	83096	विकुशमिपरिभ्यः स्थलम्
+8.3.97	83097	अम्बाम्बगोभूमिसव्यापद्वित्रिकुशेकुशङ्क्वङ्गुमञ्जिपुञ्जिपरमेबर्हिर्दिव्यग्निभ्यः स्थः
+8.3.98	83098	सुषामादिषु च
+8.3.99	83099	एति संज्ञायामगात्
+8.3.100	83100	नक्षत्राद्वा
+8.3.101	83101	ह्रस्वात् तादौ तद्धिते
+8.3.102	83102	निसस्तपतावनासेवने
+8.3.103	83103	युष्मत्तत्ततक्षुःष्वन्तःपादम्
+8.3.104	83104	यजुष्येकेषाम्
+8.3.105	83105	स्तुतस्तोमयोश्छन्दसि
+8.3.106	83106	पूर्वपदात्
+8.3.107	83107	सुञः
+8.3.108	83108	सनोतेरनः
+8.3.109	83109	सहेः पृतनर्ताभ्यां च
+8.3.110	83110	न रपरसृपिसृजिस्पृशिस्पृहिसवनादीनाम्
+8.3.111	83111	सात्पदाद्योः
+8.3.112	83112	सिचो यङि
+8.3.113	83113	सेधतेर्गतौ
+8.3.114	83114	प्रतिस्तब्धनिस्तब्धौ च
+8.3.115	83115	सोढः
+8.3.116	83116	स्तम्भुसिवुसहां चङि
+8.3.117	83117	सुनोतेः स्यसनोः
+8.3.118	83118	सदेः परस्य लिटि
+8.3.119	83119	निव्यभिभ्योऽड्व्यवाये वा छन्दसि
+8.4.1	84001	रषाभ्यां नो णः समानपदे
+8.4.2	84002	अट्कुप्वाङ्नुम्व्यवायेऽपि
+8.4.3	84003	पूर्वपदात् संज्ञायामगः
+8.4.4	84004	वनं पुरगामिश्रकासिध्रकाशारिकाकोटराऽग्रेभ्यः
+8.4.5	84005	प्रनिरन्तःशरेक्षुप्लक्षाम्रकार्ष्यखदिरपीयूक्षाभ्योऽसंज्ञायामपि
+8.4.6	84006	विभाषौषधिवनस्पतिभ्यः
+8.4.7	84007	अह्नोऽदन्तात्
+8.4.8	84008	वाहनमाहितात्
+8.4.9	84009	पानं देशे
+8.4.10	84010	वा भावकरणयोः
+8.4.11	84011	प्रातिपदिकान्तनुम्विभक्तिषु च
+8.4.12	84012	एकाजुत्तरपदे णः
+8.4.13	84013	कुमति च
+8.4.14	84014	उपसर्गादसमासेऽपि णोपदेशस्य
+8.4.15	84015	हिनुमीना
+8.4.16	84016	आनि लोट्
+8.4.17	84017	नेर्गदनदपतपदघुमास्यतिहन्तियातिवातिद्रातिप्सातिवपतिवहतिशाम्यतिचिनोतिदेग्धिषु च
+8.4.18	84018	शेषे विभाषाऽकखादावषान्त उपदेशे
+8.4.19	84019	अनितेः
+8.4.20	84020	अन्तः
+8.4.21	84021	उभौ साभ्यासस्य
+8.4.22	84022	हन्तेरत्पूर्वस्य
+8.4.23	84023	वमोर्वा
+8.4.24	84024	अन्तरदेशे
+8.4.25	84025	अयनं च
+8.4.26	84026	छन्दस्यृदवग्रहात्
+8.4.27	84027	नश्च धातुस्थोरुषुभ्यः
+8.4.28	84028	उपसर्गाद् बहुलम्
+8.4.29	84029	कृत्यचः
+8.4.30	84030	णेर्विभाषा
+8.4.31	84031	हलश्च इजुपधात्
+8.4.32	84032	इजादेः सनुमः
+8.4.33	84033	वा निंसनिक्षनिन्दाम्
+8.4.34	84034	न भाभूपूकमिगमिप्यायीवेपाम्
+8.4.35	84035	षात् पदान्तात्
+8.4.36	84036	नशेः षान्तस्य
+8.4.37	84037	पदान्तस्य
+8.4.38	84038	पदव्यवायेऽपि
+8.4.39	84039	क्षुभ्नाऽऽदिषु च
+8.4.40	84040	स्तोः श्चुना श्चुः
+8.4.41	84041	ष्टुना ष्टुः
+8.4.42	84042	न पदान्ताट्टोरनाम्
+8.4.43	84043	तोः षि
+8.4.44	84044	शात्
+8.4.45	84045	यरोऽनुनासिकेऽनुनासिको वा
+8.4.46	84046	अचो रहाभ्यां द्वे
+8.4.47	84047	अनचि च
+8.4.48	84048	नादिन्याक्रोशे पुत्रस्य
+8.4.49	84049	शरोऽचि
+8.4.50	84050	त्रिप्रभृतिषु शाकटायनस्य
+8.4.51	84051	सर्वत्र शाकल्यस्य
+8.4.52	84052	दीर्घादाचार्याणाम्
+8.4.53	84053	झलां जश् झशि
+8.4.54	84054	अभ्यासे चर्च
+8.4.55	84055	खरि च
+8.4.56	84056	वाऽवसाने
+8.4.57	84057	अणोऽप्रगृह्यस्यानुनासिकः
+8.4.58	84058	अनुस्वारस्य ययि परसवर्णः
+8.4.59	84059	वा पदान्तस्य
+8.4.60	84060	तोर्लि
+8.4.61	84061	उदः स्थास्तम्भोः पूर्वस्य
+8.4.62	84062	झयो होऽन्यतरस्याम्
+8.4.63	84063	शश्छोऽटि
+8.4.64	84064	हलो यमां यमि लोपः
+8.4.65	84065	झरो झरि सवर्णे
+8.4.66	84066	उदात्तादनुदात्तस्य स्वरितः
+8.4.67	84067	नोदात्तस्वरितोदयमगार्ग्यकाश्यपगालवानाम्
+8.4.68	84068	अ अ
+</script>
+    <script>/* Browser simulation of the gate words exported by the native calculator. */
+const PaniniLab = (() => {
+  "use strict";
+
+  function run(wires, operations, initial = 0) {
+    const size = 2 ** wires;
+    const re = new Float64Array(size);
+    const im = new Float64Array(size);
+    re[initial] = 1;
+    for (const [gate, ...qubits] of operations) {
+      const target = 1 << qubits[qubits.length - 1];
+      const controls = qubits.slice(0, -1).reduce((mask, q) => mask | (1 << q), 0);
+      for (let i = 0; i < size; i++) {
+        if (i & target || (i & controls) !== controls) continue;
+        const j = i | target;
+        const a = re[i],
+          b = im[i],
+          c = re[j],
+          d = im[j];
+        switch (gate) {
+          case "h":
+            re[i] = (a + c) * Math.SQRT1_2;
+            im[i] = (b + d) * Math.SQRT1_2;
+            re[j] = (a - c) * Math.SQRT1_2;
+            im[j] = (b - d) * Math.SQRT1_2;
+            break;
+          case "x":
+          case "cx":
+          case "ccx":
+            re[i] = c;
+            im[i] = d;
+            re[j] = a;
+            im[j] = b;
+            break;
+          case "p2":
+            re[j] = -c;
+            im[j] = -d;
+            break;
+          case "s":
+            re[j] = -d;
+            im[j] = c;
+            break;
+          case "sdg":
+            re[j] = d;
+            im[j] = -c;
+            break;
+          default:
+            throw new Error("Unsupported native gate " + gate);
+        }
+      }
+    }
+    return re.map((x, i) => x * x + im[i] * im[i]);
+  }
+
+  function normalize(text) {
+    return text.normalize("NFC").trim();
+  }
+
+  function vowelIndex(data, token) {
+    const value = normalize(token);
+    const index = data.vowels.findIndex((vowel) => vowel === value || data.scripts[vowel] === value);
+    if (index < 0) throw new Error("Choose one of i, ī, u or ū.");
+    return index;
+  }
+
+  function forward(data, left, right) {
+    const a = vowelIndex(data, left),
+      b = vowelIndex(data, right);
+    const word = 4 * a + b;
+    const program = data.model.classifiers[String(a >> 1) + String(b >> 1)];
+    const classifier = run(4, program.gates);
+    const pGlide = classifier.reduce((sum, p, index) => sum + (index & 8 ? p : 0), 0);
+    const rule = pGlide >= 0.5 ? "6.1.77" : "6.1.101";
+    const result = run(7, data.join.gates, word);
+    const basis = result.findIndex((p) => p > 1 - 1e-12);
+    if (basis < 0 || (basis & 15) !== word) throw new Error("Join did not preserve the input pair.");
+    const code = basis >> 4;
+    const surface = Object.keys(data.surfaceCodes).find((key) => data.surfaceCodes[key] === code);
+    if (!surface) throw new Error("Unknown output encoding.");
+    const oracleRule = code < 4 ? "6.1.101" : "6.1.77";
+    const reference = data.join.reference[word];
+    const agrees =
+      rule === oracleRule &&
+      oracleRule === reference.rule &&
+      surface === reference.surface &&
+      Math.abs(pGlide - program.pOne) < 1e-12;
+    return { word, surface, code, rule, pGlide, agrees };
+  }
+
+  function fraction(text) {
+    const [n, d = 1] = text.split("/").map(Number);
+    return n / d;
+  }
+
+  function reverse(data, token) {
+    const surface = Object.keys(data.surfaceCodes).find(
+      (name) => name === normalize(token) || data.scripts[name] === normalize(token),
+    );
+    if (!surface) throw new Error("Choose a supported output sound.");
+    const program = data.searches[surface];
+    const state = run(7, program.gates);
+    const clean = state.slice(0, 16).reduce((a, b) => a + b, 0);
+    let hitMass = 0;
+    const candidates = Array.from({ length: 16 }, (_, word) => {
+      const left = data.vowels[word >> 2],
+        right = data.vowels[word & 3];
+      const match = forward(data, left, right).surface === surface;
+      if (match) hitMass += state[word];
+      return { left, right, match, probability: state[word], exact: program.probabilities[word] };
+    });
+    const agrees =
+      Math.abs(clean - 1) < 1e-12 &&
+      Math.abs(hitMass - fraction(program.matchingProbability)) < 1e-12 &&
+      candidates.every((row) => Math.abs(row.probability - fraction(row.exact)) < 1e-12);
+    return { candidates, hitMass, clean, agrees, exact: program.matchingProbability };
+  }
+
+  function readCatalogue(text) {
+    const [header, ...lines] = text.trimEnd().split(/\r?\n/);
+    if (header !== "sutra_id\tsource_record\tsanskrit") throw new Error("Unrecognized sūtra catalogue.");
+    return lines.map((line, index) => {
+      const [id, source, sanskrit] = line.split("\t");
+      return { id, source, sanskrit, line: index + 2 };
+    });
+  }
+
+  function findSutras(rows, query) {
+    const term = normalize(query).replace(/[०-९]/g, (digit) => String("०१२३४५६७८९".indexOf(digit)));
+    if (!term) return rows;
+    if (/^\d+\.\d+\.\d+$/.test(term)) return rows.filter((row) => row.id === term);
+    if (/^[\d.]+$/.test(term)) {
+      const prefix = term.endsWith(".") ? term : term + ".";
+      return rows.filter((row) => row.id.startsWith(prefix));
+    }
+    return rows.filter((row) => row.sanskrit.normalize("NFC").includes(term));
+  }
+
+  return { run, forward, reverse, fraction, readCatalogue, findSutras };
+})();
+if (typeof module !== "undefined" && module.exports) module.exports = PaniniLab;
+</script>
+    <script>(() => {
+  "use strict";
+  const get = (id) => document.getElementById(id);
+  const data = JSON.parse(get("native-programs").textContent);
+  const rows = PaniniLab.readCatalogue(get("sutra-data").textContent);
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const witness =
+    "https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/research/panini_grammar/SUTRAPATHA.tsv#L";
+  const modes = ["join", "reverse", "sutras"];
+  const pageSize = 10;
+  let left = "i",
+    right = "u",
+    surface = "yu",
+    page = 0;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function choices(id, options, initial, change) {
+    const container = get(id);
+    for (const value of options) {
+      const label = element("label", undefined, "choice");
+      const radio = element("input");
+      radio.type = "radio";
+      radio.name = id;
+      radio.value = value;
+      radio.checked = value === initial;
+      radio.setAttribute("aria-label", value + " · " + data.scripts[value]);
+      radio.addEventListener("change", () => change(value));
+      const face = element("span");
+      const devanagari = element("b", data.scripts[value]);
+      devanagari.lang = "sa";
+      face.append(devanagari, element("small", value));
+      label.append(radio, face);
+      container.append(label);
+    }
+  }
+
+  function showError(message) {
+    const box = get("error");
+    box.textContent = message;
+    box.hidden = !message;
+  }
+
+  function updateJoin() {
+    const result = PaniniLab.forward(data, left, right);
+    if (!result.agrees) throw new Error("The model or browser circuit disagrees with the native reference.");
+    get("join-deva").textContent = data.scripts[result.surface];
+    get("join-formula").textContent = left + " + " + right + " → " + result.surface;
+    const glide = result.rule === "6.1.77";
+    get("join-explanation").textContent = glide
+      ? "Different vowel families. The left sound becomes " +
+        result.surface[0] +
+        " and the right vowel stays."
+      : "The two vowels belong to the same family and join into one long vowel.";
+    get("prediction-name").textContent = (glide ? "Glide" : "Long vowel") + " · " + result.rule;
+    get("prediction-text").textContent = byId.get(result.rule).sanskrit;
+    get("prediction-check").textContent = "The 4-qubit prediction agrees with the independent 7-qubit join.";
+    get("join-rule-link").href = "#sutras/" + result.rule;
+  }
+
+  function updateReverse() {
+    const result = PaniniLab.reverse(data, surface);
+    if (!result.agrees) throw new Error("The reverse circuit disagrees with the exact reference.");
+    const matches = result.candidates.filter((row) => row.match);
+    const percent = (value) => Number((value * 100).toFixed(5)) + "%";
+    get("reverse-rate").textContent = percent(result.hitMass);
+    get("reverse-ratio").textContent = result.exact + " after one Grover step";
+    get("reverse-baseline").textContent =
+      "Starting from a uniform choice: " +
+      matches.length +
+      " of 16 pairs (" +
+      percent(matches.length / 16) +
+      ").";
+    get("origins-description").textContent =
+      "Each percentage below is the chance of measuring that individual pair.";
+    const origins = matches.map((row) => {
+      const li = element("li");
+      li.append(element("strong", row.left + " + " + row.right), element("span", percent(row.probability)));
+      return li;
+    });
+    get("origins").replaceChildren(...origins);
+    const all = result.candidates.map((row) => {
+      const tr = element("tr");
+      tr.append(
+        element("td", row.left + " + " + row.right),
+        element("td", row.match ? "Yes" : "No"),
+        element("td", row.exact),
+      );
+      return tr;
+    });
+    get("all-origins").replaceChildren(...all);
+  }
+
+  function drawOracle() {
+    const ns = "http://www.w3.org/2000/svg";
+    function svgNode(tag, attrs, text) {
+      const node = document.createElementNS(ns, tag);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (text) node.textContent = text;
+      return node;
+    }
+    const svg = svgNode("svg", {
+      viewBox: "0 0 357 127",
+      role: "img",
+      "aria-label":
+        "Five native gates on seven wires. CCX 0,1 to 4; CCX 0,3 to 4; CX 1 to 5; CX 1 to 6; CX 3 to 6.",
+    });
+    const y = (wire) => 8 + 18 * wire;
+    for (let wire = 0; wire < 7; wire++) {
+      svg.append(svgNode("text", { x: 0, y: y(wire) + 4, fill: "#496259", "font-size": 10 }, "q" + wire));
+      svg.append(svgNode("line", { x1: 25, x2: 350, y1: y(wire), y2: y(wire), stroke: "#c1cfc3" }));
+    }
+    data.join.gates.forEach(([gate, ...wires], index) => {
+      const x = 55 + 62 * index;
+      const group = svgNode("g", {});
+      group.append(svgNode("title", {}, gate.toUpperCase() + " " + wires.join(", ")));
+      group.append(
+        svgNode("line", {
+          x1: x,
+          x2: x,
+          y1: y(Math.min(...wires)),
+          y2: y(Math.max(...wires)),
+          stroke: "#07574d",
+          "stroke-width": 1.7,
+        }),
+      );
+      for (const control of wires.slice(0, -1))
+        group.append(svgNode("circle", { cx: x, cy: y(control), r: 3.8, fill: "#07574d" }));
+      const targetY = y(wires[wires.length - 1]);
+      group.append(
+        svgNode("circle", {
+          cx: x,
+          cy: targetY,
+          r: 6,
+          fill: "#fffefb",
+          stroke: "#07574d",
+          "stroke-width": 1.6,
+        }),
+      );
+      for (const [dx, dy] of [
+        [4, 0],
+        [0, 4],
+      ])
+        group.append(
+          svgNode("line", {
+            x1: x - dx,
+            x2: x + dx,
+            y1: targetY - dy,
+            y2: targetY + dy,
+            stroke: "#07574d",
+          }),
+        );
+      svg.append(group);
+    });
+    get("diagram").replaceChildren(svg);
+  }
+
+  function renderIndex() {
+    const matches = PaniniLab.findSutras(rows, get("sutra-query").value);
+    const pages = Math.ceil(matches.length / pageSize);
+    page = Math.min(page, Math.max(0, pages - 1));
+    const visible = matches.slice(page * pageSize, (page + 1) * pageSize);
+    get("record-count").textContent = matches.length
+      ? matches.length.toLocaleString("en-US") + " of " + rows.length.toLocaleString("en-US") + " records"
+      : "No matching record. Try a number such as 6.1.77 or a shorter Sanskrit word.";
+    const entries = visible.map((row) => {
+      const article = element("div", undefined, "entry");
+      const reading = element("span", row.sanskrit, "reading");
+      reading.lang = "sa";
+      const link = element("a", "Source");
+      link.href = witness + row.line;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.setAttribute("aria-label", "Read source for sūtra " + row.id);
+      article.append(element("strong", row.id), reading, link);
+      return article;
+    });
+    get("entries").replaceChildren(...entries);
+    get("previous").disabled = page === 0;
+    get("next").disabled = page + 1 >= pages;
+    get("page-info").textContent = pages ? "Page " + (page + 1) + " of " + pages : "";
+  }
+
+  function route() {
+    const [section, id] = location.hash.slice(1).split("/");
+    const mode = modes.includes(section) ? section : "join";
+    for (const name of modes) {
+      get("panel-" + name).hidden = name !== mode;
+      const link = document.querySelector('.tabs a[href="#' + name + '"]');
+      if (name === mode) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    if (mode === "sutras" && id && byId.has(id)) {
+      get("sutra-query").value = id;
+      page = 0;
+      renderIndex();
+    }
+  }
+
+  function protect(action) {
+    return (...args) => {
+      try {
+        showError("");
+        action(...args);
+      } catch (error) {
+        showError(error.message);
+      }
+    };
+  }
+
+  protect(() => {
+    const training = data.model.training;
+    get("training-record").textContent =
+      "Training took " +
+      training.circuitExecutions +
+      " simulated circuit evaluations across " +
+      training.seeds.length +
+      " starts. The mean squared probability error on the four training pairs was " +
+      Number(training.brierLoss) +
+      ". " +
+      (training.samePhasesAsBaseline
+        ? "The fitted phase settings reproduce the earlier parity checkpoint."
+        : "");
+    get("download-model").href = URL.createObjectURL(
+      new Blob([JSON.stringify(data.model.checkpoint, null, 2) + "\n"], { type: "application/json" }),
+    );
+    choices(
+      "left-choices",
+      data.vowels,
+      left,
+      protect((value) => {
+        left = value;
+        updateJoin();
+      }),
+    );
+    choices(
+      "right-choices",
+      data.vowels,
+      right,
+      protect((value) => {
+        right = value;
+        updateJoin();
+      }),
+    );
+    choices(
+      "surface-choices",
+      Object.keys(data.surfaceCodes),
+      surface,
+      protect((value) => {
+        surface = value;
+        updateReverse();
+      }),
+    );
+    get("sutra-query").addEventListener("input", () => {
+      page = 0;
+      renderIndex();
+    });
+    get("previous").addEventListener("click", () => {
+      if (page > 0) page--;
+      renderIndex();
+    });
+    get("next").addEventListener("click", () => {
+      page++;
+      renderIndex();
+    });
+    window.addEventListener("hashchange", route);
+    drawOracle();
+    updateJoin();
+    updateReverse();
+    renderIndex();
+    route();
+  })();
+})();
+</script>
+  </body>
+</html>
