@@ -1,0 +1,57 @@
+{
+  "join": {
+    "title":"Vowel junction","evidence":"Simulated quantum circuit","ref":"qc:native_relational_qc/panini_sandhi.py",
+    "en":"The four-qubit model predicts the rule from the two vowel families. A separate seven-qubit circuit computes the joined sound. Enter a pair using i, ī, u or ū, for example i + ū.",
+    "hi":"Chaar-qubit model dono swaron ki family dekhkar niyam chunta hai. Alag saat-qubit circuit juda hua swar nikaalta hai. Misal ke liye i + ū likho. Is kaam ke liye i, ī, u aur ū supported hain."
+  },
+  "reverse": {
+    "title":"Reverse sandhi","evidence":"Simulated quantum circuit","ref":"qc:native_relational_qc/panini_sandhi.py",
+    "en":"The native circuit amplifies the source pairs for one written sound. Choose ī, ū, vi, vī, yu or yū. A written sound can have several valid origins.",
+    "hi":"Yeh circuit diye hue sound ke sambhavit mool jodon ko ubhaarta hai. ī, ū, vi, vī, yu ya yū chun sakte ho. Ek sound ke kai sahi mool ho sakte hain."
+  },
+  "sutra": {
+    "title":"Sūtrapāṭha witness","evidence":"Pinned Sanskrit text","ref":"rk:research/panini_grammar/SUTRAPATHA.tsv",
+    "en":"The witness contains 3,983 numbered Sanskrit records. Ask for one by its three-part number, for example 6.1.77, or search for Sanskrit text after “sutra”.",
+    "hi":"Is pāṭh mein 3,983 numbered Sanskrit records hain. Sūtra padhne ke liye 6.1.77 jaisa number likho. Sanskrit shabd khojne ke liye “sutra गुणः” bhi likh sakte ho."
+  },
+  "bell": {
+    "title":"Bell pair builder","evidence":"Circuit synthesis and ideal simulation","ref":"qc:native_relational_qc/CIRCUIT_SYNTHESIS.md",
+    "en":"The Pāṇini-inspired builder starts with a target correlation and searches its allowed gate words. Bell plus and minus have the same computational-basis probabilities. Measuring the X correlation reveals their different relative signs.",
+    "hi":"Builder lakshya correlation se gate kram banata hai. Bell plus aur minus ko seedha padhne par 00 aur 11 ki chances barabar hoti hain. X disha mein correlation padhne par unka sign alag dikhta hai."
+  },
+  "curvature": {
+    "title":"Native response curvature","evidence":"Finite response model and trained quantum predictor","ref":"qc:native_relational_qc/STRUCTURE_LEARNING.md",
+    "en":"This experiment predicts the sign of a selected response curvature using two Hessian-layer readings. Enter u and v as nonzero integers from −7 to 7, for example u=-3 v=5. The result refers to this cubic-energy model.",
+    "hi":"Yahaan chaar-qubit model do response readings se curvature ka sign predict karta hai. u aur v ke liye −7 se 7 tak ki nonzero poori sankhyayen do, jaise u=-3 v=5. Yeh cubic-energy model ki curvature hai."
+  },
+  "path": {
+    "title":"Morphic path memory","evidence":"Exact integer example, MR-03","ref":"rk:theorum/morphic_recognition/03_cocycle_lifted_path_recognition.md",
+    "en":"In the integer example, adding step b at endpoint a records b×a in a memory channel. Different paths can finish at the same number and retain different memories. Try path 1,2 vs 3.",
+    "hi":"Integer waale model mein point a par agla kadam b lene se memory mein b×a judta hai. Do raaste ek hi jagah pahunch kar bhi alag memory rakh sakte hain. “path 1,2 vs 3” aazmao."
+  },
+  "emk": {
+    "title":"EMK mirror geometry","evidence":"Exact plane representation","ref":"pub:papers/emk-recognition-geometry/README.md",
+    "en":"The seam mirror swaps (x,y) to (y,x). Points on x=y remain fixed. With the counterclockwise quarter-turn R(x,y)=(-y,x), reversing the order of R and the mirror reverses both output signs. Try EMK point (2,1).",
+    "hi":"Seam ka darpan (x,y) ko (y,x) karta hai, isliye x=y wali rekha apni jagah rehti hai. Baayen 90° ki rotation aur mirror ka kram palatne se dono output coordinates ke sign palat jaate hain. “EMK point (2,1)” aazmao."
+  },
+  "duality": {
+    "title":"Information–curvature duality","evidence":"Finite response demonstration","ref":"pub:papers/curvature-information-duality/README.md",
+    "en":"In the finite response model the information metric changes how a response is split between a potential and its remainder. The closed-loop residue stays fixed. As a small check, adding changes of a vertex potential around a closed path adds zero in total.",
+    "hi":"Finite response model mein measurements ka wazan badalne se potential aur bache hisse ki baant badalti hai. Band chakkar ka kul residue wahi rehta hai. Har edge par potential ka fark jodne se poore chakkar mein in farkon ka yog zero hota hai."
+  },
+  "recognition": {
+    "title":"Recognition seam","evidence":"Framework definition","ref":"rk:theorum/24_clock_free_recognition_seam_cut_calculus.md",
+    "en":"A declared cut P selects the part of an event available to the observer. Its complement Q=I−P retains the other channel. Changes are described along specified transitions. A target determines which missing history has to be retained.",
+    "hi":"Framework mein cut P event ka woh hissa chunta hai jo observer padh sakta hai. Doosra channel Q=I−P rakha jaata hai. Badlaav ko diye gaye transitions par padhte hain. Kis purani jaankari ki zarurat hai, yeh sawaal ke target par nirbhar hai."
+  },
+  "algebra": {
+    "title":"Morphic algebra","evidence":"Manuscript with classified obligations","ref":"rk:theorum/morphic_algebra/CERTIFICATION_SUMMARY.md",
+    "en":"Morphic algebra asks which operations compose and how their order affects the result. The manuscript audit counts nine algebraically certified entries, ten conditional entries and 37 incomplete or underdetermined entries. The statuses apply claim by claim.",
+    "hi":"Morphic algebra poochti hai ki kaun se operations jud sakte hain aur kram badalne se kya farq padta hai. Manuscript audit mein nau algebraic entries certified, das conditional aur 37 adhoori ya underdetermined darj hain. Har daave ka apna status hai."
+  },
+  "calculus": {
+    "title":"Morphic calculus","evidence":"Manuscript with classified obligations","ref":"rk:theorum/morphic_calculus/CERTIFICATION_SUMMARY.md",
+    "en":"Morphic calculus describes change along transformations with a declared clock or scale for the reading. The audit lists five algebraically certified entries, two conditional on the representation and four incomplete or overbroad in the source.",
+    "hi":"Morphic calculus mein transformations ke saath badlaav padhte hain. Rate batane ke liye jis clock ya scale se naap rahe hain use batana padta hai. Audit mein paanch algebraic entries certified, do representation par conditional aur chaar adhoori ya zarurat se zyada vyaapak hain."
+  }
+}

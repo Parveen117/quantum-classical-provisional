@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Recognition Framework AI</title>
+    <style><!-- EMBED:STYLE --></style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a class="brand" href="#ask">
+          <span aria-hidden="true">R</span>
+          Recognition Framework AI
+        </a>
+        <a href="#record">Model record</a>
+      </div>
+    </header>
+    <main class="wrap" id="ask">
+      <div class="hero">
+        <h1>Ask the framework</h1>
+        <p>
+          A research assistant for Pāṇini, morphic mathematics and quantum circuits. Ask in English or
+          Hinglish. Each supported answer comes with its source.
+        </p>
+      </div>
+      <div class="layout">
+        <section class="lab" aria-label="Research conversation">
+          <div class="bar">
+            <h2>Conversation</h2>
+            <label for="language">
+              Reply in
+              <select id="language">
+                <option value="hi">Hinglish</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+          </div>
+          <div id="conversation" aria-live="polite" aria-relevant="additions text"></div>
+          <form id="ask-form">
+            <label for="question">Your question</label>
+            <div class="compose">
+              <input
+                type="text"
+                id="question"
+                required
+                maxlength="360"
+                autocomplete="off"
+                placeholder="Morphic calculus kya hai?"
+              />
+              <button id="send" type="submit">Ask</button>
+            </div>
+          </form>
+          <button type="button" class="quiet" id="clear">Clear conversation</button>
+        </section>
+        <aside>
+          <div class="card">
+            <h2>Try a question</h2>
+            <div id="examples" class="examples"></div>
+          </div>
+          <div class="card guide">
+            <h2>How an answer is made</h2>
+            <p>
+              A learned router selects a topic. For a calculation, the assistant checks the inputs, runs the
+              relevant operator and reports the result. The source link shows where the rule or circuit came
+              from.
+            </p>
+          </div>
+        </aside>
+      </div>
+      <details class="record" id="record">
+        <summary>Model record and evaluation</summary>
+        <div id="metrics"></div>
+        <p>
+          The question router was fitted from scratch on project-authored examples. The test questions were
+          written for this project. A routing score measures how well wording matches a supported topic. The
+          quantum calculations run through classical simulation. Manuscript summaries retain their reported
+          evidence status.
+        </p>
+        <p>
+          The preceding sandhi result is kept for follow-ups such as “iska ulta?”. Clearing the conversation
+          clears that memory.
+        </p>
+        <p>
+          <a id="download" download="recognition-framework-model.json">Download model weights</a>
+          ·
+          <a id="evaluation" download="recognition-framework-evaluation.json">Fixed evaluation</a>
+          ·
+          <a id="spoken" download="recognition-conversation-evaluation.json">Conversational evaluation</a>
+        </p>
+      </details>
+      <footer>
+        <span>Electronic sūtrapāṭha · Nīleśh Bodas / ashtadhyayi.com</span>
+        <a href="https://github.com/Parveen117/quantum-classical-provisional">Calculator source</a>
+      </footer>
+      <noscript>Enable JavaScript to run this model in your browser.</noscript>
+    </main>
+    <script id="framework-model" type="application/json"><!-- EMBED:MODEL --></script>
+    <script id="framework-evidence" type="application/json"><!-- EMBED:EVIDENCE --></script>
+    <script id="root-text" type="text/plain"><!-- EMBED:CORPUS --></script>
+    <script><!-- EMBED:QUANTUM --></script>
+    <script><!-- EMBED:ASSISTANT --></script>
+    <script><!-- EMBED:INTERFACE --></script>
+  </body>
+</html>
