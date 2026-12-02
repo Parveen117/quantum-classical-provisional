@@ -13,6 +13,8 @@ phases and model-ledger certification. Start with the single
 [retained benchmark comparisons](native_relational_qc/BENCHMARKS.md) and
 [integration status](docs/CALCULATOR_INTEGRATION.md).
 
+[Pāṇini Quantum AI](spaces/panini-quantum-ai/README.md) runs the trained sandhi classifier, reversible vowel circuits and a searchable 3,983-record sūtra index in the browser. The [standalone app](spaces/panini-quantum-ai/index.html) also runs offline after download.
+
 [Run the v1.2.0 examples in Google Colab](https://colab.research.google.com/github/Parveen117/quantum-classical-provisional/blob/master/examples/nrqc_quickstart.ipynb) to explore phase estimation, vowel sandhi and parity decoding. The [two-page reproduction note](docs/publication/record_phase_note.pdf) explains the twelve-bit evidence. The [hardware replication plan](docs/publication/parity_replication_plan.md) specifies how to score a future parity-decoding run.
 
 The [30 November software experiments](docs/publication/software_replication_20261130.md) report how the parity decoder handles readout errors, which vowel pairs the sandhi circuit recovers, and how often one phase reading yields the factors of 35.

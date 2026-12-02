@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Pāṇini Quantum AI</title>
+    <style><!-- EMBED:STYLE --></style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to lab</a>
+    <header class="mast">
+      <div class="wrap mast-inner">
+        <a class="brand" href="#join">
+          <span class="mark" lang="sa" aria-hidden="true">अ</span>
+          Pāṇini Quantum AI
+        </a>
+        <a
+          class="source"
+          href="https://github.com/Parveen117/quantum-classical-provisional"
+          target="_blank"
+          rel="noopener"
+        >
+          Calculator source
+        </a>
+      </div>
+    </header>
+    <main id="main" class="wrap">
+      <div class="intro">
+        <h1>Sanskrit sound lab</h1>
+        <p>
+          See which sandhi rule a trained quantum circuit predicts, work backwards from a sound, or look up
+          Pāṇini’s text.
+        </p>
+      </div>
+      <nav class="tabs" aria-label="Lab tools">
+        <a href="#join" aria-current="page">Join sounds</a>
+        <a href="#reverse">Find source pairs</a>
+        <a href="#sutras">Sūtra index</a>
+      </nav>
+      <noscript>
+        This interactive lab needs JavaScript. The catalogue and the circuit descriptions are linked below.
+      </noscript>
+      <p id="error" role="alert" hidden></p>
+      <section id="panel-join" aria-label="Join sounds">
+        <div class="pair-grid">
+          <div class="card input-card">
+            <h2>Choose two vowels</h2>
+            <p class="hint">Pick one sound from each row.</p>
+            <fieldset>
+              <legend>Left vowel</legend>
+              <div id="left-choices" class="choices"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Right vowel</legend>
+              <div id="right-choices" class="choices"></div>
+            </fieldset>
+          </div>
+          <div class="result" aria-live="polite" aria-atomic="true">
+            <div class="eyelabel">Joined sound</div>
+            <div class="big-deva" id="join-deva" lang="sa"></div>
+            <div id="join-formula" class="formula"></div>
+            <div class="result-note" id="join-explanation"></div>
+          </div>
+        </div>
+        <div class="evidence-grid">
+          <article class="card">
+            <div class="eyelabel accent">Model prediction</div>
+            <h2 id="prediction-name"></h2>
+            <p class="sutra" id="prediction-text" lang="sa"></p>
+            <p id="prediction-check" class="proof"></p>
+            <a id="join-rule-link" class="text-link" href="#sutras">Read the sūtra →</a>
+          </article>
+          <article class="card">
+            <div class="eyelabel accent">Reversible grammar circuit</div>
+            <h2>How the join is checked</h2>
+            <div id="diagram" class="diagram"></div>
+            <p class="diagram-caption">
+              Four input wires retain the vowels. Three output wires encode the joined sound.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="panel-reverse" aria-label="Find source pairs" hidden>
+        <div class="pair-grid">
+          <div class="card input-card">
+            <h2>Start with a joined sound</h2>
+            <p class="hint">Several original vowel pairs can produce the same sound.</p>
+            <fieldset>
+              <legend>Written sound</legend>
+              <div id="surface-choices" class="choices surfaces"></div>
+            </fieldset>
+          </div>
+          <div class="result reverse-result" aria-live="polite" aria-atomic="true">
+            <div class="eyelabel">Chance of measuring a valid pair</div>
+            <div class="big-number" id="reverse-rate"></div>
+            <div class="formula" id="reverse-ratio"></div>
+            <div class="result-note" id="reverse-baseline"></div>
+          </div>
+        </div>
+        <article class="card candidates">
+          <h2>Possible origins</h2>
+          <p id="origins-description" class="hint"></p>
+          <ul id="origins" class="origins"></ul>
+          <details>
+            <summary>All 16 circuit outcomes</summary>
+            <div class="scroll-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Source pair</th>
+                    <th>Forms the sound</th>
+                    <th>Probability</th>
+                  </tr>
+                </thead>
+                <tbody id="all-origins"></tbody>
+              </table>
+            </div>
+          </details>
+        </article>
+      </section>
+      <section id="panel-sutras" aria-label="Sūtra index" hidden>
+        <div class="card index-card">
+          <h2>Search the sūtrapāṭha</h2>
+          <label for="sutra-query">Sūtra number or Sanskrit text</label>
+          <input
+            id="sutra-query"
+            type="search"
+            placeholder="6.1.77 · ६.१.१०१ · गुणः"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <p id="record-count" class="hint" role="status"></p>
+          <div id="entries"></div>
+          <div class="pager">
+            <button id="previous" type="button">← Previous</button>
+            <span id="page-info"></span>
+            <button id="next" type="button">Next →</button>
+          </div>
+        </div>
+      </section>
+      <details class="methods">
+        <summary>What is trained, simulated and verified?</summary>
+        <p>
+          We trained a four-qubit classifier on the rule labels for
+          <i>i+i, i+u, u+i, u+u</i>
+          using the calculator’s native phase trainer. The model receives only the two vowel families. The
+          other 12 pairs change vowel length and reuse those four family combinations. A simple classical XOR
+          rule also solves this task. The independent seven-qubit circuit computes the joined sound. The
+          browser simulates the gates and checks its probabilities against the native calculator’s exact
+          results.
+        </p>
+        <p id="training-record"></p>
+        <p>
+          <a id="download-model" download="panini-sandhi-model.json">Download the trained model (JSON)</a>
+        </p>
+        <p>
+          Reverse search runs one Grover iteration over 16 possible pairs. The displayed chance is an ideal
+          circuit probability. These two rules cover unaccented continuous speech within
+          <i>i, ī, u, ū</i>
+          . The index provides 3,983 numbered root-text records from the pinned electronic witness. The model
+          executes the two rule applications shown here.
+        </p>
+        <p>
+          <a
+            href="https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/native_relational_qc/learning/xor_bits_model.json"
+            target="_blank"
+            rel="noopener"
+          >
+            Earlier parity checkpoint
+          </a>
+          ·
+          <a
+            href="https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/native_relational_qc/panini_sandhi.py"
+            target="_blank"
+            rel="noopener"
+          >
+            Native circuits
+          </a>
+          ·
+          <a
+            href="https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/research/panini_grammar/SOURCES.md"
+            target="_blank"
+            rel="noopener"
+          >
+            Edition and attribution
+          </a>
+        </p>
+      </details>
+      <footer>
+        <span>Text witness · Nīleśh Bodas / ashtadhyayi.com</span>
+        <span>Classical simulation · runs on your device</span>
+      </footer>
+    </main>
+    <script id="native-programs" type="application/json"><!-- EMBED:PROGRAMS --></script>
+    <script id="sutra-data" type="text/plain"><!-- EMBED:CATALOGUE --></script>
+    <script><!-- EMBED:ENGINE --></script>
+    <script><!-- EMBED:INTERFACE --></script>
+  </body>
+</html>
