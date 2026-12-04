@@ -36,8 +36,8 @@
   },
   "duality": {
     "title":"Information–curvature duality","evidence":"Finite response demonstration","ref":"pub:papers/curvature-information-duality/README.md",
-    "en":"In the finite response model the information metric changes how a response is split between a potential and its remainder. The closed-loop residue stays fixed. As a small check, adding changes of a vertex potential around a closed path adds zero in total.",
-    "hi":"Finite response model mein measurements ka wazan badalne se potential aur bache hisse ki baant badalti hai. Band chakkar ka kul residue wahi rehta hai. Har edge par potential ka fark jodne se poore chakkar mein in farkon ka yog zero hota hai."
+    "en":"The finite model splits a response into a potential difference and a remainder. A potential difference sums to zero around a closed path. You can test this part by assigning a reading to each edge and an offset to each vertex.",
+    "hi":"Finite model response ko potential ke fark aur bache hisse mein baantta hai. Band raaste mein in farkon ka jod zero hota hai. Har edge ki reading aur har vertex ka offset dekar is baat ko jaanch sakte ho."
   },
   "recognition": {
     "title":"Recognition seam","evidence":"Framework definition","ref":"rk:theorum/24_clock_free_recognition_seam_cut_calculus.md",

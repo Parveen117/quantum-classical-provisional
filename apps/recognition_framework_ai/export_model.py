@@ -15,6 +15,8 @@ def export(destination):
         "router.py": (HERE / "router.py").read_bytes(),
         "evaluation.json": (SPACE / "evaluation.json").read_bytes(),
         "conversation-evaluation.json": (SPACE / "conversation-evaluation.json").read_bytes(),
+        "pilot-evaluation.json": (SPACE / "pilot-evaluation.json").read_bytes(),
+        "recognition.mjs": (SPACE / "recognition.mjs").read_bytes(),
     }
     with ZipFile(destination, "w") as archive:
         for name, data in files.items():

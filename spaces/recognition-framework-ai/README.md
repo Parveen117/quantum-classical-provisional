@@ -12,44 +12,65 @@ tags:
   - symbolic-reasoning
 ---
 
-# Recognition Framework AI
+# Recognition Framework AI 0.2.0
 
-Ask questions in English or Hinglish about the Recognition Kernel Framework. The assistant can execute small quantum and algebraic calculations, retrieve Sanskrit primary text, or explain a documented result. It keeps the immediately preceding sandhi result for follow-ups. All inference and calculations run on the device opening the app.
+Run a local research tutor for Pāṇini, morphic mathematics and quantum circuits. Learners can ask in English or Hinglish, examine a source and try a related calculation. The browser demo and embeddable JavaScript use the same model and operators. Each integrator controls their own session data.
 
-| Try | What it does |
+| Try | Result |
 | --- | --- |
-| `path 1,2 vs 3` | Evaluates the MR-03 integer cocycle. Both endpoints are 3. Their retained memories are 2 and 0. |
-| `i + ū`, then `iska ulta?` | Predicts the sandhi rule, checks the reversible join, then simulates the source-pair search for the remembered sound. |
-| `Bell minus banao` | Executes a circuit built from the requested stabilizers and checks its X and Z correlations. |
-| `u=-3 v=5` | Computes the value of the finite cubic-response curvature and the four-qubit model's probability of a negative sign. |
-| `EMK point (2,1)` | Evaluates the seam mirror and counterclockwise quarter-turn in both orders. |
-| `sutra 6.1.77` | Returns the original Sanskrit row with a line link into the 3,983-record edition. |
-| `Morphic calculus kya hai?` | Retrieves a source-backed explanation with its reported verification scope. |
+| `i + ū`, then `iska ulta?`, then `which rule?` | Derive yū, recover its two possible pairs, and open the original sūtra. |
+| `response curvature for two coefficients`, then `-3,5` | Supply the missing inputs on a second turn and obtain the exact finite response −5/108. |
+| `loop 4,-1,2 \| 3,0,5` | Apply vertex-potential offsets to the three directed edges. The adjusted readings are 1, 4, 0 and the total stays 5. |
+| `path 1,2 vs 3` | Both routes reach 3. The integer cocycle stores memories of 2 and 0. |
+| `Bell minus banao` | Synthesize and simulate a two-qubit Bell circuit. Its XX correlation is −1 and ZZ is +1. |
+| `EMK point (2,1)` | Compare the mirror and quarter-turn in both orders. |
+| `sutra 6.1.77` | Read the Sanskrit record with its source line. |
 
-## What was trained
+## Embed in a lab or learning app
 
-The new bilingual router is a supervised linear model trained from scratch on 88 project-authored questions in 11 topics. It uses word and character-trigram features, training-set inverse document frequencies, L2 normalization and ridge regression with regularization 0.35. The downloadable artifact contains the vocabulary, normalization, weights, decision thresholds, source revisions and two small quantum-model checkpoints. Parameter inference uses the weights. Explicitly typed operands and contextual follow-ups have separate routes.
+Download [recognition.mjs](recognition.mjs). The single ES module works in a modern browser or Node.js with no runtime dependencies. The standalone [index.html](index.html) can also be downloaded and opened offline.
 
-The sandhi expert was fitted with the calculator's phase trainer on four short-vowel examples labelled by its grammar circuit. Its 12 remaining length variants repeat the four family combinations. The cubic-response expert uses the previously trained native four-qubit topology checkpoint. The published evaluation includes all 196 permitted pairs of nonzero integers from −7 through 7 in the response-model checks. Both kinds of quantum inference are ideal classical simulations.
+```js
+import { version, createSession } from "./recognition.mjs";
+const lab = createSession({ language: "en" });
+const result = lab.ask("loop 4,-1,2 | 3,0,5");
+console.log(version, result.status, result.value.adjusted); // 0.2.0 computed [1, 4, 0]
+lab.clear();
+```
 
-The operator layer is restricted by the input domain of each calculation. In particular, the MR-03 example updates memory with the integer cocycle and compares the result against an independent closed form. The EMK calculation uses the declared plane representation. English and Hinglish explanations are authored and tied to specific research records. Free-form generation, language-wide Sanskrit coverage and hardware speedup are outside this model's evaluation.
+Create one session per user conversation. `ask(question, language?)` accepts up to 360 characters. Languages are `hi` (Hinglish) and `en`. A result includes `status`, `topic`, `text`, `detail`, `source`, `computed` and `value`. Source explanations, suggested topics and missing-input prompts can contain prose. Read the status before consuming a structured value.
 
-## Evaluation and reproduction
+| Status | Meaning |
+| --- | --- |
+| `computed` | A supported operator executed with explicit operands. The structured result is in `value`. |
+| `lookup` / `not_found` | The pinned text search returned records or reported an empty result. |
+| `source` | A research topic matched, with an explanation and a source link. |
+| `needs_input` | The suggested operator needs operands. The user may supply them on the next turn. |
+| `invalid_input` | The request or operands failed validation. |
+| `unsupported` | The assistant declined the question. |
 
-On the fixed, project-authored evaluation, the learned router selected the expected topic for **33/33 held-out questions** and declined **12/12 unrelated questions**. These cases were evaluated through the classifier alone. Typed shortcuts do not contribute to the counts. The test set is small, shares the training topics and supplies no independent estimate of general conversational accuracy. [Evaluation cases](evaluation.json) · [Portable model](model.json)
+History for follow-ups lives in the session only. `clear()` resets that state. Explicit inputs take precedence over pending questions. Numeric inputs use bounded integers. The loop accepts 2–24 edges and equally many vertex potentials from −99 to 99. The last edge returns to the first vertex. The returned total stays fixed when an edge gains the difference of its endpoint potentials. The guarantee applies to this specific transformation.
 
-On an additional conversational check written after the weights were frozen, the router recognized **12/22 in-scope questions**, declined the other ten, and declined **8/8 out-of-scope questions**. [Conversational cases and decisions](conversation-evaluation.json)
+## Training and pilot evidence
 
-From a checkout of the calculator, run the following commands. A fresh build retrains the router, checks the pinned catalogue and both Bell targets, evaluates the native response model, and compares the shipped files with the new outputs.
+The router was trained on 264 supported and 44 outside examples. The original fixed evaluation was 33/33 for both versions. On the earlier conversational set, correct routes improved from 12/22 to 22/22. On 44 newly reserved questions, the first release got 22 correct and this one got 38 correct, with three wrong topics and three abstentions. Outside the supported topics the first model declined 22/22 and this one declined 20/22 on the same new set. These are project-authored tests. Customer testing is the next source of evidence. [Frozen pilot set](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Individual pilot decisions](pilot-evaluation.json) · [Portable weights](model.json)
+
+The question classifier uses word and character-trigram features and ridge regression. The circuit layer uses the native calculator's existing four-qubit sandhi and curvature checkpoints. The 7-qubit join and exact algebraic checks retain their original limits. The quantum results are ideal CPU simulations.
+
+## Reproduce
+
+From a calculator checkout, run the following commands. The benchmark measures warm, single-session operations on the local CPU. It reports individual p50 and p95 timings and the SDK size.
 
 ```bash
 python -m pip install .
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python apps/recognition_framework_ai/build.py --check
 node tests/framework_ai_browser.cjs
+node apps/recognition_framework_ai/benchmark.mjs
 PYTHONPATH=. python apps/recognition_framework_ai/export_model.py recognition-framework-model.zip
 ```
 
 ## Research sources
+
 
 The Sanskrit root text comes from the pinned electronic witness of Nīleśh Bodas / ashtadhyayi.com. Its 3,983 records are searchable. The two implemented grammatical rule applications have a narrower domain. [Edition and attribution](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/research/panini_grammar/SOURCES.md)
 

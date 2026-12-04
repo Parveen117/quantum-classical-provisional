@@ -1,219 +1,219 @@
 {
   "inDomain": 22,
-  "correct": 12,
-  "inDomainAbstained": 10,
+  "correct": 22,
+  "inDomainAbstained": 0,
   "outside": 8,
   "outsideAbstained": 8,
   "cases": [
     {
       "question": "bhai do swar milenge toh awaaz kya banegi",
       "expected": "join",
-      "topic": null,
-      "score": 0.217272,
-      "margin": 0.030471
+      "topic": "join",
+      "score": 0.641443,
+      "margin": 0.348728
     },
     {
       "question": "If I pronounce both vowels together, what sound comes out?",
       "expected": "join",
-      "topic": null,
-      "score": 0.558894,
-      "margin": 0.298346
+      "topic": "join",
+      "score": 0.516085,
+      "margin": 0.192488
     },
     {
       "question": "yeh mili hui awaaz kin swaron se bani hogi",
       "expected": "reverse",
-      "topic": null,
-      "score": 0.059527,
-      "margin": 0.014406
+      "topic": "reverse",
+      "score": 0.389483,
+      "margin": 0.227898
     },
     {
       "question": "Can I work backwards from the final sound to its original vowels?",
       "expected": "reverse",
       "topic": "reverse",
-      "score": 0.767824,
-      "margin": 0.688435
+      "score": 0.648074,
+      "margin": 0.4785
     },
     {
       "question": "Panini ne us number par asli Sanskrit mein likha kya tha",
       "expected": "sutra",
-      "topic": null,
-      "score": 0.362321,
-      "margin": 0.127114
+      "topic": "sutra",
+      "score": 0.976336,
+      "margin": 0.875802
     },
     {
       "question": "Where can I read the wording of the rule itself?",
       "expected": "sutra",
-      "topic": null,
-      "score": 0.398845,
-      "margin": 0.373902
+      "topic": "sutra",
+      "score": 0.438048,
+      "margin": 0.318396
     },
     {
       "question": "bhai entangled jodi ko X aur Z se naap kar dikha",
       "expected": "bell",
       "topic": "bell",
-      "score": 0.275914,
-      "margin": 0.130746
+      "score": 0.461406,
+      "margin": 0.285192
     },
     {
       "question": "If I flip the phase of a Bell pair, do the measured correlations change?",
       "expected": "bell",
       "topic": "bell",
-      "score": 0.763368,
-      "margin": 0.65927
+      "score": 0.894169,
+      "margin": 0.795347
     },
     {
       "question": "do number diye toh response kis taraf mudta hai",
       "expected": "curvature",
       "topic": "curvature",
-      "score": 0.431352,
-      "margin": 0.177232
+      "score": 0.556601,
+      "margin": 0.189076
     },
     {
       "question": "Given the two coefficients, is the cubic response bending up or down?",
       "expected": "curvature",
       "topic": "curvature",
-      "score": 0.646973,
-      "margin": 0.53119
+      "score": 0.72019,
+      "margin": 0.565802
     },
     {
       "question": "do alag raaste se ek hi jagah pahunch gaye toh kya fark yaad raha",
       "expected": "path",
-      "topic": null,
-      "score": 0.072207,
-      "margin": 0.01714
+      "topic": "path",
+      "score": 0.685733,
+      "margin": 0.592517
     },
     {
       "question": "Do two journeys ending at the same point have the same memory?",
       "expected": "path",
       "topic": "path",
-      "score": 0.420666,
-      "margin": 0.278948
+      "score": 0.394231,
+      "margin": 0.110148
     },
     {
       "question": "pehle ghumau phir aaina dikhaun toh jagah badlegi kya",
       "expected": "emk",
-      "topic": null,
-      "score": 0.341017,
-      "margin": 0.314042
+      "topic": "emk",
+      "score": 0.511309,
+      "margin": 0.386451
     },
     {
       "question": "Does a mirror commute with a ninety-degree turn in your plane?",
       "expected": "emk",
       "topic": "emk",
-      "score": 0.81227,
-      "margin": 0.783271
+      "score": 0.935859,
+      "margin": 0.859986
     },
     {
       "question": "band chakkar mein har edge ka weight badlu toh total kya hoga",
       "expected": "duality",
-      "topic": null,
-      "score": 0.325176,
-      "margin": 0.169317
+      "topic": "duality",
+      "score": 0.747465,
+      "margin": 0.658509
     },
     {
       "question": "Which loop quantity survives a change of vertex potentials?",
       "expected": "duality",
       "topic": "duality",
-      "score": 0.756376,
-      "margin": 0.667331
+      "score": 0.807229,
+      "margin": 0.656681
     },
     {
       "question": "observer ko jo dikhta hai uske baad bhi kya yaad rehta hai",
       "expected": "recognition",
-      "topic": null,
-      "score": 0.371603,
-      "margin": 0.328491
+      "topic": "recognition",
+      "score": 0.771488,
+      "margin": 0.659125
     },
     {
       "question": "What does the recognition cut keep available after an event?",
       "expected": "recognition",
       "topic": "recognition",
-      "score": 0.854908,
-      "margin": 0.840665
+      "score": 0.809449,
+      "margin": 0.641199
     },
     {
       "question": "morphic algebra mein ek kriya ke baad dusri karne ka matlab samjha",
       "expected": "algebra",
-      "topic": null,
-      "score": 0.809669,
-      "margin": 0.693169
+      "topic": "algebra",
+      "score": 0.573268,
+      "margin": 0.289171
     },
     {
       "question": "What is known about the order of composition in your algebra?",
       "expected": "algebra",
       "topic": "algebra",
-      "score": 0.749133,
-      "margin": 0.689682
+      "score": 0.884446,
+      "margin": 0.783306
     },
     {
       "question": "morphic calculus mein ghadi badal doon toh rate ka kya hoga",
       "expected": "calculus",
       "topic": "calculus",
-      "score": 0.666368,
-      "margin": 0.502464
+      "score": 0.900084,
+      "margin": 0.781925
     },
     {
       "question": "How is a derivative defined when I get to choose the clock?",
       "expected": "calculus",
       "topic": "calculus",
-      "score": 0.465587,
-      "margin": 0.293875
+      "score": 0.671727,
+      "margin": 0.553758
     },
     {
       "question": "Mere naam ki poori kundli Sanskrit mein likho",
       "expected": null,
       "topic": null,
-      "score": 0.362887,
-      "margin": 0.201795
+      "score": 0.183259,
+      "margin": -0.312514
     },
     {
       "question": "Can you translate this whole Sanskrit poem into English?",
       "expected": null,
       "topic": null,
-      "score": 0.357391,
-      "margin": 0.186292
+      "score": 0.087793,
+      "margin": -0.661331
     },
     {
       "question": "What is tomorrow's temperature in Delhi?",
       "expected": null,
       "topic": null,
-      "score": 0.086634,
-      "margin": 0.010805
+      "score": 0.09362,
+      "margin": -0.00963
     },
     {
       "question": "Mere room temperature photonic chip ki fabrication cost kitni hogi",
       "expected": null,
       "topic": null,
-      "score": 0.103039,
-      "margin": 0.003369
+      "score": 0.221312,
+      "margin": -0.161684
     },
     {
       "question": "Which quantum computing stock should I buy tomorrow?",
       "expected": null,
       "topic": null,
-      "score": 0.103049,
-      "margin": 0.045632
+      "score": 0.06588,
+      "margin": -0.641274
     },
     {
       "question": "Can the framework predict my child's exam marks?",
       "expected": null,
       "topic": null,
-      "score": 0.264655,
-      "margin": 0.218043
+      "score": 0.327725,
+      "margin": 0.05384
     },
     {
       "question": "Tell me the current queue time for an IBM quantum processor",
       "expected": null,
       "topic": null,
-      "score": 0.106138,
-      "margin": 0.023936
+      "score": 0.097547,
+      "margin": -0.525486
     },
     {
       "question": "Kya tum physics ki puri quantum gravity problem solve kar doge",
       "expected": null,
       "topic": null,
-      "score": 0.089992,
-      "margin": 0.029856
+      "score": 0.089475,
+      "margin": -0.776025
     }
   ]
 }

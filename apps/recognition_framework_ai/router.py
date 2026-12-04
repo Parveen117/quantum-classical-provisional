@@ -13,15 +13,19 @@ LATIN_FOLDS = dict(zip("āīūṛṝḷśṣṭḍṇṅñṃṁḥ", "aiurrlsst
 FOLDS = str.maketrans(LATIN_FOLDS)
 STOP = set(("a an the of for with in to is are which what how who do does and or two "
             "ka ke ki kya se ko liye mein mai hai hain ho mujhe please bhi hum why "
-            "me my on this that it our aap batao").split())
+            "me my on this that it our aap batao if can could would i you be at "
+            "some as by will there then when where them those your its they we "
+            "bhai yaar yeh ye woh wo toh to agar kya mujhey main hun doon kr "
+            "karo kro krke karke waale wala wali kya thoda jara zara bata "
+            "का की के है हैं से को और में क्या यह वह तो लिए मुझे पर कैसे").split())
 TOKEN = re.compile(r"[a-z0-9\u0900-\u097f]+")
 POLICY = {"minScore": 0.20, "minMargin": 0.065, "minKnownFraction": 0.34}
 LAMBDA = 0.35
 
 
-def words(text):
-    normalized = unicodedata.normalize("NFC", text).lower().translate(FOLDS)
-    return [w for w in TOKEN.findall(normalized) if len(w) > 1 and w not in STOP]
+def words(text, folds=FOLDS, stop=STOP):
+    normalized = unicodedata.normalize("NFC", text).lower().translate(folds)
+    return [w for w in TOKEN.findall(normalized) if len(w) > 1 and w not in stop]
 
 
 def features(tokens):
@@ -44,28 +48,33 @@ def vector(tokens, vocab, word_idf, lookup):
     return x / norm if norm else x
 
 
-def train(questions):
+def train(questions, outside=()):
     topics = list(questions)
     samples = [(words(q), i) for i, topic in enumerate(topics) for q in questions[topic]]
+    supported_count = len(samples)
+    samples.extend((words(q), len(topics)) for q in outside)
     freq = Counter(key for ws, _ in samples for key in features(ws))
     vocab = sorted(freq)
     lookup = {k: i for i, k in enumerate(vocab)}
     idf = [round(1 + math.log((1 + len(samples)) / (1 + freq[k])), 6) for k in vocab]
     x = np.array([vector(tokens, vocab, idf, lookup) for tokens, _ in samples])
-    y = np.eye(len(topics))[[i for _, i in samples]]
+    y = np.eye(len(topics) + bool(outside))[[i for _, i in samples]]
     # The dual system is small because its dimension is the number of questions.
     weights = (x.T @ np.linalg.solve(x @ x.T + LAMBDA * np.eye(len(samples)), y)).T
+    fitted = weights.round(6).tolist()
     return {
-        "schema": "recognition-framework-question-router-v1", "topics": topics,
-        "trainingCount": len(samples), "regularization": LAMBDA, "policy": POLICY, "stop": sorted(set(STOP)),
+        "schema": "recognition-framework-question-router-v2", "topics": topics,
+        "trainingCount": len(samples), "supportedTrainingCount": supported_count,
+        "outsideTrainingCount": len(outside), "regularization": LAMBDA, "policy": POLICY, "stop": sorted(STOP),
         "normalize": LATIN_FOLDS,
-        "vocab": vocab, "idf": idf, "weights": weights.round(6).tolist(),
-        "trainingSHA256": sha256(json.dumps(questions, ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
+        "vocab": vocab, "idf": idf, "weights": fitted[:len(topics)],
+        "rejectWeights": fitted[-1] if outside else None,
+        "trainingSHA256": sha256(json.dumps([questions, outside], ensure_ascii=False, sort_keys=True).encode()).hexdigest(),
     }
 
 
 def predict(model, text):
-    tokens = words(text)
+    tokens = words(text, str.maketrans(model["normalize"]), set(model["stop"]))
     vocab = model["vocab"]
     lookup = {k: i for i, k in enumerate(vocab)}
     x = vector(tokens, vocab, model["idf"], lookup)
@@ -73,7 +82,10 @@ def predict(model, text):
     order = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
     first, second = order[:2]
     fraction = sum("w:" + w in lookup for w in tokens) / max(1, len(tokens))
-    margin = float(scores[first] - scores[second])
+    competitor = scores[second]
+    if model.get("rejectWeights") is not None:
+        competitor = max(competitor, np.dot(model["rejectWeights"], x))
+    margin = float(scores[first] - competitor)
     policy = model["policy"]
     accepted = scores[first] >= policy["minScore"] and margin >= policy["minMargin"] and fraction >= policy["minKnownFraction"]
     return {"topic": model["topics"][first] if accepted else None, "score": round(float(scores[first]), 6),
