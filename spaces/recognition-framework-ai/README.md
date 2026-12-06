@@ -5,7 +5,7 @@ colorFrom: green
 colorTo: indigo
 sdk: static
 app_file: index.html
-short_description: Bilingual assistant for framework maths, physics sources and quantum circuits
+short_description: Maths and physics assistant with cited sources
 tags:
   - quantum-machine-learning
   - sanskrit
