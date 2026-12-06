@@ -22,7 +22,7 @@ The 0.3.0 release adds an offline reading index built from **18 selected public 
 
 Try `zero as cut kya hai in maths?`, `Zero as cut se physics theory kaise banti hai?`, `Has quantum gravity been experimentally validated?` or `What remains open in RH positivity?`. An indexed excerpt is a repository claim, not an independent proof or physical measurement. If no source fits, the assistant declines instead of inventing a theory.
 
-The original 11-topic classifier and its weights remain unchanged. The added corpus builds a local term-weighted search index; **this release is not a generative-model fine-tune on all repositories**. [Pinned source manifest](https://github.com/Parveen117/quantum-classical-provisional/blob/master/apps/recognition_framework_ai/theory_sources.json) · [Searchable corpus](theory-corpus.json).
+The original 11-topic classifier and its weights remain unchanged. The added corpus builds a local term-weighted search index; **this release is not a generative-model fine-tune on all repositories**. [Pinned source manifest](https://github.com/Parveen117/quantum-classical-provisional/blob/c9619c24235ec862f399ff5f4014231a52f5a618/apps/recognition_framework_ai/theory_sources.json) · [Searchable corpus](theory-corpus.json).
 
 | Try | Result |
 | --- | --- |
