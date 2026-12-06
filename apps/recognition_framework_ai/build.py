@@ -17,7 +17,7 @@ from native_relational_qc.learning_tasks import curvature_case
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "spaces/recognition-framework-ai"
-RELEASE = "0.2.0"
+RELEASE = "0.3.0"
 SOURCES = {
     "qc": "https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/",
     "rk": "https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/",
@@ -84,6 +84,9 @@ def build():
     conversation = router.evaluate(fitted, spoken)
     pilot = router.evaluate(fitted, pilot_set)
     operators = native_experts()
+    theory = read(HERE / "theory_corpus.json")
+    if theory["schema"] != "recognition-theory-corpus-v1" or theory["sources"] != 18:
+        raise ValueError("The pinned theory corpus is missing or incomplete.")
     cards = read(HERE / "cards.json")
     if set(cards) != set(questions):
         raise ValueError("Every trained outcome requires a source card.")
@@ -103,7 +106,9 @@ def build():
         "MODEL": pack(bundle),
         "EVIDENCE": pack({"cards": cards, "operators": operators, "evaluation": scores, "conversation": conversation, "pilot": pilot}),
         "CORPUS": sandhi_space.read_catalogue(None),
+        "THEORY": pack(theory).replace("<", "\\u003c"),
         "QUANTUM": (sandhi_space.HERE / "engine.js").read_text(encoding="utf-8"),
+        "THEORY_LIB": (HERE / "theory_library.js").read_text(encoding="utf-8"),
         "ASSISTANT": (HERE / "assistant.js").read_text(encoding="utf-8"),
         "INTERFACE": (HERE / "ui.js").read_text(encoding="utf-8"),
         "STYLE": (HERE / "style.css").read_text(encoding="utf-8"),
@@ -121,15 +126,17 @@ def build():
         f"export const version = {pack(RELEASE)};",
         "const assistant = (() => {",
         "  const module = undefined; // Isolate the embedded gate engine's CommonJS adapter.",
-        assets["QUANTUM"], assets["ASSISTANT"],
+        assets["QUANTUM"], assets["THEORY_LIB"], assets["ASSISTANT"],
         f'  const model = {assets["MODEL"]};',
         f'  const evidence = {pack({"cards": cards, "operators": operators})};',
         f'  const rows = PaniniLab.readCatalogue({pack(assets["CORPUS"])});',
-        "  return RecognitionAI.makeAssistant(model, evidence, rows);",
+        f'  const theory = {assets["THEORY"]};',
+        "  return RecognitionAI.makeAssistant(model, evidence, rows, theory);",
         "})();",
         'export function createSession({ language = "hi" } = {}) { return assistant.createSession(language); }', "",
     ])
     return {"index.html": html, "model.json": pack(bundle) + "\n",
+            "theory-corpus.json": json.dumps(theory, ensure_ascii=False, separators=(",", ":")) + "\n",
             "evaluation.json": json.dumps(scores, ensure_ascii=False, indent=2) + "\n",
             "conversation-evaluation.json": json.dumps(conversation, ensure_ascii=False, indent=2) + "\n",
             "pilot-evaluation.json": json.dumps(pilot, ensure_ascii=False, indent=2) + "\n", "recognition.mjs": sdk}

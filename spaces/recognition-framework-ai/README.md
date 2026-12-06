@@ -5,16 +5,24 @@ colorFrom: green
 colorTo: indigo
 sdk: static
 app_file: index.html
-short_description: Bilingual assistant for framework maths and quantum circuits
+short_description: Bilingual assistant for framework maths, physics sources and quantum circuits
 tags:
   - quantum-machine-learning
   - sanskrit
   - symbolic-reasoning
 ---
 
-# Recognition Framework AI 0.2.0
+# Recognition Framework AI 0.3.0
 
-Run a local research tutor for Pāṇini, morphic mathematics and quantum circuits. Learners can ask in English or Hinglish, examine a source and try a related calculation. The browser demo and embeddable JavaScript use the same model and operators. Each integrator controls their own session data.
+Run a local research tutor for Pāṇini, morphic mathematics, physics proposals and quantum circuits. Learners can ask in English or Hinglish, examine a commit-pinned source and try a related calculation. The browser demo and embeddable JavaScript use the same model and operators. Each integrator controls their own session data.
+
+## Maths and physics reading layer
+
+The 0.3.0 release adds an offline reading index built from **18 selected public files in four project repositories**, split into 724 source passages. It covers zero as a connected measurement-cut reference, morphic algebra and calculus, the quantum measurement interface, emergent geometry proposals, gravity experiment obligations and explicitly open mathematical gates. Each returned source points to an exact Git revision and line. The most consequential status questions have reviewed, source-specific answers; broader questions show a matching passage as an excerpt. The project does not ingest private repositories.
+
+Try `zero as cut kya hai in maths?`, `Zero as cut se physics theory kaise banti hai?`, `Has quantum gravity been experimentally validated?` or `What remains open in RH positivity?`. An indexed excerpt is a repository claim, not an independent proof or physical measurement. If no source fits, the assistant declines instead of inventing a theory.
+
+The original 11-topic classifier and its weights remain unchanged. The added corpus builds a local term-weighted search index; **this release is not a generative-model fine-tune on all repositories**. [Pinned source manifest](https://github.com/Parveen117/quantum-classical-provisional/blob/master/apps/recognition_framework_ai/theory_sources.json) · [Searchable corpus](theory-corpus.json).
 
 | Try | Result |
 | --- | --- |
@@ -34,7 +42,7 @@ Download [recognition.mjs](recognition.mjs). The single ES module works in a mod
 import { version, createSession } from "./recognition.mjs";
 const lab = createSession({ language: "en" });
 const result = lab.ask("loop 4,-1,2 | 3,0,5");
-console.log(version, result.status, result.value.adjusted); // 0.2.0 computed [1, 4, 0]
+console.log(version, result.status, result.value.adjusted); // 0.3.0 computed [1, 4, 0]
 lab.clear();
 ```
 
@@ -48,6 +56,8 @@ Create one session per user conversation. `ask(question, language?)` accepts up 
 | `needs_input` | The suggested operator needs operands. The user may supply them on the next turn. |
 | `invalid_input` | The request or operands failed validation. |
 | `unsupported` | The assistant declined the question. |
+
+The `source` status now also covers the pinned maths and physics reading index. `method: "source-card"` identifies a reviewed status answer and `method: "indexed"` identifies an excerpt selected by search. Both link to the underlying manuscript. Neither indicates physical validation.
 
 History for follow-ups lives in the session only. `clear()` resets that state. Explicit inputs take precedence over pending questions. Numeric inputs use bounded integers. The loop accepts 2–24 edges and equally many vertex potentials from −99 to 99. The last edge returns to the first vertex. The returned total stays fixed when an edge gains the difference of its endpoint potentials. The guarantee applies to this specific transformation.
 
@@ -63,6 +73,11 @@ From a calculator checkout, run the following commands. The benchmark measures w
 
 ```bash
 python -m pip install .
+python apps/recognition_framework_ai/build_theory_corpus.py --check \
+  --checkout Parveen117/Recognition-Kernel-Framework=../Recognition-Kernel-Framework \
+  --checkout Parveen117/Publications=../Publications \
+  --checkout Parveen117/Quantum-Classical-public=../Quantum-Classical-public \
+  --checkout Parveen117/quantum-classical-provisional=.
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python apps/recognition_framework_ai/build.py --check
 node tests/framework_ai_browser.cjs
 node apps/recognition_framework_ai/benchmark.mjs

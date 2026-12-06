@@ -7,6 +7,7 @@
     model,
     evidence,
     PaniniLab.readCatalogue(get("root-text").textContent),
+    JSON.parse(get("theory-corpus").textContent),
   );
   const exchanges = [];
   const session = app.createSession();
@@ -39,6 +40,8 @@
           link(out.source, "Source"),
         );
         if (out.also) meta.append(link(out.also, "Related record"));
+        if (out.related?.length > 1)
+          for (const item of out.related.slice(1)) meta.append(link(item.url, item.title));
         box.append(meta);
       }
     } catch (error) {
@@ -82,6 +85,9 @@
     "u=-3 v=5",
     "EMK point (2,1)",
     "Morphic calculus kya hai?",
+    "Zero as cut ka maths kya hai?",
+    "Kya quantum gravity experimentally validate hui?",
+    "Measurement cut se spacetime kaise derive hota hai?",
     "sutra 6.1.77",
     "path 1,2 vs 3",
     "loop 4,-1,2 | 3,0,5",
@@ -120,7 +126,9 @@
     evidence.pilot.outsideAbstained +
     "/" +
     evidence.pilot.outside +
-    " outside questions were declined. All three sets were authored by the project.";
+    " outside questions were declined. All three sets were authored by the project. The repository reading index covers " +
+    JSON.parse(get("theory-corpus").textContent).sources +
+    " pinned public source files; it is evaluated separately from the trained question router.";
   for (const [id, data] of [
     ["download", model],
     ["evaluation", report],
