@@ -21,8 +21,8 @@
       <div class="hero">
         <h1>Ask the framework</h1>
         <p>
-          A research assistant for Pāṇini, morphic mathematics and quantum circuits. Ask in English or
-          Hinglish. Each supported answer comes with its source.
+          A research assistant for framework mathematics, physics proposals, Pāṇini and quantum circuits.
+          Ask in English or Hinglish. Each supported answer comes with its source and scope.
         </p>
       </div>
       <div class="layout">
@@ -62,9 +62,9 @@
           <div class="card guide">
             <h2>How an answer is made</h2>
             <p>
-              A learned router selects a topic. For a calculation, the assistant checks the inputs, runs the
-              relevant operator and reports the result. The source link shows where the rule or circuit came
-              from.
+              A learned router selects an operator. A separate offline index searches selected public research
+              records for wider maths and physics questions. Calculations check their inputs; source excerpts
+              link to an exact repository revision and are not experimental confirmations.
             </p>
           </div>
         </aside>
@@ -101,7 +101,9 @@
     <script id="framework-model" type="application/json"><!-- EMBED:MODEL --></script>
     <script id="framework-evidence" type="application/json"><!-- EMBED:EVIDENCE --></script>
     <script id="root-text" type="text/plain"><!-- EMBED:CORPUS --></script>
+    <script id="theory-corpus" type="application/json"><!-- EMBED:THEORY --></script>
     <script><!-- EMBED:QUANTUM --></script>
+    <script><!-- EMBED:THEORY_LIB --></script>
     <script><!-- EMBED:ASSISTANT --></script>
     <script><!-- EMBED:INTERFACE --></script>
   </body>

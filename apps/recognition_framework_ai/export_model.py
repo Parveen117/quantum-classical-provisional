@@ -12,6 +12,7 @@ def export(destination):
     files = {
         "README.md": (HERE / "MODEL_CARD.md").read_bytes(),
         "model.json": (SPACE / "model.json").read_bytes(),
+        "theory-corpus.json": (SPACE / "theory-corpus.json").read_bytes(),
         "router.py": (HERE / "router.py").read_bytes(),
         "evaluation.json": (SPACE / "evaluation.json").read_bytes(),
         "conversation-evaluation.json": (SPACE / "conversation-evaluation.json").read_bytes(),
