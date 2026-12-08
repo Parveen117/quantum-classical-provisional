@@ -1,22 +1,22 @@
 {
-  "schema": "recognition-relational-intent-v1",
+  "schema": "recognition-relational-intent-v2",
   "description": "Authored Pāṇinian-inspired direction and capability rules. Source and target roles propose an operator; only the runtime evidence gate can admit execution.",
   "negators": ["not", "never", "without", "dont", "don't", "no", "nahi", "nahin", "mat", "नहीं", "नही", "मत"],
   "contrast": ["but", "instead", "rather", "lekin", "balki", "लेकिन", "बल्कि"],
   "groups": {
     "sound": ["sound", "sounds", "dhwani", "dhvani", "awaaz", "आवाज़", "आवाज", "ध्वनि"],
-    "pair": ["pair", "pairs", "parents", "jodi", "jodiyan", "जोड़ी", "जोड़े", "जोड़ियाँ"],
+    "pair": ["pair", "pairs", "parents", "jodi", "jodiyan", "जोड़ी", "जोड़े", "जोड़ियाँ", "jode", "jodon", "jodo ki", "जोड़ों", "युग्म", "युग्मों"],
     "integer": ["integer", "integers", "पूर्णांक", "poore ank", "poori sankhyayen"],
     "dualityName": ["duality", "information curvature", "द्वैत"],
     "graphPotential": ["vertex potential", "vertex potentials", "vertex ke", "विभव अंतर", "विभवों"],
     "sandhi": ["sandhi", "sanskrit", "vowel", "vowels", "swara", "swaras", "swar", "swaron", "dhwani", "dhvani", "pronunciation", "fused sound", "combined sound", "joined sound", "संधि", "सन्धि", "संस्कृत", "स्वर", "स्वरों", "ध्वनि", "ध्वनियों", "उच्चारण"],
-    "forwardOperation": ["join", "joining", "combine", "combining", "merge", "merging", "fuse", "fusing", "blend", "make", "forward", "jodo", "jodna", "jodne", "jodkar", "milao", "milaao", "milana", "milane", "milaane", "milakar", "milaakar", "mel", "लगाकर", "लगाओ", "जोड़ो", "जोड़ना", "जोड़ने", "जोड़कर", "मिलाओ", "मिलाना", "मिलाने", "मिलाकर", "मेल"],
-    "forwardResult": ["together", "adjacent", "next", "boundary", "result", "output", "comes out", "come out", "single sound", "one sound", "produce", "saath", "paas paas", "milenge", "milte", "banegi", "banega", "niklega", "nateeja", "natija", "नतीजा", "परिणाम", "साथ", "बनेगा", "बनेगी", "जुड़ने", "मिले"],
+    "forwardOperation": ["join", "joining", "combine", "combining", "merge", "merging", "fuse", "fusing", "blend", "make", "forward", "jodo", "jodna", "jodne", "jodkar", "milao", "milaao", "milana", "milane", "milaane", "milakar", "milaakar", "mel", "लगाकर", "लगाओ", "जोड़ो", "जोड़ना", "जोड़ने", "जोड़कर", "मिलाओ", "मिलाना", "मिलाने", "मिलाकर", "मेल", "जोड़ें", "मिलाएँ", "मिलाएं", "मिलने", "जोड़"],
+    "forwardResult": ["together", "adjacent", "next", "boundary", "result", "output", "comes out", "come out", "single sound", "one sound", "produce", "saath", "paas paas", "milenge", "milte", "banegi", "banega", "niklega", "nateeja", "natija", "नतीजा", "परिणाम", "साथ", "बनेगा", "बनेगी", "जुड़ने", "मिले", "बनती", "बनता", "निकलता", "निकलेगा", "सामने", "results", "followed by", "immediately after"],
     "reverseOperation": ["reverse", "reversing", "split", "splitting", "decompose", "decomposing", "undo", "undoing", "recover", "recovering", "reconstruct", "restore", "backwards", "backward", "ulta", "ulti", "khol", "kholna", "kholke", "tod", "todna", "todne", "alag", "vicched", "vichhed", "विच्छेद", "उल्टा", "उल्टी", "खोल", "खोलो", "खोलना", "तोड़ो", "अलग", "वापस"],
-    "reverseTarget": ["which pairs", "which pair", "which vowels", "which original", "possible inputs", "possible parents", "possible sources", "source pairs", "original inputs", "original vowels", "original sounds", "origins", "parents", "antecedents", "could have", "might have", "behind", "mool", "peeche", "pehle wale", "kin swaron", "kis jode", "bani hogi", "मूल", "जनक", "किन स्वरों", "किस जोड़े", "कौन से स्वर", "संभावित जोड़े", "पहले वाले"],
-    "reverseQuestion": ["which pairs", "which pair", "which vowels", "which original", "could have", "might have", "kin swaron", "kis jode", "किन स्वरों", "किस जोड़े", "कौन से स्वर"],
+    "reverseTarget": ["which pairs", "which pair", "which vowels", "which original", "possible inputs", "possible parents", "possible sources", "source pairs", "original inputs", "original vowels", "original sounds", "origins", "parents", "antecedents", "could have", "might have", "behind", "mool", "peeche", "pehle wale", "kin swaron", "kis jode", "bani hogi", "मूल", "जनक", "किन स्वरों", "किस जोड़े", "कौन से स्वर", "संभावित जोड़े", "पहले वाले", "mool jode", "मूल जोड़े", "मूल स्वर", "possible vowel pairs", "संभव जोड़े", "सम्भव जोड़े", "संभावित मूल"],
+    "reverseQuestion": ["which pairs", "which pair", "which vowels", "which original", "could have", "might have", "kin swaron", "kis jode", "किन स्वरों", "किस जोड़े", "कौन से स्वर", "कौन कौन से स्वर", "कौन-कौन से स्वर", "किन मूल", "which starting", "what inputs", "what pairs"],
     "sutra": ["sutra", "sutrapatha", "ashtadhyayi", "panini", "numbered rule", "numbered register", "grammar catalogue", "सूत्र", "सूत्रपाठ", "अष्टाध्यायी", "पाणिनि", "क्रमांक"],
-    "textLookup": ["text", "read", "wording", "entry", "record", "number", "numbered", "reference", "original", "quote", "lookup", "look up", "search", "pankti", "paath", "path", "asli", "kramank", "padhni", "likha", "पाठ", "पंक्ति", "क्रमांक", "मूल", "शब्द", "पढ़ें", "खोजें", "दिखाइए"],
+    "textLookup": ["text", "read", "wording", "entry", "record", "number", "numbered", "reference", "original", "quote", "lookup", "look up", "search", "pankti", "paath", "path", "asli", "kramank", "padhni", "likha", "पाठ", "पंक्ति", "क्रमांक", "मूल", "शब्द", "पढ़ें", "खोजें", "दिखाइए", "संख्या", "अंक", "किस", "कहाँ", "लिखा", "वचन", "sankhya", "sankhyaa"],
     "bell": ["bell", "बेल"],
     "quantumPair": ["entangled", "entanglement", "qubit", "qubits", "quantum", "उलझे", "क्यूबिट", "क्युबिट", "क्वांटम"],
     "bellProperty": ["state", "states", "pair", "phase", "phases", "correlation", "correlations", "xx", "zz", "basis", "gate", "gates", "measure", "measurement", "measurements", "readings", "jodi", "naap", "naapne", "अवस्था", "अवस्थाओं", "जोड़ी", "जोड़े", "माप", "मापों", "गेट", "सहसंबंध", "संबंध", "एक्स", "ज़ेड"],
@@ -25,50 +25,188 @@
     "walk": ["path", "paths", "route", "routes", "journey", "journeys", "itinerary", "destination", "endpoint", "steps", "step", "walk", "raasta", "raaste", "rasta", "raste", "raah", "raahon", "manzil", "kadam", "kadmon", "रास्ता", "रास्ते", "रास्तों", "राह", "पथ", "कदम", "कदमों", "बिंदु", "बिन्दु", "मंजिल", "मंज़िल"],
     "memory": ["memory", "memories", "history", "histories", "trace", "cocycle", "retained", "retain", "yaad", "smriti", "nishan", "pichhle", "याद", "स्मृति", "इतिहास", "स्मरण", "निशान"],
     "emk": ["emk", "ईएमके"],
-    "mirror": ["mirror", "reflection", "reflect", "reflecting", "darpan", "sheesha", "sheeshe", "aina", "aaina", "प्रतिबिंब", "दर्पण", "परावर्तन"],
-    "turn": ["turn", "rotation", "rotate", "rotating", "quarter", "ninety", "ghumav", "ghumao", "ghumau", "ghumana", "ghumaun", "घुमाव", "घूर्णन", "घुमाने", "घुमाओ", "मोड़"],
+    "mirror": ["mirror", "reflection", "reflect", "reflecting", "darpan", "sheesha", "sheeshe", "aina", "aaina", "प्रतिबिंब", "दर्पण", "परावर्तन", "प्रतिबिंबित", "प्रतिबिम्ब", "प्रतिबिम्बित", "परावर्तित"],
+    "turn": ["turn", "rotation", "rotate", "rotating", "quarter", "ninety", "ghumav", "ghumao", "ghumau", "ghumana", "ghumaun", "घुमाव", "घूर्णन", "घुमाने", "घुमाओ", "मोड़", "चौथाई", "घुमाएँ", "घुमाएं", "वामावर्त", "घुमाना", "घुमाकर"],
     "loop": ["loop", "cycle", "closed", "circulation", "chakkar", "band", "chakra", "बंद", "बन्द", "चक्र", "चक्कर"],
     "potential": ["potential", "potentials", "vertex", "vertices", "edge", "edges", "weight", "weights", "reading", "readings", "total", "sum", "information", "residue", "discrepancy", "yog", "jod", "hisaab", "wazan", "सूचना", "योग", "विभव", "वजन", "वज़न", "किनारे", "किनारों", "राशि", "शीर्ष"],
     "recognition": ["recognition", "seam", "cut", "observer", "projector", "pehchan", "प्रेक्षक", "प्रेक्षण", "पहचान", "कट"],
-    "complement": ["complement", "complementary", "unobserved", "hidden", "unread", "retained", "retains", "part", "channel", "channels", "event", "information", "missed", "record", "available", "signal", "hissa", "baaki", "ghatna", "nazar", "jankari", "chhupa", "dikhta", "कहाँ", "हिस्सा", "घटना", "जानकारी", "छिपी", "बचा", "शेष", "दिखा", "दिखता", "दिखी", "चैनल"],
+    "complement": ["complement", "complementary", "unobserved", "hidden", "unread", "retained", "retains", "part", "channel", "channels", "event", "information", "missed", "record", "available", "signal", "hissa", "baaki", "ghatna", "nazar", "jankari", "chhupa", "dikhta", "कहाँ", "हिस्सा", "घटना", "जानकारी", "छिपी", "बचा", "शेष", "दिखा", "दिखता", "दिखी", "चैनल", "पूरक", "अनदेखा", "अदृश्य", "भाग", "देखा", "दिखाई", "अवशेष"],
     "morphic": ["morphic", "morphik", "मॉर्फिक", "मार्फिक"],
     "algebra": ["algebra", "algebraic", "beejganit", "beej ganit", "बीजगणित", "बीजगणितीय"],
-    "composition": ["composition", "compose", "composing", "operations", "operators", "transformation", "transformations", "kriya", "kriyaon", "क्रम", "क्रिया", "क्रियाओं", "संयोजन", "रूपांतरण"],
+    "composition": ["composition", "compose", "composing", "operations", "operators", "transformation", "transformations", "kriya", "kriyaon", "क्रम", "क्रिया", "क्रियाओं", "संयोजन", "रूपांतरण", "map", "maps", "mapping", "mappings", "associativity", "associative", "साहचर्य", "मानचित्र"],
     "calculus": ["calculus", "derivative", "derivatives", "differentiation", "differentiate", "kalan", "avkalan", "कलन", "अवकलज", "अवकलन"],
     "rate": ["rate", "rates", "clock", "clocks", "scale", "representation", "denominator", "dar", "gati", "raftaar", "ghadi", "paimana", "paimane", "बदलाव", "दर", "गति", "घड़ी", "घड़ी", "पैमाना", "पैमाने", "निरूपण"],
     "audit": ["proof", "proofs", "proven", "certified", "conditional", "conditions", "open", "incomplete", "audit", "status", "claims", "pramanit", "saboot", "प्रमाण", "प्रमाणित", "शर्तें", "अधूरे", "दावे"],
     "finance": ["stock", "ticker", "share price", "shares", "mutual fund", "investment", "exchange rate", "euros", "rupees", "financial", "market rate", "market price", "शेयर", "निवेश", "बाजार", "बाज़ार", "कीमत", "kiraya", "किराया"],
     "externalService": ["book me", "book a", "taxi", "restaurant", "recipe", "doorbell", "school bus", "live route", "home delivery", "in stock", "weather", "temperature tomorrow", "cricket", "football", "exam grade", "exam marks", "logo", "wedding speech", "kundli", "कुंडली", "मौसम", "टैक्सी", "रेसिपी", "किराया", "डिलीवरी", "भविष्यफल"],
-    "externalMeasurement": ["photograph", "photo", "photographs", "image", "images", "mountain road", "facial recognition", "face recognition", "camera", "clinical", "diagnosis", "medical", "patient", "brain", "फोटो", "तस्वीर", "सड़क", "चेहरा", "कैमरा", "निदान", "बीमारी", "मरीज", "मरीज़"],
+    "externalMeasurement": ["photograph", "photo", "photographs", "image", "images", "mountain road", "facial recognition", "face recognition", "camera", "clinical", "diagnosis", "medical", "patient", "brain", "फोटो", "तस्वीर", "सड़क", "चेहरा", "कैमरा", "निदान", "बीमारी", "मरीज", "मरीज़", "fidelity", "decoherence", "calibration", "mbps", "biological", "ageing", "aging", "thoughts", "thinking right now", "विचार पढ़", "जैविक", "बुढ़ापा"],
     "unprovidedHardware": ["fabrication", "chip cost", "processor cost", "rental fee", "queue time", "real hardware", "real device", "hardware advantage", "quantum advantage", "noise calibration", "calibrate my", "फैब्रिकेशन", "असली चिप", "हार्डवेयर लागत", "क्वांटम लाभ"],
     "translation": ["translate", "translation", "anuvad", "anuwaad", "अनुवाद", "अनुवादित"],
-    "externalMath": ["sin", "cos", "integral", "integrate", "differential equation", "riemann hypothesis", "yang mills", "navier stokes", "solve quantum gravity", "universal proof", "all theorems", "समीकरण हल", "समाकलन", "रीमान", "यांग मिल्स", "सभी प्रमेय"]
+    "externalMath": ["sin", "cos", "integral", "integrate", "differential equation", "riemann hypothesis", "yang mills", "navier stokes", "solve quantum gravity", "universal proof", "all theorems", "समीकरण हल", "समाकलन", "रीमान", "यांग मिल्स", "सभी प्रमेय", "quadratic", "द्विघात", "x का derivative", "ordinary calculus", "saadharan calculus", "साधारण कलन"],
+    "candidateSet": ["all", "every", "possible", "valid", "potential", "saare", "sare", "saari", "sabhi", "mumkin", "sambhav", "sambhavit", "सभी", "सारे", "हर", "संभव", "सम्भव", "संभावित"],
+    "seek": ["list", "find", "identify", "enumerate", "tell", "give", "show", "state", "ask", "asking", "chahiye", "batao", "bataye", "bataiye", "dhoondo", "dhundho", "nikaalo", "nikalo", "बताओ", "बताइए", "चाहिए", "ढूँढो", "ढूंढो", "निकालो", "पूछने", "खोजो", "कौन"],
+    "queryNegation": ["not asking", "not ask", "nahi pooch", "nahi puch", "नहीं पूछ", "नही पूछ"],
+    "undecided": ["not chosen", "not decided", "either", "or", "ya", "या", "तय नहीं", "नहीं तय", "decide nahi"],
+    "finiteModel": ["finite", "bounded", "324", "परिमित", "सीमित", "ससीम"],
+    "proofAction": ["prove", "guarantee", "certify", "siddh karo", "sabit karo", "pramanit karo", "सिद्ध करो", "सिद्ध कीजिए", "साबित करो", "प्रमाणित करो", "गारंटी"],
+    "physicalSystem": ["hardware", "device", "devices", "processor", "processors", "quantum link", "lab", "factory", "robot", "grid", "real world", "asli", "actual", "हार्डवेयर", "उपकरण", "असली", "प्रयोगशाला", "रोबोट"],
+    "empiricalRequest": ["predict", "prediction", "speed", "mbps", "safe", "certification", "certificate", "measured", "fidelity", "noise", "field test", "pass", "calibrate", "latency", "throughput", "bhavishyavani", "tez", "raftaar", "सुरक्षित", "प्रमाणपत्र", "मापी", "भविष्यवाणी"],
+    "personalHistory": ["today", "tomorrow", "yesterday", "aaj", "kal", "meri", "mera", "mere", "my", "हमारे", "मेरी", "मेरा", "आज", "कल"],
+    "historyInference": ["exact travel", "travel route", "aaj ki location", "current location", "today location", "आज की जगह", "मौजूदा स्थान", "अगला रास्ता"],
+    "solveAction": ["solve", "calculate", "compute", "differentiate", "derivative", "roots", "root", "hal", "nikaal", "nikalo", "निकालो", "निकाल", "हल", "मूल", "अवकलज"],
+    "externalExpression": ["equation", "equations", "polynomial", "समीकरण", "बहुपद"],
+    "externalDomain": ["earthquake", "black hole", "black holes", "spacetime", "consciousness", "closed room", "sealed room", "locked room", "भूकंप", "चेतना", "बंद कमरे", "बन्द कमरे"]
   },
-  "outsideGroups": ["finance", "externalService", "externalMeasurement", "unprovidedHardware", "translation", "externalMath"],
+  "outsideGroups": ["finance", "externalService", "externalMeasurement", "unprovidedHardware", "translation", "externalMath", "externalDomain"],
   "rules": [
-    {"id":"sutra-text", "topic":"sutra", "all":["sutra","textLookup"]},
-    {"id":"bell-state", "topic":"bell", "all":["bell","bellProperty"]},
-    {"id":"entangled-pair", "topic":"bell", "all":["quantumPair","bellProperty"]},
-    {"id":"bounded-response", "topic":"curvature", "all":["response","bend"]},
-    {"id":"walk-memory", "topic":"path", "all":["walk","memory"]},
-    {"id":"mirror-order", "topic":"emk", "all":["mirror","turn"]},
-    {"id":"cycle-potential", "topic":"duality", "all":["loop","potential"]},
-    {"id":"cut-complement", "topic":"recognition", "all":["recognition","complement"]},
-    {"id":"morphic-algebra", "topic":"algebra", "all":["morphic","algebra"]},
-    {"id":"algebra-composition", "topic":"algebra", "all":["algebra","composition"]},
-    {"id":"algebra-status", "topic":"algebra", "all":["algebra","audit"]},
-    {"id":"morphic-calculus", "topic":"calculus", "all":["morphic","calculus"]},
-    {"id":"morphic-rate", "topic":"calculus", "all":["morphic","rate"]},
-    {"id":"clock-derivative", "topic":"calculus", "all":["calculus","rate"]}
+    {
+      "id": "sutra-text",
+      "topic": "sutra",
+      "all": ["sutra", "textLookup"]
+    },
+    {
+      "id": "bell-state",
+      "topic": "bell",
+      "all": ["bell", "bellProperty"]
+    },
+    {
+      "id": "entangled-pair",
+      "topic": "bell",
+      "all": ["quantumPair", "bellProperty"]
+    },
+    {
+      "id": "bounded-response",
+      "topic": "curvature",
+      "all": ["response", "bend"]
+    },
+    {
+      "id": "walk-memory",
+      "topic": "path",
+      "all": ["walk", "memory"]
+    },
+    {
+      "id": "mirror-order",
+      "topic": "emk",
+      "all": ["mirror", "turn"]
+    },
+    {
+      "id": "cycle-potential",
+      "topic": "duality",
+      "all": ["loop", "potential"]
+    },
+    {
+      "id": "cut-complement",
+      "topic": "recognition",
+      "all": ["recognition", "complement"]
+    },
+    {
+      "id": "morphic-algebra",
+      "topic": "algebra",
+      "all": ["morphic", "algebra"]
+    },
+    {
+      "id": "algebra-composition",
+      "topic": "algebra",
+      "all": ["algebra", "composition"]
+    },
+    {
+      "id": "algebra-status",
+      "topic": "algebra",
+      "all": ["algebra", "audit"]
+    },
+    {
+      "id": "morphic-calculus",
+      "topic": "calculus",
+      "all": ["morphic", "calculus"]
+    },
+    {
+      "id": "morphic-rate",
+      "topic": "calculus",
+      "all": ["morphic", "rate"]
+    },
+    {
+      "id": "clock-derivative",
+      "topic": "calculus",
+      "all": ["calculus", "rate"]
+    },
+    {
+      "id": "bounded-curvature",
+      "topic": "curvature",
+      "all": ["bend", "finiteModel"]
+    },
+    {
+      "id": "morphic-composition",
+      "topic": "algebra",
+      "all": ["morphic", "composition"],
+      "none": ["calculus", "rate"]
+    }
   ],
   "support": {
-    "join":[["sandhi"],["sound","forwardOperation"]], "reverse":[["sandhi"],["reverseOperation","reverseTarget"],["pair","reverseTarget"]],
-    "sutra":[["sutra"],["textLookup"]],
-    "bell":[["bell","bellProperty"],["quantumPair","bellProperty"]],
-    "curvature":[["response"],["bend","rate"]],
-    "path":[["walk","memory"],["walk","integer"]], "emk":[["emk"],["mirror","turn"]],
-    "duality":[["loop","potential"],["dualityName"],["graphPotential"]], "recognition":[["recognition"],["complement","memory"]],
-    "algebra":[["algebra"],["morphic","composition"]],
-    "calculus":[["calculus"],["rate"]]
-  }
+    "join": [
+      ["sandhi"],
+      ["sound", "forwardOperation"]
+    ],
+    "reverse": [
+      ["sandhi"],
+      ["reverseOperation", "reverseTarget"],
+      ["pair", "reverseTarget"]
+    ],
+    "sutra": [
+      ["sutra"],
+      ["textLookup"]
+    ],
+    "bell": [
+      ["bell", "bellProperty"],
+      ["quantumPair", "bellProperty"]
+    ],
+    "curvature": [
+      ["response"],
+      ["bend", "rate"],
+      ["bend", "finiteModel"]
+    ],
+    "path": [
+      ["walk", "memory"],
+      ["walk", "integer"]
+    ],
+    "emk": [
+      ["emk"],
+      ["mirror", "turn"]
+    ],
+    "duality": [
+      ["loop", "potential"],
+      ["dualityName"],
+      ["graphPotential"]
+    ],
+    "recognition": [
+      ["recognition"],
+      ["complement", "memory"]
+    ],
+    "algebra": [
+      ["algebra"],
+      ["morphic", "composition"]
+    ],
+    "calculus": [
+      ["calculus"],
+      ["rate"]
+    ]
+  },
+  "activeGroups": ["forwardOperation", "reverseOperation", "forwardResult", "reverseTarget", "reverseQuestion", "candidateSet", "seek", "proofAction", "physicalSystem", "empiricalRequest", "personalHistory", "historyInference", "solveAction", "externalExpression", "finance", "externalService", "externalMeasurement", "unprovidedHardware", "translation", "externalMath", "externalDomain"],
+  "scopeRules": [
+    {
+      "id": "new-proof-or-certification-unavailable",
+      "all": ["proofAction"]
+    },
+    {
+      "id": "empirical-evidence-not-supplied",
+      "all": ["physicalSystem", "empiricalRequest"]
+    },
+    {
+      "id": "personal-history-not-supplied",
+      "all": ["personalHistory", "historyInference"]
+    },
+    {
+      "id": "general-symbolic-solver-unavailable",
+      "all": ["externalExpression", "solveAction"]
+    }
+  ]
 }

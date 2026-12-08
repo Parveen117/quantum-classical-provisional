@@ -323,7 +323,8 @@
         "topic": "algebra",
         "rules": [
           "morphic-algebra",
-          "algebra-composition"
+          "algebra-composition",
+          "morphic-composition"
         ]
       }
     },

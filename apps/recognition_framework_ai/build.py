@@ -17,7 +17,7 @@ from native_relational_qc.learning_tasks import curvature_case
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "spaces/recognition-framework-ai"
-RELEASE = "0.2.1-dev"
+RELEASE = "0.2.1-dev.2"
 BASELINE = ROOT / "baselines/recognition-framework-ai/0.2.0"
 SOURCES = {
     "qc": "https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/",

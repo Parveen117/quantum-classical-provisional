@@ -28,6 +28,13 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def consumed_round_one():
+    """Candidate 2 may use this exposed set only as development regression data."""
+    path = APP / "evaluations/2026-12-08/holdout.json"
+    assert sha256(path.read_bytes()).hexdigest() == "f48b404e540103a22560242226ba30149a8b70429b5240f77a5719140f408889"
+    return [(row["question"], row["expected"]) for row in read_json(path)["cases"]]
+
+
 # Authored development examples: these are regression contracts, not a test set
 # whose wording is concealed from the people implementing the routing policy.
 DEVELOPMENT_CASES = [
@@ -81,7 +88,7 @@ def test_frozen_release_artifacts_match_their_recorded_bytes():
 def test_candidate_preserves_the_complete_statistical_fit_and_training_inputs():
     baseline = read_json(BASELINE / "spaces/recognition-framework-ai/model.json")
     candidate = read_json(SPACE / "model.json")
-    assert candidate["version"] == "0.2.1-dev"
+    assert candidate["version"] == "0.2.1-dev.2"
     assert "intentPolicy" in candidate["router"]
     for field, value in baseline["router"].items():
         assert candidate["router"][field] == value, field
@@ -110,12 +117,20 @@ def test_development_direction_scope_and_unicode_cases():
                 assert predict(model, variant)["topic"] == expected, (form, variant)
 
 
+def test_consumed_first_round_is_a_development_regression():
+    from apps.recognition_framework_ai.router import predict
+
+    model = read_json(SPACE / "model.json")["router"]
+    for question, expected in consumed_round_one():
+        assert predict(model, question)["topic"] == expected, question
+
+
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js required for Python/JS parity")
 def test_python_and_javascript_routes_agree_on_development_cases():
     from apps.recognition_framework_ai.router import predict
 
     model = read_json(SPACE / "model.json")["router"]
-    questions = [question for question, _ in DEVELOPMENT_CASES]
+    questions = [question for question, _ in DEVELOPMENT_CASES + consumed_round_one()]
     questions += [unicodedata.normalize("NFD", q.rstrip("?.!।") + "।")
                   for q, _ in DEVELOPMENT_CASES]
     javascript = r"""
@@ -162,7 +177,7 @@ sys.path.insert(0, str(folder))
 import router
 assert Path(router.__file__).resolve() == folder / 'router.py'
 model = json.loads((folder / 'model.json').read_text(encoding='utf-8'))
-assert model['version'] == '0.2.1-dev'
+assert model['version'] == '0.2.1-dev.2'
 cases = json.loads(sys.argv[2])
 for text, expected in cases:
     assert router.predict(model['router'], text)['topic'] == expected, text

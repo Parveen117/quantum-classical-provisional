@@ -48,10 +48,12 @@
       "candidateTopic": "join",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "statistical_proposal",
+      "reason": "surface_requested",
       "intent": {
-        "topic": null,
-        "rules": []
+        "topic": "join",
+        "rules": [
+          "sandhi-pair-to-surface"
+        ]
       }
     },
     {
@@ -80,10 +82,12 @@
       "candidateTopic": "reverse",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "statistical_proposal",
+      "reason": "antecedents_requested",
       "intent": {
-        "topic": null,
-        "rules": []
+        "topic": "reverse",
+        "rules": [
+          "sandhi-surface-to-pairs"
+        ]
       }
     },
     {
@@ -463,7 +467,8 @@
         "topic": "algebra",
         "rules": [
           "morphic-algebra",
-          "algebra-composition"
+          "algebra-composition",
+          "morphic-composition"
         ]
       }
     },

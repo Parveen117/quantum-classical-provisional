@@ -10,7 +10,7 @@ async function main() {
   const baseline = await import(pathToFileURL(path.join(root,
     "baselines/recognition-framework-ai/0.2.0/spaces/recognition-framework-ai/recognition.mjs")));
   assert.equal(baseline.version, "0.2.0");
-  assert.equal(candidate.version, "0.2.1-dev");
+  assert.equal(candidate.version, "0.2.1-dev.2");
   assert.deepEqual(Object.keys(candidate).sort(), Object.keys(baseline).sort());
   let comparisons = 0;
 

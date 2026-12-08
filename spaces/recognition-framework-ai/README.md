@@ -12,11 +12,11 @@ tags:
   - symbolic-reasoning
 ---
 
-# Recognition Framework AI 0.2.1 development candidate
+# Recognition Framework AI 0.2.1-dev.2 development candidate
 
 This candidate adds Pāṇinian-inspired relational intent rules and an RNKE-inspired application evidence gate. It keeps the 0.2.0 classifier weights, thresholds, training questions, finite operators and public SDK signatures. The exact 4 December release is preserved in [the frozen baseline](../../baselines/recognition-framework-ai/0.2.0/manifest.json).
 
-Forward sandhi requests ask for a surface from two vowels; reverse requests ask for the set of possible antecedent pairs. Direction words, local negation and script-aware phrase boundaries are checked separately from the statistical topic proposal. These are bounded authored intent rules, not a complete Pāṇinian parser. English, Roman Hindi and Devanagari input are supported within the declared capabilities.
+Forward sandhi requests ask for a surface from two vowels; reverse requests ask for the set of possible antecedent pairs. Source/target roles, local negation and script-aware phrase boundaries are checked separately from the statistical topic proposal. Missing direction, contradictory requests and simultaneous forward/reverse requests produce an explicit clarification with an `INCOMPLETE` gate. Source explanations are scoped before admission; hardware certification, unknown personal facts and new proofs require evidence this package does not provide. These are bounded authored intent rules, not a complete Pāṇinian parser. English, Roman Hindi and Devanagari input are supported within the declared capabilities.
 
 Run a local research tutor for Pāṇini, morphic mathematics and quantum circuits. Learners can ask in English or Hinglish, examine a source and try a related calculation. The browser demo and embeddable JavaScript use the same model and operators. Each integrator controls their own session data.
 
@@ -38,7 +38,7 @@ Download [recognition.mjs](recognition.mjs). The single ES module works in a mod
 import { version, createSession } from "./recognition.mjs";
 const lab = createSession({ language: "en" });
 const result = lab.ask("loop 4,-1,2 | 3,0,5");
-console.log(version, result.status, result.value.adjusted); // 0.2.1-dev computed [1, 4, 0]
+console.log(version, result.status, result.value.adjusted); // 0.2.1-dev.2 computed [1, 4, 0]
 lab.clear();
 ```
 
@@ -59,7 +59,7 @@ History for follow-ups lives in the session only. `clear()` resets that state. E
 
 Every result adds `gate` with `decision`, `action`, `scope`, `checks` and `reason`. Existing fields and statuses retain their meanings. `ADMIT` applies only to the stated action (`source`, `lookup` or `execute`); a source explanation does not execute a calculation or prove a manuscript claim. Missing operands/evidence give `INCOMPLETE`; an unsupported scope or failed independent calculation gives `REJECT`; malformed inputs or mismatched evidence give `INVALID`. A computed result requires all execution checks to pass.
 
-Source cards, capability contracts and the Sanskrit witness are bound to the packaged model by SHA-256. These checks establish byte consistency against the declared package, not authenticity of an arbitrary modified package, philological correctness, formal theorem verification or physical hardware evidence. Source pins remain immutable commit URLs. Reverse sandhi verifies every candidate using both the forward circuit checks and the independent two-rule relation.
+Source cards, capability contracts and the Sanskrit witness are bound to the packaged model by SHA-256. These checks establish byte consistency against the declared package, not authenticity of an arbitrary modified package, philological correctness, formal theorem verification or physical hardware evidence. Source pins remain immutable commit URLs. Digest caching assumes the evidence objects remain private and immutable, as they are in the packaged SDK; the internal factory is not a public mutable-evidence API. Reverse sandhi verifies every candidate using both the forward circuit checks and the independent two-rule relation.
 
 ```js
 const lab = createSession({ language: "en" });
@@ -69,6 +69,8 @@ console.log(lab.ask("इसका उल्टा?").value.pairs); // [["i", "ū
 ```
 
 ## Training and pilot evidence
+
+Candidate 1 (`0.2.1-dev`) was frozen before its independent 122-question first run. SDK supported routing improved from 48/66 to 57/66 and unsupported declines from 27/44 to 33/44, but ambiguity declines fell from 6/12 to 2/12. Its complete report and failures remain immutable in `evaluations/2026-12-08`. Those 122 prompts are now explicitly development data for this distinct second candidate; they are never counted as unseen evidence for it. A new independently sealed 134-question set will measure candidate 2, with overlap checks against all 571 earlier prompts.
 
 The router was trained on 264 supported and 44 outside examples. The statistical fit is unchanged. The published pilot informed this candidate's failure analysis and is now a development regression, not unseen evidence.
 

@@ -109,40 +109,87 @@ def relational_intent(model, text):
     hindi_negators = {"nahi", "nahin", "mat", "नहीं", "नही", "मत"}
     uncertainty = {"know", "sure", "understand", "samajh", "जानता", "पता"}
 
-    def contains(phrase, active=False):
+    def occurrences(phrase):
         needle = intent_clauses(phrase, model)[0]
         if not needle:
-            return False
-        for clause in clauses:
+            return []
+        result = []
+        for number, clause in enumerate(clauses):
             for i in range(len(clause) - len(needle) + 1):
                 if clause[i:i + len(needle)] != needle:
                     continue
                 before = set(clause[max(0, i - 4):i])
-                after = set(clause[i + len(needle):i + len(needle) + 3])
+                after = clause[i + len(needle):i + len(needle) + 3]
                 negated = bool(before & negators) and not bool(before & uncertainty)
-                negated |= bool(after & hindi_negators)
-                if not active or not negated:
-                    return True
-        return False
+                # "है या नहीं" is a yes/no question, not a prohibition.
+                negated |= any(token in hindi_negators and (j == 0 or after[j - 1] not in {"or", "ya", "या"})
+                               for j, token in enumerate(after))
+                # A postposed Hindi disclaimer can govern an entire preceding
+                # question, including across a comma: "..., यह नहीं पूछ रहा".
+                for disclaimer in policy["groups"]["queryNegation"]:
+                    tail = intent_clauses(disclaimer, model)[0]
+                    for j in range(i + len(needle), min(len(clause), i + len(needle) + 9)):
+                        if clause[j:j + len(tail)] == tail:
+                            negated = True
+                    # A comma separates independent requests, except a following
+                    # short disclaimer can negate the preceding question.
+                    if number + 1 < len(clauses):
+                        following = clauses[number + 1]
+                        if any(following[j:j + len(tail)] == tail for j in range(min(3, len(following)))):
+                            negated = True
+                result.append({"clause": number, "start": i, "end": i + len(needle), "negated": negated})
+        return result
 
-    hits = {name: any(contains(term) for term in terms) for name, terms in policy["groups"].items()}
-    active_groups = {"forwardOperation", "reverseOperation", "forwardResult", "reverseTarget", "reverseQuestion", *policy["outsideGroups"]}
-    for group in active_groups:
-        hits[group] = any(contains(term, active=True) for term in policy["groups"][group])
+    events = {name: [event for term in terms for event in occurrences(term)]
+              for name, terms in policy["groups"].items()}
+    hits = {name: bool(values) for name, values in events.items()}
+    for group in policy["activeGroups"]:
+        hits[group] = any(not event["negated"] for event in events[group])
     outside = [group for group in policy["outsideGroups"] if hits[group]]
+    outside += [rule["id"] for rule in policy["scopeRules"]
+                if all(hits[group] for group in rule["all"])]
+    # Mathematical expressions are kept out of the tokenizer's vocabulary;
+    # recognising one never grants access to a general symbolic solver.
+    if hits["solveAction"] and (hits["calculus"] or hits["algebra"]) and re.search(
+            r"[a-z]\s*(?:\^|\*\*)\s*[a-z0-9]+|[a-z][²³⁴⁵⁶⁷⁸⁹]", text.lower()):
+        outside.append("general-symbolic-solver-unavailable")
     if outside:
         return {"topic": None, "blocked": True, "reason": "unsupported_scope", "rules": outside, "hits": hits}
 
-    if hits["sandhi"]:
-        forward, reverse = hits["forwardOperation"], hits["reverseOperation"]
-        if forward and reverse:
+    # Source/target roles distinguish supplying the original vowels from
+    # requesting those vowels. An operation inside "which vowels combine"
+    # describes the relation; it is not an imperative to perform a join.
+    sandhi = hits["sandhi"] or (hits["sound"] and hits["forwardOperation"]) or (hits["pair"] and hits["reverseTarget"])
+    if sandhi:
+        reverse_set = hits["pair"] and hits["candidateSet"] and (hits["reverseTarget"] or not hits["forwardOperation"])
+        query_events = [event for event in events["reverseQuestion"] if not event["negated"]]
+        if reverse_set and hits["seek"]:
+            query_events += [event for event in events["reverseTarget"] if not event["negated"]]
+        coordinators = {"and", "or", "aur", "ya", "और", "या"}
+        forward_events = []
+        for event in events["forwardOperation"]:
+            if event["negated"]:
+                continue
+            descriptive = any(q["clause"] == event["clause"] and q["end"] <= event["start"] and
+                              not (set(clauses[q["clause"]][q["end"]:event["start"]]) & coordinators)
+                              for q in query_events)
+            if not descriptive:
+                forward_events.append(event)
+        forward = bool(forward_events)
+        reverse = hits["reverseOperation"] or hits["reverseQuestion"] or reverse_set or (hits["reverseTarget"] and not forward)
+        denied_forward = any(event["negated"] for event in events["forwardOperation"])
+        denied_reverse = any(event["negated"] for group in ("reverseOperation", "reverseTarget", "reverseQuestion") for event in events[group])
+        if (forward and reverse) or (forward and denied_forward) or (reverse and denied_reverse):
             return {"topic": None, "blocked": True, "reason": "ambiguous_intent", "rules": ["sandhi-direction-conflict"], "hits": hits}
-        if reverse or hits["reverseQuestion"] or (hits["reverseTarget"] and not forward):
+        if reverse:
             return {"topic": "reverse", "blocked": False, "reason": "antecedents_requested", "rules": ["sandhi-surface-to-pairs"], "hits": hits}
         if forward or hits["forwardResult"]:
             return {"topic": "join", "blocked": False, "reason": "surface_requested", "rules": ["sandhi-pair-to-surface"], "hits": hits}
+        if not (hits["textLookup"] or hits["sutra"]):
+            return {"topic": None, "blocked": True, "reason": "ambiguous_intent", "rules": ["sandhi-direction-missing"], "hits": hits}
 
-    matched = [rule for rule in policy["rules"] if all(hits[group] for group in rule["all"])]
+    matched = [rule for rule in policy["rules"] if all(hits[group] for group in rule["all"]) and
+               not any(hits[group] for group in rule.get("none", []))]
     topics = list(dict.fromkeys(rule["topic"] for rule in matched))
     if len(topics) > 1:
         return {"topic": None, "blocked": True, "reason": "ambiguous_intent", "rules": [r["id"] for r in matched], "hits": hits}

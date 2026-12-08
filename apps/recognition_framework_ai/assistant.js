@@ -398,10 +398,18 @@ const RecognitionAI = (() => {
         /^(?:kaunsa sutra|kaun sa sutra|which rule|which sutra|iska sutra|what rule was that|कौन सा सूत्र|कौन सा नियम|इसका सूत्र)$/i.test(t);
       const followup = backwards || sameRule;
       const cmd = followup ? null : parseCommand(t, memory.awaiting, sounds);
-      const routed = followup || cmd ? null : route(t);
+      // Typed parsing normalizes digits and punctuation; learned inference uses
+      // the same original text as the public Python/JS router API.
+      const routed = followup || cmd ? null : route(question);
       const topic = backwards ? "reverse" : sameRule ? "sutra" : cmd?.topic || routed?.topic;
       if (!topic) return {
         ...empty,
+        ...(routed?.reason === "ambiguous_intent" ? {
+          text: routed.intent.rules.some((rule) => rule.startsWith("sandhi-"))
+            ? L("Please choose one direction: combine two vowels into a sound, or recover the possible vowel pairs of a sound.",
+                "Ek disha chuniye: do swar jodkar dhwani chahiye, ya dhwani ke sambhavit mool jode?")
+            : L("Please choose one supported topic for this request.", "Is sawaal ke liye ek supported vishay chuniye."),
+        } : {}),
         gate: gate(routed?.reason === "ambiguous_intent" ? "INCOMPLETE" : "REJECT", null,
           routed?.reason || "unsupported_intent", { intent: false }),
       };

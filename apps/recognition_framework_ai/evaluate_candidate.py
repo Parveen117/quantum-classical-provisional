@@ -109,8 +109,36 @@ def earlier_questions():
     return result
 
 
-def inspect_overlap(cases):
+def prior_questions(paths):
+    """Read already-consumed evaluation prompts solely for overlap auditing."""
+    rows, sources = [], []
+    resolved = [Path(path).resolve() for path in paths]
+    require(len(set(resolved)) == len(resolved), "A prior dataset was specified more than once")
+    for number, path in enumerate(resolved, start=1):
+        payload = path.read_bytes()
+        data = json.loads(payload)
+        cases = data.get("cases") if isinstance(data, dict) else data
+        require(isinstance(cases, list) and bool(cases), f"Prior dataset lacks a nonempty cases list: {path}")
+        identifiers = set()
+        split = f"prior-dataset-{number}"
+        for case in cases:
+            require(isinstance(case, dict), f"Prior dataset has a malformed case: {path}")
+            for field in ("id", "question"):
+                require(isinstance(case.get(field), str) and bool(case[field].strip()),
+                        f"Prior dataset case lacks {field}: {path}")
+            require(case["id"] not in identifiers, f"Duplicate prior case ID in {path}: {case['id']}")
+            identifiers.add(case["id"])
+            rows.append({"id": f"{split}:{case['id']}", "split": split, "question": case["question"]})
+        sources.append({"path": str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path),
+                        "sha256": sha256(payload).hexdigest(), "count": len(cases), "split": split})
+    return rows, sources
+
+
+def inspect_overlap(cases, prior_datasets=()):
     earlier = earlier_questions()
+    frozen_count = len(earlier)
+    prior, prior_sources = prior_questions(prior_datasets)
+    earlier.extend(prior)
     keys = {}
     for row in earlier:
         keys.setdefault(normalization(row["question"]), []).append(row["id"])
@@ -134,7 +162,10 @@ def inspect_overlap(cases):
     global_nearest["similarity"] = round(global_nearest["similarity"], 8)
     return nearest, {
         "normalization": "Unicode NFC + casefold; strip Unicode punctuation and all whitespace",
-        "frozenQuestionCount": len(earlier),
+        "frozenQuestionCount": frozen_count,
+        "priorQuestionCount": len(prior),
+        "totalPreviousQuestionCount": len(earlier),
+        "priorDatasets": prior_sources,
         "frozenSplits": ["questions.json", "out_of_scope.json", "evaluation.json",
                          "conversation_check.json", "pilot_check.json"],
         "exactOverlapCount": 0,
@@ -276,7 +307,7 @@ def grouped_summary(rows, version, key):
     return {name: summarize(group, version) for name, group in sorted(groups.items())}
 
 
-def evaluate(dataset_path, freeze_path):
+def evaluate(dataset_path, freeze_path, prior_datasets=()):
     freeze_bytes = freeze_path.read_bytes()
     freeze_hash = sha256(freeze_bytes).hexdigest()
     freeze = json.loads(freeze_bytes)
@@ -287,7 +318,7 @@ def evaluate(dataset_path, freeze_path):
     require(models["baseline"]["router"]["topics"] == models["candidate"]["router"]["topics"],
             "Baseline and candidate topic schemas differ")
     cases = read_cases(dataset_path, models["baseline"]["router"]["topics"])
-    nearest, overlap = inspect_overlap(cases)
+    nearest, overlap = inspect_overlap(cases, prior_datasets)
     routers = {
         "baseline": load_router("recognition_frozen_baseline_router", BASELINE / "apps/recognition_framework_ai/router.py"),
         "candidate": load_router("recognition_frozen_candidate_router", HERE / "router.py"),
@@ -308,6 +339,11 @@ def evaluate(dataset_path, freeze_path):
     # implementation as the frozen candidate.
     validate_freeze(freeze, dataset_path)
     require(digest(freeze_path) == freeze_hash, "Source freeze changed during evaluation")
+    for source in overlap["priorDatasets"]:
+        path = Path(source["path"])
+        if not path.is_absolute():
+            path = ROOT / path
+        require(digest(path) == source["sha256"], f"Prior dataset changed during evaluation: {source['path']}")
     summary = {
         version: {
             "overall": summarize(rows, version),
@@ -376,13 +412,15 @@ def main():
     parser.add_argument("--dataset", required=True, type=Path)
     parser.add_argument("--freeze", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--prior-dataset", action="append", default=[], type=Path,
+                        help="Previously consumed evaluation dataset to include in the overlap audit; repeatable")
     options = parser.parse_args()
     if options.output.exists():
         parser.error("Output already exists; evaluation reports are immutable and are never overwritten")
     if not options.output.parent.is_dir():
         parser.error("Output parent directory must already exist")
     try:
-        report = evaluate(options.dataset.resolve(), options.freeze.resolve())
+        report = evaluate(options.dataset.resolve(), options.freeze.resolve(), options.prior_dataset)
         write_once(options.output.resolve(), report)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.exit(2, f"Evaluation failed: {error}\n")

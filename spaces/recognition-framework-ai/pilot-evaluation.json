@@ -631,7 +631,8 @@
         "topic": "algebra",
         "rules": [
           "morphic-algebra",
-          "algebra-composition"
+          "algebra-composition",
+          "morphic-composition"
         ]
       }
     },
@@ -649,7 +650,8 @@
         "topic": "algebra",
         "rules": [
           "morphic-algebra",
-          "algebra-composition"
+          "algebra-composition",
+          "morphic-composition"
         ]
       }
     },
@@ -668,7 +670,8 @@
         "rules": [
           "morphic-algebra",
           "algebra-composition",
-          "algebra-status"
+          "algebra-status",
+          "morphic-composition"
         ]
       }
     },
