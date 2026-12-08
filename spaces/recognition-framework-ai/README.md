@@ -70,7 +70,7 @@ console.log(lab.ask("इसका उल्टा?").value.pairs); // [["i", "ū
 
 ## Training and pilot evidence
 
-Candidate 1 (`0.2.1-dev`) was frozen before its independent 122-question first run. SDK supported routing improved from 48/66 to 57/66 and unsupported declines from 27/44 to 33/44, but ambiguity declines fell from 6/12 to 2/12. Its complete report and failures remain immutable in `evaluations/2026-12-08`. Those 122 prompts are now explicitly development data for this distinct second candidate; they are never counted as unseen evidence for it. A new independently sealed 134-question set will measure candidate 2, with overlap checks against all 571 earlier prompts.
+Candidate 1 (`0.2.1-dev`) was frozen before its independent 122-question first run. SDK supported routing improved from 48/66 to 57/66 and unsupported declines from 27/44 to 33/44, but ambiguity declines fell from 6/12 to 2/12. Its complete report and failures remain immutable in `evaluations/2026-12-08`. Those 122 prompts are now explicitly development data for this distinct second candidate; they are never counted as unseen evidence for it. A fresh independently sealed 134-question set measured candidate 2 against all 571 earlier prompts for overlap. SDK supported routing rose from 52/66 to 57/66; unsupported declines stayed at 30/44 and ambiguity declines stayed at 9/24. Devanagari supported routing improved from 11/22 to 18/22, but its unsupported declines fell from 13/14 to 10/14 and ambiguity declines from 5/8 to 1/8. Its aggregate correctness stayed at 29/44. This remains a development candidate with substantial unresolved scope and ambiguity failures.
 
 The router was trained on 264 supported and 44 outside examples. The statistical fit is unchanged. The published pilot informed this candidate's failure analysis and is now a development regression, not unseen evidence.
 
@@ -80,9 +80,11 @@ The router was trained on 264 supported and 44 outside examples. The statistical
 | Conversation | 22/22 | 22/22 | 8/8 | 8/8 |
 | Pilot | 38/44 | 44/44 | 20/22 | 22/22 |
 
-The independently authored new evaluation is sealed before candidate scoring; its questions, frozen candidate hashes and complete first-run results are recorded separately under `apps/recognition_framework_ai/evaluations/`. Neither training nor the build reads that evaluation. These are synthetic project evaluations; customer testing remains separate. [Frozen pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Portable model](model.json)
+Both independently authored evaluation sets were sealed before their respective candidate scoring. Questions, frozen candidate hashes and complete first-run results are recorded separately under `apps/recognition_framework_ai/evaluations/`. There were zero exact overlaps in round 2, but one close sandhi paraphrase had character-trigram similarity 0.6308; it remains included. SDK scoring measures topic/status acceptance, including missing-input prompts, rather than full answer correctness. Neither training nor the build reads that evaluation. These are synthetic project evaluations; customer testing remains separate. [Frozen pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Portable model](model.json)
 
 The question classifier uses word and character-trigram features and ridge regression. The circuit layer uses the native calculator's existing four-qubit sandhi and curvature checkpoints. The 7-qubit join and exact algebraic checks retain their original limits. The quantum results are ideal CPU simulations.
+
+[Full development report, both blind runs, all regressions and reproduction steps](../../apps/recognition_framework_ai/DEVELOPMENT_REPORT_2026-12-08.md).
 
 ## Reproduce
 

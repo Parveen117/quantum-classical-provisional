@@ -1,0 +1,32 @@
+{
+  "schema": "recognition-ai-pre-freeze-verification-v1",
+  "candidateVersion": "0.2.1-dev.2",
+  "candidateCommit": "280e6715fdb00fc1156fadfa3f288e41eb577244",
+  "observedBeforeFreeze": true,
+  "command": "python3.12 -m pytest -q tests/test_recognition_framework_ai.py tests/test_recognition_ai_candidate.py",
+  "exitCode": 0,
+  "testsPassed": 11,
+  "durationSeconds": 14.62,
+  "warning": "Installed AnyIO pytest plugin imports deprecated pytest CallSpec2 alias; source checks passed.",
+  "coverage": {
+    "frozenBaselineArtifacts": 14,
+    "originalRouterFieldsUnchanged": true,
+    "pythonJavaScriptParityCases": 174,
+    "isolatedPythonExport": true,
+    "legacySdkCompatibility": true,
+    "evidenceFaultAndExecutionControls": 45,
+    "sha256Vectors": 8,
+    "sandhiOrderedPairs": 16,
+    "curvatureInputs": 196,
+    "cycleChecks": 207
+  },
+  "hostedVerification": {
+    "commit": "f15fb3f9a62ce3aba19312fa81ce1680274c0186",
+    "runId": 48063270199,
+    "conclusion": "success",
+    "url": "https://github.com/Parveen117/quantum-classical-provisional/actions/runs/48063270199",
+    "python": "3.12",
+    "node": "22"
+  },
+  "independentEvaluation": "See immutable first-run.json; synthetic topic/status metrics do not establish complete task correctness."
+}
