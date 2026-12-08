@@ -50,5 +50,14 @@
     "Loaded the new operand module in the browser VM test harness; retained the legacy learned method assertion.",
     "Corrected the rejection test to distinguish an attempted execute action from an ADMIT execute decision."
   ],
-  "independentEvaluation": "These are visible development/compatibility checks. Fresh round3 first-run reports are scored separately only after candidate freeze."
+  "independentEvaluation": "These are visible development/compatibility checks. Fresh round3 first-run reports are scored separately only after candidate freeze.",
+  "candidateCommit": "74d6894399cdd565959cde5354f3b5751e3cccf8",
+  "hostedRecognitionVerification": {
+    "commit": "99a9b5454b54860904e11ad33f78b13bf6dc1a56",
+    "runId": 48102127768,
+    "conclusion": "success",
+    "url": "https://github.com/Parveen117/quantum-classical-provisional/actions/runs/48102127768",
+    "python": "3.12",
+    "node": "22"
+  }
 }

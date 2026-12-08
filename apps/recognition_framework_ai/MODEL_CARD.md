@@ -72,6 +72,27 @@ Each new bilingual evaluation was independently authored without viewing candida
 
 Round 3 predeclares a fresh 168-question language evaluation and a separate 42-case natural-language execution evaluation. The latter checks exact independently authored values for 21 supported computations and the exact response contract for 21 invalid or unsupported controls. Both compare the original 0.2.0 release, the archived candidate 2, and candidate 3. The [predeclared plan](evaluations/2026-12-08-round3/evaluation-plan.json) records dataset hashes, subgroup criteria, scoring and the rule against changing the frozen candidate after exposure. A computation on a supported language question can satisfy topic/status scoring, but its value is unscored there; only the execution benchmark evaluates the declared calculation values.
 
+
+### Candidate 3 first-run results
+
+| Measure | Frozen 0.2.0 | Frozen candidate 2 | Candidate 3 |
+| --- | ---: | ---: | ---: |
+| Language supported topic/status | 52/66 | 57/66 | 59/66 |
+| Unsupported questions declined | 40/66 | 37/66 | 42/66 |
+| Ambiguity declined | 13/36 | 20/36 | 25/36 |
+| Language overall | 105/168 | 114/168 | 126/168 |
+| Exact natural-language calculations | 0/21 | 0/21 | 18/21 |
+| Exact invalid/unsupported execution responses | 6/21 | 8/21 | 15/21 |
+| Execution overall | 6/42 | 8/42 | 33/42 |
+
+The candidate emits no incorrect computed value, no computation on a negative control and no runtime error in these runs. All 21 execution controls remain noncomputing; six fail their exact expected topic/status. Two of those six demand `invalid_input` for missing operands, while the established SDK returns `needs_input`; scores and labels remain unchanged.
+
+Subgroup tradeoffs remain material. Devanagari supported recognition rises 12/22 → 19/22 → 21/22, but its unsupported declines are 20/22 → 14/22 → 15/22. English supported recognition falls 20/22 → 18/22 → 17/22. Forward sandhi is 2/6 → 4/6 → 5/6; reverse is 5/6 → 5/6 → 4/6. The candidate misses the predeclared language aggregate, some subgroup and exact-negative-response targets, so it remains a development candidate.
+
+The language audit has zero exact overlap against 913 historical/current development entries (maximum trigram Jaccard 0.3661); execution has zero exact overlap against 1,081 entries (maximum 0.5385). No frozen inference code or evaluator changed after exposure. The execution invocation initially stopped before scoring because author metadata used `rationale` and the evaluator expected `reason`. A documented metadata-only adapter added the alias while preserving every original field and oracle, then the first actual scoring pass ran once. Original data, the failed attempt, linked hashes and every failure remain available.
+
+[Full candidate 3 report, protocol deviation and failures](DEVELOPMENT_REPORT_2026-12-08_ROUND3.md) · [First-run language report](evaluations/2026-12-08-round3/first-run.json) · [First scored execution report](evaluations/2026-12-08-round3/execution-first-run.json).
+
 A source suggestion can still be irrelevant. For a customer pilot, measure completion of actual tasks and track wrongly suggested topics alongside unnecessary refusals. Customer accuracy and hardware speedup are not established by these finite software tests. [Pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Earlier fixed](evaluation.json) · [Earlier conversational](conversation-evaluation.json)
 
 The Sanskrit edition has 3,983 searchable records. The executable sandhi domain is two rules across 16 vowel pairs. The finite curvature predictor accepts 196 nonzero integer pairs. The closed-loop operator verifies the finite potential-difference identity on directed cycles. Scope and sources accompany the results. [Edition and attribution](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/research/panini_grammar/SOURCES.md) · [Project notice](https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/PATENT_NOTICE.md)

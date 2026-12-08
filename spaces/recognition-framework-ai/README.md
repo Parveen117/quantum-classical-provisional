@@ -86,9 +86,30 @@ The router was trained on 264 supported and 44 outside examples. The statistical
 | Conversation | 22/22 | 22/22 | 8/8 | 8/8 |
 | Pilot | 38/44 | 44/44 | 20/22 | 22/22 |
 
-Both independently authored evaluation sets were sealed before their respective candidate scoring. Questions, frozen candidate hashes and complete first-run results are recorded separately under `apps/recognition_framework_ai/evaluations/`. There were zero exact overlaps in round 2, but one close sandhi paraphrase had character-trigram similarity 0.6308; it remains included. SDK scoring measures topic/status acceptance, including missing-input prompts, rather than full answer correctness. Neither training nor the build reads that evaluation. These are synthetic project evaluations; customer testing remains separate. [Frozen pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Portable model](model.json)
+The first two independently authored evaluation sets were sealed before their respective candidate scoring. Questions, frozen candidate hashes and complete first-run results are recorded separately under `apps/recognition_framework_ai/evaluations/`. There were zero exact overlaps in round 2, but one close sandhi paraphrase had character-trigram similarity 0.6308; it remains included. SDK scoring measures topic/status acceptance, including missing-input prompts, rather than full answer correctness. Neither training nor the build reads that evaluation. These are synthetic project evaluations; customer testing remains separate. [Frozen pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Portable model](model.json)
 
 Round 3 uses a newly sealed 168-question language evaluation and a separate 42-case actual-execution evaluation, balanced across English, Roman Hindi and Devanagari. The latter scores exact finite outputs and invalid/unsupported response contracts. Both compare this candidate with the frozen release and archived candidate 2. All 705 earlier prompts are development/overlap data for this round. The [predeclared evaluation plan](../../apps/recognition_framework_ai/evaluations/2026-12-08-round3/evaluation-plan.json) distinguishes topic/status acceptance from correct executed values and records subgroup targets before either set is opened.
+
+
+### Candidate 3 first-run results
+
+| Measure | Frozen 0.2.0 | Frozen candidate 2 | Candidate 3 |
+| --- | ---: | ---: | ---: |
+| Language supported topic/status | 52/66 | 57/66 | 59/66 |
+| Unsupported questions declined | 40/66 | 37/66 | 42/66 |
+| Ambiguity declined | 13/36 | 20/36 | 25/36 |
+| Language overall | 105/168 | 114/168 | 126/168 |
+| Exact natural-language calculations | 0/21 | 0/21 | 18/21 |
+| Exact invalid/unsupported execution responses | 6/21 | 8/21 | 15/21 |
+| Execution overall | 6/42 | 8/42 | 33/42 |
+
+The candidate emits no incorrect computed value, no computation on a negative control and no runtime error in these runs. All 21 execution controls remain noncomputing; six fail their exact expected topic/status. Two of those six demand `invalid_input` for missing operands, while the established SDK returns `needs_input`; scores and labels remain unchanged.
+
+Subgroup tradeoffs remain material. Devanagari supported recognition rises 12/22 → 19/22 → 21/22, but its unsupported declines are 20/22 → 14/22 → 15/22. English supported recognition falls 20/22 → 18/22 → 17/22. Forward sandhi is 2/6 → 4/6 → 5/6; reverse is 5/6 → 5/6 → 4/6. The candidate misses the predeclared language aggregate, some subgroup and exact-negative-response targets, so it remains a development candidate.
+
+The language audit has zero exact overlap against 913 historical/current development entries (maximum trigram Jaccard 0.3661); execution has zero exact overlap against 1,081 entries (maximum 0.5385). No frozen inference code or evaluator changed after exposure. The execution invocation initially stopped before scoring because author metadata used `rationale` and the evaluator expected `reason`. A documented metadata-only adapter added the alias while preserving every original field and oracle, then the first actual scoring pass ran once. Original data, the failed attempt, linked hashes and every failure remain available.
+
+[Full candidate 3 report, protocol deviation and failures](../../apps/recognition_framework_ai/DEVELOPMENT_REPORT_2026-12-08_ROUND3.md) · [First-run language report](../../apps/recognition_framework_ai/evaluations/2026-12-08-round3/first-run.json) · [First scored execution report](../../apps/recognition_framework_ai/evaluations/2026-12-08-round3/execution-first-run.json).
 
 The question classifier uses word and character-trigram features and ridge regression. The circuit layer uses the native calculator's existing four-qubit sandhi and curvature checkpoints. The 7-qubit join and exact algebraic checks retain their original limits. The quantum results are ideal CPU simulations.
 

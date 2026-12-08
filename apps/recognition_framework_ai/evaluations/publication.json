@@ -22,6 +22,16 @@
       "remoteParent": "0b3b1203df91c5919e6a2204427ed3e3aa691b9b",
       "blobHashesVerified": 22,
       "remoteTreeEqualityVerified": true
+    },
+    {
+      "candidate": "0.2.1-dev.3",
+      "localCommit": "74d6894399cdd565959cde5354f3b5751e3cccf8",
+      "remoteCommit": "99a9b5454b54860904e11ad33f78b13bf6dc1a56",
+      "tree": "5e047009baa158a6faec39f7c6a007be448f7173",
+      "remoteParent": "56d1147c451f96c423e450de28225a807c6688ea",
+      "blobHashesVerified": 33,
+      "existingComparisonBlobsReused": 3,
+      "remoteTreeEqualityVerified": true
     }
   ]
 }

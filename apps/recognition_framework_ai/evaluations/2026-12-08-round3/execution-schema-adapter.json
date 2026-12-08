@@ -1,0 +1,16 @@
+{
+  "schema": "recognition-ai-metadata-only-schema-adapter-v1",
+  "originalFile": "execution-holdout.json",
+  "originalSHA256": "4a4cf444a71283baab8b987802225bf0267085a0cbeba1195759155d6134f182",
+  "derivedFile": "execution-normalized.json",
+  "derivedSHA256": "c405ed0289e1ed2fd9976e274cfcf8d560c4d844efc7abf30a5c3dc7b0f2e726",
+  "adapterFile": "adapt_execution_metadata.py",
+  "adapterSHA256": "cbbc3059a8414b5ef2d5dbff000c5f73c3de4b8ab1e577913fa36c4f03a2a5d4",
+  "cases": 42,
+  "operation": "Retain every original field and case order; add reason equal to the original rationale.",
+  "originalAndRestoredCanonicalSHA256": "e34542ed7c64bcf375726f1b2438755a1299eff042b0ffd0018756fbf9204dcc",
+  "allOriginalFieldsAndCaseOrderPreserved": true,
+  "questionsLanguagesCategoriesAndExpectedOraclesUnchanged": true,
+  "inferenceAndScoringChanges": false,
+  "protocolDeviation": "One original invocation stopped before scoring because the sealed author used rationale. The first scored run uses this metadata-compatible derivative and a linked freeze. The original sealed file, original source freeze, evaluator and scoring rules remain unchanged."
+}
