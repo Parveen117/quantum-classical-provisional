@@ -29,7 +29,7 @@ def read_json(path):
 
 
 def consumed_round_one():
-    """Candidate 2 may use this exposed set only as development regression data."""
+    """Later candidates may use this exposed set only as development data."""
     path = APP / "evaluations/2026-12-08/holdout.json"
     assert sha256(path.read_bytes()).hexdigest() == "f48b404e540103a22560242226ba30149a8b70429b5240f77a5719140f408889"
     return [(row["question"], row["expected"]) for row in read_json(path)["cases"]]
@@ -85,10 +85,23 @@ def test_frozen_release_artifacts_match_their_recorded_bytes():
     assert (pilot["outsideAbstained"], pilot["outside"]) == (20, 22)
 
 
+def test_previous_candidate_archive_retains_exact_inference_bytes():
+    folder = ROOT / "baselines/recognition-framework-ai/0.2.1-dev.2"
+    manifest = read_json(folder / "manifest.json")
+    assert manifest["version"] == "0.2.1-dev.2"
+    assert manifest["commit"] == "f15fb3f9a62ce3aba19312fa81ce1680274c0186"
+    assert len(manifest["files"]) == 3
+    for relative, record in manifest["files"].items():
+        payload = (folder / relative).read_bytes()
+        assert len(payload) == record["bytes"]
+        assert sha256(payload).hexdigest() == record["sha256"]
+        assert sha1(b"blob " + str(len(payload)).encode() + b"\0" + payload).hexdigest() == record["gitBlob"]
+
+
 def test_candidate_preserves_the_complete_statistical_fit_and_training_inputs():
     baseline = read_json(BASELINE / "spaces/recognition-framework-ai/model.json")
     candidate = read_json(SPACE / "model.json")
-    assert candidate["version"] == "0.2.1-dev.2"
+    assert candidate["version"] == "0.2.1-dev.3"
     assert "intentPolicy" in candidate["router"]
     for field, value in baseline["router"].items():
         assert candidate["router"][field] == value, field
@@ -177,7 +190,7 @@ sys.path.insert(0, str(folder))
 import router
 assert Path(router.__file__).resolve() == folder / 'router.py'
 model = json.loads((folder / 'model.json').read_text(encoding='utf-8'))
-assert model['version'] == '0.2.1-dev.2'
+assert model['version'] == '0.2.1-dev.3'
 cases = json.loads(sys.argv[2])
 for text, expected in cases:
     assert router.predict(model['router'], text)['topic'] == expected, text
@@ -201,3 +214,18 @@ def test_legacy_sdk_contract_and_computed_values():
 @pytest.mark.skipif(not shutil.which("node"), reason="Node.js required for evidence fault injection")
 def test_evidence_gate_corruption_controls():
     subprocess.run(["node", "tests/framework_ai_evidence.cjs"], cwd=ROOT, check=True)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js required for natural operand execution")
+def test_natural_operands_and_exact_sdk_values():
+    subprocess.run(["node", "tests/framework_ai_operands.cjs", "--sdk"], cwd=ROOT, check=True)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js required for request boundary controls")
+def test_request_scope_and_corrupted_operand_extraction():
+    subprocess.run(["node", "tests/framework_ai_request_gates.cjs"], cwd=ROOT, check=True)
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="Node.js required for finite scope controls")
+def test_quantum_emk_and_source_goal_scope():
+    subprocess.run(["node", "tests/framework_ai_scope_v3.cjs"], cwd=ROOT, check=True)

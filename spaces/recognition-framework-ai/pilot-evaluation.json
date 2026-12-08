@@ -14,7 +14,7 @@
       "candidateTopic": "join",
       "knownFraction": 0.625,
       "decisionMethod": "learned",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -31,7 +31,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.75,
       "decisionMethod": "intent",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -48,7 +48,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.777778,
       "decisionMethod": "intent",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -65,7 +65,7 @@
       "candidateTopic": "join",
       "knownFraction": 0.25,
       "decisionMethod": "intent",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -82,7 +82,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.833333,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -99,7 +99,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.555556,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -116,7 +116,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.8,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -133,7 +133,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.428571,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -443,7 +443,8 @@
       "intent": {
         "topic": "emk",
         "rules": [
-          "mirror-order"
+          "mirror-order",
+          "emk-named"
         ]
       }
     },
@@ -511,7 +512,8 @@
       "intent": {
         "topic": "duality",
         "rules": [
-          "cycle-potential"
+          "cycle-potential",
+          "finite-cycle-difference"
         ]
       }
     },
@@ -528,7 +530,8 @@
       "intent": {
         "topic": "duality",
         "rules": [
-          "cycle-potential"
+          "cycle-potential",
+          "finite-cycle-difference"
         ]
       }
     },
@@ -848,7 +851,8 @@
       "intent": {
         "topic": null,
         "rules": [
-          "externalService"
+          "externalService",
+          "unsupportedGraph"
         ]
       }
     },
@@ -916,6 +920,7 @@
       "intent": {
         "topic": null,
         "rules": [
+          "finance",
           "unprovidedHardware"
         ]
       }

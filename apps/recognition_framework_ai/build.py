@@ -17,7 +17,7 @@ from native_relational_qc.learning_tasks import curvature_case
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "spaces/recognition-framework-ai"
-RELEASE = "0.2.1-dev.2"
+RELEASE = "0.2.1-dev.3"
 BASELINE = ROOT / "baselines/recognition-framework-ai/0.2.0"
 SOURCES = {
     "qc": "https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/",
@@ -143,6 +143,7 @@ def build():
         "CORPUS": catalogue,
         "QUANTUM": (sandhi_space.HERE / "engine.js").read_text(encoding="utf-8"),
         "ROUTING": (HERE / "routing.js").read_text(encoding="utf-8"),
+        "OPERANDS": (HERE / "operands.js").read_text(encoding="utf-8"),
         "ASSISTANT": (HERE / "assistant.js").read_text(encoding="utf-8"),
         "INTERFACE": (HERE / "ui.js").read_text(encoding="utf-8"),
         "STYLE": (HERE / "style.css").read_text(encoding="utf-8"),
@@ -160,7 +161,7 @@ def build():
         f"export const version = {pack(RELEASE)};",
         "const assistant = (() => {",
         "  const module = undefined; // Isolate the embedded gate engine's CommonJS adapter.",
-        assets["QUANTUM"], assets["ROUTING"], assets["ASSISTANT"],
+        assets["QUANTUM"], assets["ROUTING"], assets["OPERANDS"], assets["ASSISTANT"],
         f'  const model = {assets["MODEL"]};',
         f'  const evidence = {pack({"cards": cards, "operators": operators, "contracts": contracts})};',
         f'  const rows = PaniniLab.readCatalogue({pack(assets["CORPUS"])});',

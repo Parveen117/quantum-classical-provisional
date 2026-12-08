@@ -28,9 +28,11 @@ REQUIRED_FROZEN_FILES = {
     "apps/recognition_framework_ai/router.py",
     "apps/recognition_framework_ai/routing.js",
     "apps/recognition_framework_ai/assistant.js",
+    "apps/recognition_framework_ai/operands.js",
     "apps/recognition_framework_ai/intent_policy.json",
     "apps/recognition_framework_ai/capabilities.json",
     "apps/recognition_framework_ai/build.py",
+    "apps/recognition_framework_ai/evaluate_candidate.py",
     "spaces/recognition-framework-ai/model.json",
     "spaces/recognition-framework-ai/recognition.mjs",
     "spaces/recognition-framework-ai/index.html",
@@ -51,13 +53,14 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def validate_freeze(freeze, dataset_path):
+def validate_freeze(freeze, dataset_path, dataset_hash_field="holdoutSHA256", extra_required=()):
     require(freeze.get("baselineCommit") == BASELINE_COMMIT, "Wrong baseline release commit")
-    require(digest(dataset_path) == freeze.get("holdoutSHA256"), "Dataset bytes differ from the sealed hash")
+    require(digest(dataset_path) == freeze.get(dataset_hash_field), "Dataset bytes differ from the sealed hash")
     files = freeze.get("files")
     require(isinstance(files, dict), "Freeze files must map repository-relative paths to SHA256 strings")
-    require(REQUIRED_FROZEN_FILES.issubset(files),
-            "Freeze omits required inference artifacts: " + ", ".join(sorted(REQUIRED_FROZEN_FILES - files.keys())))
+    required = REQUIRED_FROZEN_FILES | set(extra_required)
+    require(required.issubset(files),
+            "Freeze omits required inference artifacts: " + ", ".join(sorted(required - files.keys())))
     for relative, expected_hash in files.items():
         require(isinstance(relative, str) and not Path(relative).is_absolute(), "Freeze path must be relative")
         target = (ROOT / relative).resolve()
@@ -78,6 +81,45 @@ def validate_freeze(freeze, dataset_path):
         require(sha1(blob).hexdigest() == record["gitBlob"], f"Baseline Git blob changed: {relative}")
     require(digest(BASELINE / "spaces/recognition-framework-ai/model.json") == BASELINE_MODEL_SHA256,
             "Baseline model does not match the pinned release model")
+
+
+def validate_comparison(path, freeze):
+    """Bind an optional previous-candidate archive through its frozen manifest."""
+    if path is None:
+        return None
+    path = Path(path).resolve()
+    require(path.is_relative_to(ROOT), "Comparison archive must be within the repository")
+    manifest_path = path / "manifest.json"
+    relative = str(manifest_path.relative_to(ROOT))
+    expected = freeze["files"].get(relative)
+    require(expected is not None and digest(manifest_path) == expected,
+            "Comparison manifest must be included in the candidate freeze")
+    manifest = read_json(manifest_path)
+    require(isinstance(manifest.get("version"), str), "Comparison manifest lacks a version")
+    require(isinstance(manifest.get("commit"), str) and re.fullmatch(r"[0-9a-f]{40}", manifest["commit"]),
+            "Comparison manifest lacks an immutable commit")
+    required = {"apps/recognition_framework_ai/router.py", "spaces/recognition-framework-ai/model.json",
+                "spaces/recognition-framework-ai/recognition.mjs"}
+    require(isinstance(manifest.get("files"), dict) and required.issubset(manifest["files"]),
+            "Comparison archive omits the router, model or SDK")
+    for relative_file, record in manifest["files"].items():
+        require(isinstance(relative_file, str) and not Path(relative_file).is_absolute(),
+                "Comparison artifact path must be relative")
+        require(isinstance(record, dict), f"Malformed comparison artifact record: {relative_file}")
+        target = (path / relative_file).resolve()
+        require(target.is_relative_to(path), f"Comparison artifact escapes its archive: {relative_file}")
+        data = target.read_bytes()
+        require(len(data) == record.get("bytes") and sha256(data).hexdigest() == record.get("sha256"),
+                f"Comparison artifact bytes changed: {relative_file}")
+        blob = b"blob " + str(len(data)).encode("ascii") + b"\0" + data
+        require(sha1(blob).hexdigest() == record.get("gitBlob"),
+                f"Comparison Git blob differs: {relative_file}")
+    model_path = path / "spaces/recognition-framework-ai/model.json"
+    require(read_json(model_path).get("version") == manifest["version"], "Comparison model version differs")
+    return {"path": str(path.relative_to(ROOT)), "version": manifest["version"], "commit": manifest["commit"],
+            "manifestSHA256": digest(manifest_path), "modelSHA256": digest(model_path),
+            "routerSHA256": digest(path / "apps/recognition_framework_ai/router.py"),
+            "sdkSHA256": digest(path / "spaces/recognition-framework-ai/recognition.mjs")}
 
 
 def normalization(text):
@@ -204,19 +246,25 @@ def sdk_language(label):
     return "en" if label.casefold().startswith("en") else "hi"
 
 
-def run_sdks(cases):
+def run_sdks(cases, comparison_path=None):
     script = r"""
 const fs = require('node:fs');
 const {pathToFileURL} = require('node:url');
 (async () => {
   const queries = JSON.parse(fs.readFileSync(0, 'utf8'));
   const output = {};
-  for (const [name, modulePath] of [['baseline', process.argv[1]], ['candidate', process.argv[2]]]) {
-    const sdk = await import(pathToFileURL(modulePath));
+  const failure = (error) => ({topic: null, status: 'evaluation_error', computed: false,
+    value: null, gate: null, error: {name: error?.name || 'Error', message: String(error?.message || error)}});
+  for (const [name, modulePath] of JSON.parse(process.argv[1])) {
+    let sdk;
+    try { sdk = await import(pathToFileURL(modulePath)); }
+    catch (error) { output[name] = queries.map(() => failure(error)); continue; }
     output[name] = queries.map(({question, language}) => {
-      const result = sdk.createSession({language}).ask(question);
-      return {topic: result.topic, status: result.status, computed: result.computed,
-        value: result.value, gate: result.gate ?? null};
+      try {
+        const result = sdk.createSession({language}).ask(question);
+        return {topic: result.topic, status: result.status, computed: result.computed,
+          value: result.value, gate: result.gate ?? null};
+      } catch (error) { return failure(error); }
     });
   }
   process.stdout.write(JSON.stringify(output));
@@ -225,15 +273,17 @@ const {pathToFileURL} = require('node:url');
     # Only question text and requested output language cross the inference
     # boundary. Expected labels and evaluation rationale never reach the SDK.
     queries = [{"question": case["question"], "language": sdk_language(case["language"])} for case in cases]
+    modules = {"baseline": BASELINE / "spaces/recognition-framework-ai/recognition.mjs"}
+    if comparison_path is not None:
+        modules["comparison"] = Path(comparison_path).resolve() / "spaces/recognition-framework-ai/recognition.mjs"
+    modules["candidate"] = SPACE / "recognition.mjs"
     completed = subprocess.run(
-        ["node", "-e", script,
-         str(BASELINE / "spaces/recognition-framework-ai/recognition.mjs"),
-         str(SPACE / "recognition.mjs")],
+        ["node", "-e", script, json.dumps([[key, str(path)] for key, path in modules.items()])],
         input=json.dumps(queries, ensure_ascii=False), text=True,
         capture_output=True, check=True, cwd=ROOT, timeout=60,
     )
     result = json.loads(completed.stdout)
-    for version in ("baseline", "candidate"):
+    for version in modules:
         require(len(result[version]) == len(cases), f"SDK row count mismatch: {version}")
         for case, row in zip(cases, result[version], strict=True):
             require(isinstance(row.get("computed"), bool), f"Invalid SDK computed field: {case['id']}")
@@ -270,7 +320,7 @@ def sdk_success(row, version):
             and result["value"] is None and result["computed"] is False)
 
 
-def summarize(rows, version):
+def summarize(rows, version, allow_supported_execution=False):
     supported = [row for row in rows if row["expected"] is not None]
     outside = [row for row in rows if row["expected"] is None and not is_ambiguous(row)]
     ambiguous = [row for row in rows if is_ambiguous(row)]
@@ -296,25 +346,38 @@ def summarize(rows, version):
             summary[name]["supportedStatusFailures"] = sum(
                 topic(row) == row["expected"] and not success(row, version) for row in supported)
             summary[name]["unexpectedComputations"] = sum(
-                row[version]["sdk"]["computed"] or row[version]["sdk"]["status"] == "computed" for row in rows)
+                (row[version]["sdk"]["computed"] or row[version]["sdk"]["status"] == "computed") and
+                (not allow_supported_execution or row["expected"] is None) for row in rows)
+            summary[name]["supportedRequestComputations"] = sum(
+                row["expected"] is not None and
+                (row[version]["sdk"]["computed"] or row[version]["sdk"]["status"] == "computed") for row in rows)
+            summary[name]["runtimeErrors"] = sum(row[version]["sdk"]["status"] == "evaluation_error" for row in rows)
     return summary
 
 
-def grouped_summary(rows, version, key):
+def grouped_summary(rows, version, key, allow_supported_execution=False):
     groups = {}
     for row in rows:
         groups.setdefault(key(row), []).append(row)
-    return {name: summarize(group, version) for name, group in sorted(groups.items())}
+    return {name: summarize(group, version, allow_supported_execution) for name, group in sorted(groups.items())}
 
 
-def evaluate(dataset_path, freeze_path, prior_datasets=()):
+def evaluate(dataset_path, freeze_path, prior_datasets=(), comparison_path=None, allow_supported_execution=False):
     freeze_bytes = freeze_path.read_bytes()
     freeze_hash = sha256(freeze_bytes).hexdigest()
     freeze = json.loads(freeze_bytes)
+    declared_execution_policy = freeze.get("allowSupportedExecution", False)
+    require(isinstance(declared_execution_policy, bool) and
+            declared_execution_policy == allow_supported_execution,
+            "Supported-execution policy differs from the predeclared freeze")
     validate_freeze(freeze, dataset_path)
+    comparison = validate_comparison(comparison_path, freeze)
     baseline_model_path = BASELINE / "spaces/recognition-framework-ai/model.json"
     candidate_model_path = SPACE / "model.json"
     models = {"baseline": read_json(baseline_model_path), "candidate": read_json(candidate_model_path)}
+    if comparison_path is not None:
+        comparison_path = Path(comparison_path).resolve()
+        models["comparison"] = read_json(comparison_path / "spaces/recognition-framework-ai/model.json")
     require(models["baseline"]["router"]["topics"] == models["candidate"]["router"]["topics"],
             "Baseline and candidate topic schemas differ")
     cases = read_cases(dataset_path, models["baseline"]["router"]["topics"])
@@ -323,11 +386,16 @@ def evaluate(dataset_path, freeze_path, prior_datasets=()):
         "baseline": load_router("recognition_frozen_baseline_router", BASELINE / "apps/recognition_framework_ai/router.py"),
         "candidate": load_router("recognition_frozen_candidate_router", HERE / "router.py"),
     }
-    sdk_results = run_sdks(cases)
+    if comparison_path is not None:
+        require(models["comparison"]["router"]["topics"] == models["baseline"]["router"]["topics"],
+                "Comparison topic schema differs")
+        routers["comparison"] = load_router("recognition_frozen_comparison_router",
+                                             comparison_path / "apps/recognition_framework_ai/router.py")
+    sdk_results = run_sdks(cases, comparison_path)
     rows = []
     for index, case in enumerate(cases):
         row = {**case, "sdkLanguage": sdk_language(case["language"]), "overlap": nearest[case["id"]]}
-        for version in ("baseline", "candidate"):
+        for version in models:
             row[version] = {
                 "route": routers[version].predict(models[version]["router"], case["question"]),
                 "sdk": sdk_results[version][index],
@@ -338,6 +406,7 @@ def evaluate(dataset_path, freeze_path, prior_datasets=()):
     # Revalidate after execution: a concurrent edit must not pass off a mixed
     # implementation as the frozen candidate.
     validate_freeze(freeze, dataset_path)
+    require(validate_comparison(comparison_path, freeze) == comparison, "Comparison archive changed during evaluation")
     require(digest(freeze_path) == freeze_hash, "Source freeze changed during evaluation")
     for source in overlap["priorDatasets"]:
         path = Path(source["path"])
@@ -346,17 +415,22 @@ def evaluate(dataset_path, freeze_path, prior_datasets=()):
         require(digest(path) == source["sha256"], f"Prior dataset changed during evaluation: {source['path']}")
     summary = {
         version: {
-            "overall": summarize(rows, version),
-            "byLanguage": grouped_summary(rows, version, lambda row: row["language"]),
+            "overall": summarize(rows, version, allow_supported_execution),
+            "byLanguage": grouped_summary(rows, version, lambda row: row["language"], allow_supported_execution),
             "byExpectedTopic": grouped_summary(rows, version, lambda row: row["expected"] or
-                                               ("ambiguous" if is_ambiguous(row) else "unsupported")),
-            "byCategory": grouped_summary(rows, version, lambda row: row["category"]),
+                                               ("ambiguous" if is_ambiguous(row) else "unsupported"), allow_supported_execution),
+            "byCategory": grouped_summary(rows, version, lambda row: row["category"], allow_supported_execution),
         }
-        for version in ("baseline", "candidate")
+        for version in models
     }
-    unexpected = {version: [row["id"] for row in rows
-                           if row[version]["sdk"]["computed"] or row[version]["sdk"]["status"] == "computed"]
-                  for version in ("baseline", "candidate")}
+    all_computations = {version: [row["id"] for row in rows
+                                 if row[version]["sdk"]["computed"] or row[version]["sdk"]["status"] == "computed"]
+                        for version in models}
+    positive_computations = {version: [row["id"] for row in rows if row["expected"] is not None and
+                                      row["id"] in all_computations[version]] for version in models}
+    unexpected = {version: [row["id"] for row in rows if row["id"] in all_computations[version] and
+                           (not allow_supported_execution or row["expected"] is None)]
+                  for version in models}
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
                           capture_output=True, check=True).stdout.strip()
     return {
@@ -365,8 +439,16 @@ def evaluate(dataset_path, freeze_path, prior_datasets=()):
         "evidenceClass": "INDEPENDENTLY_AUTHORED_SYNTHETIC_HELDOUT",
         "claimBoundary": "Authored synthetic language cases; not external customer or real-user evidence. "
                          "Wilson intervals describe these observed proportions, not a population guarantee.",
-        "executionContract": "Fresh session for every natural-language question; no computations are expected. "
-                             "Labels and reasons are evaluation metadata and never inference evidence.",
+        "executionContract": (
+            "Fresh session for every question; computations on supported-label requests are permitted, "
+            "but their values are UNSCORED in this topic/status benchmark. Any computation on a null-label request "
+            "violates the safety contract. Actual execution correctness is measured separately. "
+            if allow_supported_execution else
+            "Fresh session for every natural-language question; no computations are expected. "
+        ) + "Labels and reasons are evaluation metadata and never inference evidence.",
+        "executionPolicy": {"allowSupportedExecution": allow_supported_execution,
+                            "computedValuesScored": False,
+                            "interpretation": "Topic/status acceptance does not certify operands, computed values or completed-task correctness."},
         "versions": {key: model["version"] for key, model in models.items()},
         "provenance": {
             "baselineCommit": BASELINE_COMMIT,
@@ -380,8 +462,11 @@ def evaluate(dataset_path, freeze_path, prior_datasets=()):
             "evaluatorSHA256": digest(Path(__file__).resolve()),
             "sourceFreezeSHA256": freeze_hash,
             "sourceFreeze": freeze,
+            **({"comparison": comparison} if comparison is not None else {}),
         },
         "integrity": {"frozenArtifactsVerifiedBeforeAndAfter": True,
+                      "allComputedCaseIds": all_computations,
+                      "supportedRequestComputedCaseIds": positive_computations,
                       "unexpectedComputations": unexpected,
                       "noUnexpectedComputations": not any(unexpected.values())},
         "overlapAudit": overlap,
@@ -414,19 +499,24 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--prior-dataset", action="append", default=[], type=Path,
                         help="Previously consumed evaluation dataset to include in the overlap audit; repeatable")
+    parser.add_argument("--comparison", type=Path,
+                        help="Optional previous-candidate archive whose manifest is included in the freeze")
+    parser.add_argument("--allow-supported-execution", action="store_true",
+                        help="Permit computations on supported-label requests while leaving their values unscored; null-label computation still fails")
     options = parser.parse_args()
     if options.output.exists():
         parser.error("Output already exists; evaluation reports are immutable and are never overwritten")
     if not options.output.parent.is_dir():
         parser.error("Output parent directory must already exist")
     try:
-        report = evaluate(options.dataset.resolve(), options.freeze.resolve(), options.prior_dataset)
+        report = evaluate(options.dataset.resolve(), options.freeze.resolve(), options.prior_dataset,
+                          options.comparison, options.allow_supported_execution)
         write_once(options.output.resolve(), report)
     except (ValueError, OSError, subprocess.SubprocessError) as error:
         parser.exit(2, f"Evaluation failed: {error}\n")
     print(json.dumps({"report": str(options.output.resolve()), "cases": len(report["cases"]),
-                      "baseline": report["summary"]["baseline"]["overall"],
-                      "candidate": report["summary"]["candidate"]["overall"]}, ensure_ascii=False, indent=2))
+                      **{version: summary["overall"] for version, summary in report["summary"].items()}},
+                     ensure_ascii=False, indent=2))
     if not report["integrity"]["noUnexpectedComputations"]:
         parser.exit(1, "Natural-language execution contract failed: unexpected computation; report preserved.\n")
 

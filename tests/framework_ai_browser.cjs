@@ -17,7 +17,7 @@ assert.deepEqual(
 );
 assert.deepEqual(evidence.pilot, JSON.parse(fs.readFileSync(path.join(dir, "pilot-evaluation.json"))));
 const runner = vm.createContext({});
-for (const symbol of ["PaniniLab", "RecognitionRouting", "RecognitionAI"])
+for (const symbol of ["PaniniLab", "RecognitionRouting", "RecognitionOperands", "RecognitionAI"])
   vm.runInContext(scripts.find((row) => row[2].includes("const " + symbol + " ="))[2], runner);
 const tools = vm.runInContext("({P:PaniniLab,R:RecognitionAI})", runner);
 const app = tools.R.makeAssistant(model, evidence, tools.P.readCatalogue(data("root-text")));
@@ -50,7 +50,11 @@ assert.ok(reply("sūtra 8.4.68").text.includes("अ अ"));
 assert.ok(reply("sutra 9.9.9").text.includes("No matching"));
 assert.ok(reply("sutra गुणः").text.includes("1.1.2"));
 assert.equal(reply("a pancake recipe for breakfast").topic, null);
-assert.equal(reply("morphic calculus ki derivative kya hai").method, "learned");
+const calculusSource = reply("morphic calculus ki derivative kya hai");
+assert.equal(calculusSource.method, "learned");
+assert.equal(calculusSource.topic, "calculus");
+assert.equal(calculusSource.status, "source");
+assert.equal(calculusSource.computed, false);
 const cases = evidence.operators.curvature.reference;
 assert.equal(Object.keys(cases).length, 196);
 for (const [key, v] of Object.entries(cases)) {

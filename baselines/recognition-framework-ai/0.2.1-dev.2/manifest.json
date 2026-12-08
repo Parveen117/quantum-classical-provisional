@@ -1,0 +1,25 @@
+{
+  "schema": "recognition-ai-comparison-archive-v1",
+  "version": "0.2.1-dev.2",
+  "commit": "f15fb3f9a62ce3aba19312fa81ce1680274c0186",
+  "localCommit": "280e6715fdb00fc1156fadfa3f288e41eb577244",
+  "tree": "802c1658c52130c9b5d7e85b44fc4645dec7a53c",
+  "purpose": "Exact frozen previous-candidate inference artifacts for direct comparison; full source and original evaluation remain in immutable git history.",
+  "files": {
+    "apps/recognition_framework_ai/router.py": {
+      "sha256": "7bd1ac3fcbaa464d028bbf16b2c49dd410687a8367668c50328d26e625b2cf66",
+      "gitBlob": "3efee1474076218ad3729d3e92b30935be885186",
+      "bytes": 13556
+    },
+    "spaces/recognition-framework-ai/model.json": {
+      "sha256": "5645ed444b4b31cc42c6dcc96c4c1e325072dffc606cdd61e0275617b9bc9389",
+      "gitBlob": "65d1ff1b4548e18db30a57aad2af63c561858730",
+      "bytes": 433445
+    },
+    "spaces/recognition-framework-ai/recognition.mjs": {
+      "sha256": "d9af3fc11086e5a4345c5a2f1f82e6e574ff6d30b68beba0702390967f64aa23",
+      "gitBlob": "3a4bf55fbe29fa25e283c41f0b1202057f6617f0",
+      "bytes": 792862
+    }
+  }
+}

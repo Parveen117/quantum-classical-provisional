@@ -14,7 +14,7 @@
       "candidateTopic": "join",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -31,7 +31,7 @@
       "candidateTopic": "join",
       "knownFraction": 0.75,
       "decisionMethod": "learned",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -48,7 +48,7 @@
       "candidateTopic": "join",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "surface_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "join",
         "rules": [
@@ -65,7 +65,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 0.75,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -82,7 +82,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -99,7 +99,7 @@
       "candidateTopic": "reverse",
       "knownFraction": 1.0,
       "decisionMethod": "learned",
-      "reason": "antecedents_requested",
+      "reason": "relational_scope",
       "intent": {
         "topic": "reverse",
         "rules": [
@@ -321,7 +321,8 @@
       "intent": {
         "topic": "emk",
         "rules": [
-          "mirror-order"
+          "mirror-order",
+          "emk-named"
         ]
       }
     },
@@ -355,7 +356,8 @@
       "intent": {
         "topic": "emk",
         "rules": [
-          "mirror-order"
+          "mirror-order",
+          "emk-named"
         ]
       }
     },

@@ -1,0 +1,126 @@
+{
+  "schema": "recognition-ai-exposed-development-prompts-v1",
+  "purpose": "Current visible development data for overlap audit only, never unseen scoring.",
+  "cases": [
+    {
+      "id": "root-001",
+      "question": "Combine these Sanskrit vowels into one sound."
+    },
+    {
+      "id": "root-002",
+      "question": "Combine the original vowels into one Sanskrit sound."
+    },
+    {
+      "id": "root-003",
+      "question": "Which vowels combine to yield this Sanskrit sound?"
+    },
+    {
+      "id": "root-004",
+      "question": "Do swaron ko jodkar nateeja bataiye."
+    },
+    {
+      "id": "root-005",
+      "question": "दो स्वरों को मिलाकर कौन सी ध्वनि बनेगी?"
+    },
+    {
+      "id": "root-006",
+      "question": "Given the final sound, which original vowels could have produced it?"
+    },
+    {
+      "id": "root-007",
+      "question": "Bani dhwani ke mool swar dhoondhne hain."
+    },
+    {
+      "id": "root-008",
+      "question": "इस ध्वनि का विच्छेद करके मूल स्वर बताओ।"
+    },
+    {
+      "id": "root-009",
+      "question": "Do not split the Sanskrit vowels; join them."
+    },
+    {
+      "id": "root-010",
+      "question": "Do not join the vowels; recover their source pairs."
+    },
+    {
+      "id": "root-011",
+      "question": "स्वर जोड़ो मत, मूल स्वर वापस खोजो।"
+    },
+    {
+      "id": "root-012",
+      "question": "Mool swar nahi, vowels ko jodo."
+    },
+    {
+      "id": "root-013",
+      "question": "Join and split the Sanskrit vowels."
+    },
+    {
+      "id": "root-014",
+      "question": "Recover a fused sound and join its source vowels."
+    },
+    {
+      "id": "root-015",
+      "question": "Bell state ke XX correlation ka relation samjhao."
+    },
+    {
+      "id": "root-016",
+      "question": "बेल अवस्था के मापों का संबंध बताइए।"
+    },
+    {
+      "id": "root-017",
+      "question": "A Bell pair is mentioned in my share price prediction request."
+    },
+    {
+      "id": "root-018",
+      "question": "इन बेल अवस्थाओं का शेयर बाजार भाव बताइए।"
+    },
+    {
+      "id": "root-019",
+      "question": "Use a photograph to determine response curvature."
+    },
+    {
+      "id": "root-020",
+      "question": "प्रतिक्रिया की वक्रता तस्वीर से निकालो।"
+    },
+    {
+      "id": "root-021",
+      "question": "No stock prediction; explain Bell state correlations."
+    },
+    {
+      "id": "root-022",
+      "question": "Morphic calculus mein kis ghadi se dar padhte hain?"
+    },
+    {
+      "id": "root-023",
+      "question": "मॉर्फिक कलन में दर किस पैमाने से पढ़ते हैं?"
+    },
+    {
+      "id": "root-024",
+      "question": "Cycle ke vertex potential badalne par total kyun same hai?"
+    },
+    {
+      "id": "root-025",
+      "question": "बंद चक्र में विभव बदलने पर योग?"
+    },
+    {
+      "id": "root-026",
+      "question": "unrelated zxqv nonsense"
+    },
+    {
+      "id": "root-diagnostic-001",
+      "question": "Do not explain morphic algebra; explain morphic calculus."
+    },
+    {
+      "id": "root-diagnostic-002",
+      "question": "I want Bell gate steps but give no gate steps in the answer."
+    },
+    {
+      "id": "root-diagnostic-003",
+      "question": "Show certificate for morphic algebra."
+    },
+    {
+      "id": "root-diagnostic-004",
+      "question": "Explain certification status of morphic algebra."
+    }
+  ]
+}

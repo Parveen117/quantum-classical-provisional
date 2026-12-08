@@ -19,7 +19,7 @@ for (const contract of Object.values(contracts.topics)) {
 }
 if (originalEvidence.contracts) assert.deepEqual(originalEvidence.contracts, contracts);
 const context = vm.createContext({});
-for (const file of ["apps/panini_quantum_ai/engine.js", "apps/recognition_framework_ai/routing.js", "apps/recognition_framework_ai/assistant.js"])
+for (const file of ["apps/panini_quantum_ai/engine.js", "apps/recognition_framework_ai/routing.js", "apps/recognition_framework_ai/operands.js", "apps/recognition_framework_ai/assistant.js"])
   vm.runInContext(fs.readFileSync(path.join(root, file), "utf8"), context, { filename: file });
 const { P, R } = vm.runInContext("({P: PaniniLab, R: RecognitionAI})", context);
 const originalRows = P.readCatalogue(data("root-text"));

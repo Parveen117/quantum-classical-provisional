@@ -1,4 +1,5 @@
-/* The learned text route proposes a source or operator. Only typed inputs execute a calculation. */
+/* Intent proposes a bounded capability. Explicit typed or safely extracted
+ * natural operands must pass the same final validation and evidence checks. */
 const RecognitionAI = (() => {
   "use strict";
   const near = (a, b) => Math.abs(a - b) < 2e-10;
@@ -332,6 +333,26 @@ const RecognitionAI = (() => {
     return null;
   }
 
+  function validOperands(command) {
+    const integers = (xs, limit, minimum = 1, maximum = 24) => Array.isArray(xs) &&
+      xs.length >= minimum && xs.length <= maximum && xs.every((x) => Number.isSafeInteger(x) && Math.abs(x) <= limit);
+    switch (command.topic) {
+      case "join": return Array.isArray(command.vowels) && command.vowels.length === 2 &&
+        command.vowels.every((v) => sandhiVowels.includes(v));
+      case "reverse": return Object.hasOwn(sandhiCodes, command.form);
+      case "sutra": return typeof command.number === "string" && /^\d+\.\d+\.\d+$/u.test(command.number) ||
+        typeof command.term === "string" && /^[\u0900-\u097f]{2,}$/u.test(command.term);
+      case "bell": return command.sign === 1 || command.sign === -1;
+      case "curvature": return integers([command.u, command.v], 7, 2, 2) && command.u !== 0 && command.v !== 0;
+      case "emk": return integers(command.point, 100, 2, 2);
+      case "path": return Array.isArray(command.groups) && command.groups.length >= 1 && command.groups.length <= 2 &&
+        command.groups.every((xs) => integers(xs, 99));
+      case "duality": return integers(command.edges, 99, 2) && integers(command.potentials, 99, 2) &&
+        command.edges.length === command.potentials.length;
+      default: return false;
+    }
+  }
+
   function makeAssistant(bundle, evidence, rows) {
     const route = makeRouter(bundle.router);
     const op = evidence?.operators || {},
@@ -397,10 +418,30 @@ const RecognitionAI = (() => {
       const sameRule =
         /^(?:kaunsa sutra|kaun sa sutra|which rule|which sutra|iska sutra|what rule was that|कौन सा सूत्र|कौन सा नियम|इसका सूत्र)$/i.test(t);
       const followup = backwards || sameRule;
-      const cmd = followup ? null : parseCommand(t, memory.awaiting, sounds);
-      // Typed parsing normalizes digits and punctuation; learned inference uses
-      // the same original text as the public Python/JS router API.
-      const routed = followup || cmd ? null : route(question);
+      const typed = followup ? null : parseCommand(t, memory.awaiting, sounds);
+      // A successful legacy command is anchored. Broad malformed-command
+      // detection must not swallow a complete natural request or bypass its
+      // scope/ambiguity check merely because it contains u= or a sutra ID.
+      const exactTyped = typed && !typed.invalid;
+      const routed = followup || exactTyped ? null : route(question);
+      const semanticBlock = routed && (routed.reason === "ambiguous_intent" || routed.reason === "excluded_intent" ||
+        (routed.reason === "unsupported_scope" && routed.intent.rules.length > 0));
+      let inputMode = followup ? "memory" : exactTyped ? "typed" : "topic";
+      let cmd = exactTyped ? typed : null;
+      if (!followup && !exactTyped && !semanticBlock && routed?.topic) {
+        let extracted;
+        try { extracted = RecognitionOperands.extract(question, routed.topic); }
+        catch (error) { extracted = { topic: routed.topic, invalid: true }; }
+        if (extracted !== null) {
+          cmd = extracted && typeof extracted === "object" && !Array.isArray(extracted) && extracted.topic === routed.topic
+            ? extracted : { topic: routed.topic, invalid: true };
+          inputMode = "natural";
+        }
+      }
+      // Preserve the legacy method for an already-recognised malformed typed
+      // command when both parsers agree that its operands are invalid.
+      if (typed?.invalid && cmd?.invalid && typed.topic === cmd.topic) { cmd = typed; inputMode = "typed"; }
+      if (!cmd && typed?.invalid && !semanticBlock) { cmd = typed; inputMode = "typed"; }
       const topic = backwards ? "reverse" : sameRule ? "sutra" : cmd?.topic || routed?.topic;
       if (!topic) return {
         ...empty,
@@ -408,13 +449,15 @@ const RecognitionAI = (() => {
           text: routed.intent.rules.some((rule) => rule.startsWith("sandhi-"))
             ? L("Please choose one direction: combine two vowels into a sound, or recover the possible vowel pairs of a sound.",
                 "Ek disha chuniye: do swar jodkar dhwani chahiye, ya dhwani ke sambhavit mool jode?")
-            : L("Please choose one supported topic for this request.", "Is sawaal ke liye ek supported vishay chuniye."),
+            : L("Please give one consistent request, including the direction or topic you want.",
+                "Ek spasht sawaal dijiye: kis disha ya vishay par kaam chahiye, aur kya karna hai?"),
         } : {}),
         gate: gate(routed?.reason === "ambiguous_intent" ? "INCOMPLETE" : "REJECT", null,
           routed?.reason || "unsupported_intent", { intent: false }),
       };
       const obligation = evidenceObligation(bundle, evidence, rows, topic, fingerprint);
-      const method = followup ? "memory" : cmd ? "typed" : routed?.decisionMethod === "intent" ? "intent" : "learned";
+      const method = followup ? "memory" : inputMode === "typed" ? "typed" :
+        inputMode === "natural" || routed?.decisionMethod === "intent" ? "intent" : "learned";
       if (obligation.decision !== "ADMIT") return {
         ...empty, topic, method, gate: obligation,
         text: L("The required source or operator evidence is unavailable or inconsistent.",
@@ -430,6 +473,7 @@ const RecognitionAI = (() => {
         also: card.also || null,
         evidence: card.evidence,
         method,
+        inputMode,
         status: "source",
         gate: gate("ADMIT", obligation.scope, "scoped_source", { intent: true, source: true, operands: true, verification: true }, "source"),
       };
@@ -459,7 +503,7 @@ const RecognitionAI = (() => {
         );
         return next;
       }
-      if (cmd?.invalid) return requestInput(true);
+      if (cmd && (cmd.invalid || !validOperands(cmd))) return requestInput(true);
       if (!cmd && !followup) return prompts[topic] ? requestInput() : out;
       if (topic === "join") {
         const [a, b] = cmd.vowels;
