@@ -6,48 +6,159 @@ const RecognitionAI = (() => {
   const pct = (x) => Number((100 * x).toFixed(3)) + "%";
 
   function makeRouter(model) {
-    const vocab = new Map(model.vocab.map((word, i) => [word, i]));
-    const stop = new Set(model.stop);
-    return (text) => {
-      const folded = Array.from(text.normalize("NFC").toLowerCase(), (c) => model.normalize[c] || c).join("");
-      const words = (folded.match(/[a-z0-9\u0900-\u097f]+/g) || []).filter(
-        (w) => w.length > 1 && !stop.has(w),
-      );
-      const keys = new Set();
-      let known = 0;
-      for (const w of words) {
-        keys.add("w:" + w);
-        if (vocab.has("w:" + w)) known++;
-        if (w.length >= 3) {
-          const padded = "^" + w + "$";
-          for (let i = 0; i + 2 < padded.length; i++) keys.add("c:" + padded.slice(i, i + 3));
-        }
+    return RecognitionRouting.makeRouter(model);
+  }
+
+  // This is a finite relation, independently read from the declared two-rule slice.
+  // It verifies the circuit's result; it does not expand the supported vowel domain.
+  const sandhiVowels = ["i", "ī", "u", "ū"];
+  const sandhiScripts = { i: "इ", "ī": "ई", u: "उ", "ū": "ऊ", vi: "वि", "vī": "वी", yu: "यु", "yū": "यू" };
+  const sandhiCodes = { "ī": 0, "ū": 2, vi: 4, "vī": 5, yu: 6, "yū": 7 };
+  function grammarPair(left, right) {
+    const leftI = left === "i" || left === "ī", rightI = right === "i" || right === "ī";
+    const same = leftI === rightI;
+    return { surface: same ? (leftI ? "ī" : "ū") : (leftI ? "y" : "v") + right,
+      rule: same ? "6.1.101" : "6.1.77" };
+  }
+
+  function gate(decision, scope, reason, checks = {}, action = "execute") {
+    return { decision, scope, action, checks: { intent: null, source: null, operands: null, verification: null, ...checks }, reason };
+  }
+
+  // Synchronous UTF-8 SHA-256 keeps the offline browser/Node API dependency-free.
+  // These digests bind packaged bytes to the build manifest; they do not establish
+  // source authorship, philological correctness, or authenticity of the whole bundle.
+  function sha256(text) {
+    const bytes = [];
+    for (const character of text) {
+      let code = character.codePointAt(0);
+      if (code >= 0xd800 && code <= 0xdfff) code = 0xfffd;
+      if (code < 0x80) bytes.push(code);
+      else if (code < 0x800) bytes.push(0xc0 | (code >> 6), 0x80 | (code & 63));
+      else if (code < 0x10000) bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+      else bytes.push(0xf0 | (code >> 18), 0x80 | ((code >> 12) & 63), 0x80 | ((code >> 6) & 63), 0x80 | (code & 63));
+    }
+    const bitLength = bytes.length * 8, high = Math.floor(bitLength / 0x100000000), low = bitLength >>> 0;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (let shift = 24; shift >= 0; shift -= 8) bytes.push((high >>> shift) & 255);
+    for (let shift = 24; shift >= 0; shift -= 8) bytes.push((low >>> shift) & 255);
+    const constants = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+    ];
+    const state = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    const rotate = (word, count) => (word >>> count) | (word << (32 - count));
+    const words = new Uint32Array(64);
+    for (let block = 0; block < bytes.length; block += 64) {
+      for (let i = 0; i < 16; i++) {
+        const offset = block + 4 * i;
+        words[i] = (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
       }
-      const active = [];
-      let norm = 0;
-      for (const k of keys) {
-        const i = vocab.get(k);
-        if (i === undefined) continue;
-        const value = model.idf[i] * (k.startsWith("w:") ? 2.5 : 0.45);
-        active.push([i, value]);
-        norm += value * value;
+      for (let i = 16; i < 64; i++) {
+        const x = words[i - 15], y = words[i - 2];
+        const s0 = rotate(x, 7) ^ rotate(x, 18) ^ (x >>> 3);
+        const s1 = rotate(y, 17) ^ rotate(y, 19) ^ (y >>> 10);
+        words[i] = (words[i - 16] + s0 + words[i - 7] + s1) >>> 0;
       }
-      norm = Math.sqrt(norm) || 1;
-      const scoreRow = (row) => active.reduce((sum, [i, v]) => sum + row[i] * v, 0) / norm;
-      const scores = model.weights.map(scoreRow);
-      const ranked = scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-      const [score, idx] = ranked[0],
-        competitor = model.rejectWeights
-          ? Math.max(ranked[1][0], scoreRow(model.rejectWeights))
-          : ranked[1][0],
-        margin = score - competitor;
-      const p = model.policy;
-      const accepted =
-        score >= p.minScore &&
-        margin >= p.minMargin &&
-        known / Math.max(1, words.length) >= p.minKnownFraction;
-      return { topic: accepted ? model.topics[idx] : null, score, margin };
-    };
+      let [a, b, c, d, e, f, g, h] = state;
+      for (let i = 0; i < 64; i++) {
+        const s1 = rotate(e, 6) ^ rotate(e, 11) ^ rotate(e, 25), choose = (e & f) ^ (~e & g);
+        const first = (h + s1 + choose + constants[i] + words[i]) >>> 0;
+        const s0 = rotate(a, 2) ^ rotate(a, 13) ^ rotate(a, 22), majority = (a & b) ^ (a & c) ^ (b & c);
+        const second = (s0 + majority) >>> 0;
+        h = g; g = f; f = e; e = (d + first) >>> 0;
+        d = c; c = b; b = a; a = (first + second) >>> 0;
+      }
+      for (const [i, value] of [a, b, c, d, e, f, g, h].entries()) state[i] = (state[i] + value) >>> 0;
+    }
+    return state.map((word) => word.toString(16).padStart(8, "0")).join("");
+  }
+
+  function evidenceObligation(bundle, evidence, rows, topic, fingerprint) {
+    const contracts = evidence?.contracts, card = evidence?.cards?.[topic];
+    const missing = (reason, scope = null) => gate("INCOMPLETE", scope, reason, { intent: true });
+    const invalid = (reason, scope = null) => gate("INVALID", scope, reason, { intent: true, source: false });
+    if (contracts == null) return missing("missing_contract");
+    if (contracts.schema !== "recognition-framework-evidence-contract-v1" || !contracts.topics ||
+        contracts.protocolSource !== bundle.sourcePins?.rk + "theorum/morphic_recognition/RNKE_PROOF_PROTOCOL.md")
+      return invalid("malformed_contract");
+    const contract = contracts.topics[topic];
+    if (contract == null) return missing("missing_topic_contract");
+    const scope = typeof contract.scope === "string" ? contract.scope : null;
+    const kind = topic === "sutra" ? "lookup" : ["recognition", "algebra", "calculus"].includes(topic) ? "source" : "operator";
+    if (!scope || contract.kind !== kind ||
+        !Array.isArray(contract.requirements) || !contract.requirements.length ||
+        contract.requirements.some((item) => typeof item !== "string" || !item))
+      return invalid("malformed_topic_contract", scope);
+    if (card == null) return missing("missing_source_card", scope);
+    if (typeof card !== "object") return invalid("malformed_source_card", scope);
+    for (const key of ["title", "en", "evidence", "source"]) {
+      if (card[key] == null || card[key] === "") return missing("missing_source_" + key, scope);
+      if (typeof card[key] !== "string") return invalid("malformed_source_card", scope);
+    }
+    const pin = bundle.sourcePins?.[contract.repository];
+    if (typeof contract.source !== "string" || typeof pin !== "string" ||
+        !/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\/[0-9a-f]{40}\/$/.test(pin) ||
+        !contract.source.startsWith(pin) || contract.source === pin ||
+        contract.source.slice(pin.length).split("/").some((p) => p === ".." || p === ".") ||
+        card.source !== contract.source)
+      return invalid("source_binding_mismatch", scope);
+
+    const op = evidence.operators;
+    if (topic === "join" || topic === "reverse") {
+      const s = op?.sandhi;
+      if (!s || s.vowels == null || s.scripts == null || s.surfaceCodes == null ||
+          s.model?.classifiers == null || s.join?.gates == null || s.join?.reference == null ||
+          (topic === "reverse" && s.searches == null)) return missing("missing_operator_evidence", scope);
+      if (!Array.isArray(s.vowels) || s.vowels.length !== 4 ||
+          s.vowels.some((v, i) => v !== sandhiVowels[i]) ||
+          Object.entries(sandhiScripts).some(([key, value]) => s.scripts[key] !== value) ||
+          Object.entries(sandhiCodes).some(([key, value]) => s.surfaceCodes[key] !== value) ||
+          !Array.isArray(s.join.gates) || !Array.isArray(s.join.reference) || s.join.reference.length !== 16)
+        return invalid("malformed_sandhi_evidence", scope);
+      if (["00", "01", "10", "11"].some((key) => s.model.classifiers[key] == null) ||
+          (topic === "reverse" && Object.keys(sandhiCodes).some((key) => s.searches[key] == null)))
+        return missing("missing_operator_evidence", scope);
+      if (topic === "join" && !["6.1.101", "6.1.77"].every((id) => rows.some((r) => r?.id === id && typeof r.sanskrit === "string" && r.sanskrit.length)))
+        return missing("missing_rule_record", scope);
+    }
+    if (topic === "sutra") {
+      if (!rows.length) return missing("missing_witness", scope);
+      if (rows.length !== 3983 || rows.some((r) => !r || !/^\d+\.\d+\.\d+$/.test(r.id) ||
+          typeof r.sanskrit !== "string" || !r.sanskrit || !Number.isSafeInteger(r.line) || r.line < 2))
+        return invalid("malformed_witness", scope);
+    }
+    if (topic === "bell") {
+      if (!op?.bell || op.bell["1"] == null || op.bell["-1"] == null) return missing("missing_operator_evidence", scope);
+      if (![op.bell["1"], op.bell["-1"]].every(Array.isArray)) return invalid("malformed_operator_evidence", scope);
+    }
+    if (topic === "curvature") {
+      if (!op?.curvature?.reference || !bundle.curvatureModel?.phase_steps || !bundle.curvatureModel?.entanglers)
+        return missing("missing_operator_evidence", scope);
+      if (!Array.isArray(bundle.curvatureModel.phase_steps) || bundle.curvatureModel.phase_steps.length !== 5 ||
+          !bundle.curvatureModel.phase_steps.every(Number.isFinite) || !Array.isArray(bundle.curvatureModel.entanglers))
+        return invalid("malformed_operator_evidence", scope);
+    }
+    const bindings = bundle.evidenceBindings;
+    const required = [["cards", bindings?.cards?.[topic]], ["contracts", bindings?.contracts?.[topic]]];
+    if (topic === "join" || topic === "sutra") required.push(["witness", bindings?.witness]);
+    for (const [kind, expected] of required) {
+      if (expected == null) return missing("missing_" + kind + "_digest", scope);
+      if (typeof expected !== "string" || !/^[0-9a-f]{64}$/.test(expected)) return invalid("malformed_evidence_digest", scope);
+      try {
+        if (fingerprint(kind, topic) !== expected) return invalid(kind + "_digest_mismatch", scope);
+      } catch (error) {
+        return invalid("unserializable_evidence", scope);
+      }
+    }
+    return gate("ADMIT", scope, "source_bound", { intent: true, source: true }, contract.kind);
   }
 
   function bellResult(gates) {
@@ -168,12 +279,12 @@ const RecognitionAI = (() => {
     const search = t.match(/^(?:s[uū]tra|सूत्र)\s+([\u0900-\u097f]{2,})$/u);
     if (search) return { topic: "sutra", term: search[1] };
     if (/^(?:s[uū]tra|सूत्र)\s+\d/u.test(t)) return invalid("sutra");
-    const inverse = t.match(/^(?:reverse|ulta|उल्टा)\s+(\S+)$/u);
+    const inverse = t.match(/^(?:reverse|ulta|उल्टा|विच्छेद)\s+(\S+)$/u);
     if (inverse || (awaiting === "reverse" && sounds.has(t)))
       return { topic: "reverse", form: sounds.get(inverse ? inverse[1] : t) };
 
     const sign = t.match(
-      /^(?:(?:prepare|simulate|run|banao)\s+(?:a\s+)?)?(?:bell|बेल)\s*(?:state\s+)?(plus|minus|positive|negative|\+|-|प्लस|माइनस)(?:\s+(?:state|pair|circuit|banao|dikhao|chalao|बनाओ|दिखाओ|please))*$/u,
+      /^(?:(?:prepare|simulate|run|banao)\s+(?:a\s+)?)?(?:bell|बेल)\s*(?:(?:state|अवस्था)\s+)?(plus|minus|positive|negative|\+|-|प्लस|माइनस)(?:\s+(?:state|pair|circuit|banao|dikhao|chalao|बनाओ|दिखाओ|please))*$/u,
     );
     const signOnly = awaiting === "bell" && /^(?:plus|minus|positive|negative|\+|-|प्लस|माइनस)$/u.test(t);
     if (sign || signOnly)
@@ -223,11 +334,25 @@ const RecognitionAI = (() => {
 
   function makeAssistant(bundle, evidence, rows) {
     const route = makeRouter(bundle.router);
-    const op = evidence.operators,
-      cards = evidence.cards;
-    const index = new Map(rows.map((r) => [r.id, r]));
+    const op = evidence?.operators || {},
+      cards = evidence?.cards || {};
+    rows = Array.isArray(rows) ? rows : [];
+    const index = new Map(rows.filter((r) => r && typeof r.id === "string").map((r) => [r.id, r]));
+    // Packaged evidence is private to the SDK. Cache only each required digest;
+    // a missing unrelated topic does not block a supported request.
+    const fingerprints = new Map();
+    function fingerprint(kind, topic) {
+      const key = kind === "witness" ? kind : kind + ":" + topic;
+      if (!fingerprints.has(key)) {
+        const value = kind === "witness"
+          ? rows.map(({ id, sanskrit, line }) => ({ id, sanskrit, line }))
+          : kind === "cards" ? cards[topic] : evidence.contracts.topics[topic];
+        fingerprints.set(key, sha256(JSON.stringify(value)));
+      }
+      return fingerprints.get(key);
+    }
     const sounds = new Map(
-      Object.entries(op.sandhi.scripts).flatMap(([k, v]) => [
+      Object.entries(sandhiScripts).flatMap(([k, v]) => [
         [k, k],
         [v, k],
       ]),
@@ -249,6 +374,7 @@ const RecognitionAI = (() => {
         detail: "",
         source: null,
         memory: {},
+        gate: gate("REJECT", null, "unsupported_intent", { intent: false }),
       };
       if (typeof question !== "string" || !question.trim() || question.length > 360)
         return {
@@ -257,6 +383,7 @@ const RecognitionAI = (() => {
           status: "invalid_input",
           title: L("Check the question", "Sawaal dekho"),
           text: L("Enter a question of 1–360 characters.", "1 se 360 aksharon ka sawaal do."),
+          gate: gate("INVALID", null, "invalid_question", { intent: false, operands: false }),
         };
       const t = question
         .normalize("NFC")
@@ -266,13 +393,25 @@ const RecognitionAI = (() => {
         .replace(/[?!.।]+$/u, "")
         .trim();
       const backwards =
-        /^(?:iska ulta|is ka ulta|reverse it|reverse that|what were its sources|uske mool swar)$/i.test(t);
+        /^(?:iska ulta|is ka ulta|reverse it|reverse that|what were its sources|uske mool swar|इसका उल्टा|इसके मूल स्वर|इसका विच्छेद)$/i.test(t);
       const sameRule =
-        /^(?:kaunsa sutra|kaun sa sutra|which rule|which sutra|iska sutra|what rule was that)$/i.test(t);
+        /^(?:kaunsa sutra|kaun sa sutra|which rule|which sutra|iska sutra|what rule was that|कौन सा सूत्र|कौन सा नियम|इसका सूत्र)$/i.test(t);
       const followup = backwards || sameRule;
       const cmd = followup ? null : parseCommand(t, memory.awaiting, sounds);
-      const topic = backwards ? "reverse" : sameRule ? "sutra" : cmd?.topic || route(t).topic;
-      if (!topic) return empty;
+      const routed = followup || cmd ? null : route(t);
+      const topic = backwards ? "reverse" : sameRule ? "sutra" : cmd?.topic || routed?.topic;
+      if (!topic) return {
+        ...empty,
+        gate: gate(routed?.reason === "ambiguous_intent" ? "INCOMPLETE" : "REJECT", null,
+          routed?.reason || "unsupported_intent", { intent: false }),
+      };
+      const obligation = evidenceObligation(bundle, evidence, rows, topic, fingerprint);
+      const method = followup ? "memory" : cmd ? "typed" : routed?.decisionMethod === "intent" ? "intent" : "learned";
+      if (obligation.decision !== "ADMIT") return {
+        ...empty, topic, method, gate: obligation,
+        text: L("The required source or operator evidence is unavailable or inconsistent.",
+          "Zaroori source ya operator evidence adhura hai ya aapas mein nahi milta."),
+      };
       const card = cards[topic];
       const out = {
         ...empty,
@@ -282,8 +421,9 @@ const RecognitionAI = (() => {
         source: card.source,
         also: card.also || null,
         evidence: card.evidence,
-        method: followup ? "memory" : cmd ? "typed" : "learned",
+        method,
         status: "source",
+        gate: gate("ADMIT", obligation.scope, "scoped_source", { intent: true, source: true, operands: true, verification: true }, "source"),
       };
       function requestInput(bad = false) {
         const hint = L(...prompts[topic]);
@@ -293,11 +433,16 @@ const RecognitionAI = (() => {
           memory: { awaiting: topic },
           text: bad ? L("I could not use those inputs.", "Diye gaye input se hisaab nahi chala.") : out.text,
           detail: hint,
+          gate: gate(bad ? "INVALID" : "INCOMPLETE", obligation.scope,
+            bad ? "invalid_operands" : "missing_operands", { intent: true, source: true, operands: false }),
         };
       }
       function computed(value, text, detail, nextMemory = {}) {
-        return { ...out, status: "computed", computed: true, value, text, detail, memory: nextMemory };
+        return { ...out, status: "computed", computed: true, value, text, detail, memory: nextMemory,
+          gate: gate("ADMIT", obligation.scope, "verified_finite_operator",
+            { intent: true, source: true, operands: true, verification: true }) };
       }
+      try {
       if (followup && (backwards ? !memory.surface : !memory.rule)) {
         const next = requestInput();
         next.text = L(
@@ -312,7 +457,9 @@ const RecognitionAI = (() => {
         const [a, b] = cmd.vowels;
         if (!op.sandhi.vowels.includes(a) || !op.sandhi.vowels.includes(b)) return requestInput(true);
         const r = PaniniLab.forward(op.sandhi, a, b);
-        if (!r.agrees) throw Error("Independent join failed.");
+        const grammatical = grammarPair(a, b);
+        if (!r.agrees || r.surface !== grammatical.surface || r.rule !== grammatical.rule)
+          throw Error("Independent join failed.");
         const next = { surface: r.surface, rule: r.rule };
         return computed(
           { left: a, right: b, ...next },
@@ -333,6 +480,12 @@ const RecognitionAI = (() => {
         if (!Object.hasOwn(op.sandhi.surfaceCodes, form)) return requestInput(true);
         const r = PaniniLab.reverse(op.sandhi, form);
         if (!r.agrees) throw Error("Independent reverse search failed.");
+        if (r.candidates.length !== 16 || r.candidates.some((c, i) => {
+          const left = sandhiVowels[i >> 2], right = sandhiVowels[i & 3];
+          const expected = grammarPair(left, right), forward = PaniniLab.forward(op.sandhi, left, right);
+          return c.left !== left || c.right !== right || c.match !== (expected.surface === form) ||
+            !forward.agrees || forward.surface !== expected.surface || forward.rule !== expected.rule;
+        })) throw Error("Reverse antecedents failed the independent forward relation.");
         const pairs = r.candidates.filter((c) => c.match).map((c) => [c.left, c.right]);
         const next =
           memory.surface === form && memory.rule ? { surface: form, rule: memory.rule } : { surface: form };
@@ -363,6 +516,8 @@ const RecognitionAI = (() => {
             status: "not_found",
             value: { count: 0, records: [] },
             text: L("No matching entry in the pinned witness.", "Is pāṭh mein yeh entry nahi mili."),
+            gate: gate("INCOMPLETE", obligation.scope, "no_matching_record",
+              { intent: true, source: true, operands: true, verification: false }, "lookup"),
           };
         const records = matches
           .slice(0, 4)
@@ -378,6 +533,8 @@ const RecognitionAI = (() => {
             matches.length +
             " · Nīleśh Bodas / ashtadhyayi.com.",
           memory: sameRule ? { surface: memory.surface, rule: memory.rule } : {},
+          gate: gate("ADMIT", obligation.scope, "pinned_record_found",
+            { intent: true, source: true, operands: true, verification: true }, "lookup"),
         };
       }
       if (topic === "bell") {
@@ -396,9 +553,12 @@ const RecognitionAI = (() => {
         );
       }
       if (topic === "curvature") {
-        const { u, v } = cmd,
-          ref = op.curvature.reference[u + "," + v];
-        if (!ref) return requestInput(true);
+        const { u, v } = cmd;
+        if (![u, v].every((n) => Number.isSafeInteger(n) && n !== 0 && Math.abs(n) <= 7)) return requestInput(true);
+        const ref = op.curvature.reference[u + "," + v];
+        if (!ref) return { ...empty, topic, method,
+          gate: gate("INCOMPLETE", obligation.scope, "missing_reference_result", { intent: true, source: true, operands: true }),
+          text: L("The required reference result is missing.", "Zaroori reference natija uplabdh nahi hai.") };
         const p = curvatureProbability(u, v, bundle.curvatureModel),
           exact = responseFraction(u, v);
         if (!near(p, ref.p) || exact !== ref.curvature) throw Error("Native curvature check failed.");
@@ -439,6 +599,9 @@ const RecognitionAI = (() => {
         if (![x, y].every((n) => Number.isSafeInteger(n) && Math.abs(n) <= 100)) return requestInput(true);
         const rk = [-x, y],
           kr = [x, -y];
+        const mirror = ([a, b]) => [b, a], turn = ([a, b]) => [-b, a];
+        if (!turn(mirror([x, y])).every((n, i) => n === rk[i]) ||
+            !mirror(turn([x, y])).every((n, i) => n === kr[i])) throw Error("EMK composition check failed.");
         return computed(
           { point: [x, y], mirrorThenTurn: rk, turnThenMirror: kr },
           "R(K(" +
@@ -476,6 +639,13 @@ const RecognitionAI = (() => {
           "Har edge mein agle aur pichhle vertex ke potential ka fark judta hai. Band chakkar mein in farkon ka jod zero hota hai.",
         ),
       );
+      } catch (error) {
+        return { ...empty, topic, method,
+          text: L("The calculation did not pass its independent evidence checks.",
+            "Calculation apni alag evidence jaanch pass nahi kar saka."),
+          gate: gate("REJECT", obligation.scope, "verification_failed",
+            { intent: true, source: true, operands: true, verification: false }) };
+      }
     }
 
     function createSession(language = "hi") {
@@ -500,5 +670,5 @@ const RecognitionAI = (() => {
     }
     return { reply, route, createSession };
   }
-  return { makeRouter, makeAssistant, pathMemory, curvatureProbability, bellResult, loopResult };
+  return { makeRouter, makeAssistant, pathMemory, curvatureProbability, bellResult, loopResult, sha256 };
 })();

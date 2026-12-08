@@ -17,7 +17,7 @@ assert.deepEqual(
 );
 assert.deepEqual(evidence.pilot, JSON.parse(fs.readFileSync(path.join(dir, "pilot-evaluation.json"))));
 const runner = vm.createContext({});
-for (const symbol of ["PaniniLab", "RecognitionAI"])
+for (const symbol of ["PaniniLab", "RecognitionRouting", "RecognitionAI"])
   vm.runInContext(scripts.find((row) => row[2].includes("const " + symbol + " ="))[2], runner);
 const tools = vm.runInContext("({P:PaniniLab,R:RecognitionAI})", runner);
 const app = tools.R.makeAssistant(model, evidence, tools.P.readCatalogue(data("root-text")));

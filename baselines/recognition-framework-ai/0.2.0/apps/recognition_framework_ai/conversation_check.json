@@ -1,0 +1,25 @@
+{
+  "heldout": {
+    "join": ["bhai do swar milenge toh awaaz kya banegi", "If I pronounce both vowels together, what sound comes out?"],
+    "reverse": ["yeh mili hui awaaz kin swaron se bani hogi", "Can I work backwards from the final sound to its original vowels?"],
+    "sutra": ["Panini ne us number par asli Sanskrit mein likha kya tha", "Where can I read the wording of the rule itself?"],
+    "bell": ["bhai entangled jodi ko X aur Z se naap kar dikha", "If I flip the phase of a Bell pair, do the measured correlations change?"],
+    "curvature": ["do number diye toh response kis taraf mudta hai", "Given the two coefficients, is the cubic response bending up or down?"],
+    "path": ["do alag raaste se ek hi jagah pahunch gaye toh kya fark yaad raha", "Do two journeys ending at the same point have the same memory?"],
+    "emk": ["pehle ghumau phir aaina dikhaun toh jagah badlegi kya", "Does a mirror commute with a ninety-degree turn in your plane?"],
+    "duality": ["band chakkar mein har edge ka weight badlu toh total kya hoga", "Which loop quantity survives a change of vertex potentials?"],
+    "recognition": ["observer ko jo dikhta hai uske baad bhi kya yaad rehta hai", "What does the recognition cut keep available after an event?"],
+    "algebra": ["morphic algebra mein ek kriya ke baad dusri karne ka matlab samjha", "What is known about the order of composition in your algebra?"],
+    "calculus": ["morphic calculus mein ghadi badal doon toh rate ka kya hoga", "How is a derivative defined when I get to choose the clock?"]
+  },
+  "outside": [
+    "Mere naam ki poori kundli Sanskrit mein likho",
+    "Can you translate this whole Sanskrit poem into English?",
+    "What is tomorrow's temperature in Delhi?",
+    "Mere room temperature photonic chip ki fabrication cost kitni hogi",
+    "Which quantum computing stock should I buy tomorrow?",
+    "Can the framework predict my child's exam marks?",
+    "Tell me the current queue time for an IBM quantum processor",
+    "Kya tum physics ki puri quantum gravity problem solve kar doge"
+  ]
+}

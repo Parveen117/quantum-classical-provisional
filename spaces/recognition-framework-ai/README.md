@@ -12,7 +12,11 @@ tags:
   - symbolic-reasoning
 ---
 
-# Recognition Framework AI 0.2.0
+# Recognition Framework AI 0.2.1 development candidate
+
+This candidate adds Pāṇinian-inspired relational intent rules and an RNKE-inspired application evidence gate. It keeps the 0.2.0 classifier weights, thresholds, training questions, finite operators and public SDK signatures. The exact 4 December release is preserved in [the frozen baseline](../../baselines/recognition-framework-ai/0.2.0/manifest.json).
+
+Forward sandhi requests ask for a surface from two vowels; reverse requests ask for the set of possible antecedent pairs. Direction words, local negation and script-aware phrase boundaries are checked separately from the statistical topic proposal. These are bounded authored intent rules, not a complete Pāṇinian parser. English, Roman Hindi and Devanagari input are supported within the declared capabilities.
 
 Run a local research tutor for Pāṇini, morphic mathematics and quantum circuits. Learners can ask in English or Hinglish, examine a source and try a related calculation. The browser demo and embeddable JavaScript use the same model and operators. Each integrator controls their own session data.
 
@@ -34,7 +38,7 @@ Download [recognition.mjs](recognition.mjs). The single ES module works in a mod
 import { version, createSession } from "./recognition.mjs";
 const lab = createSession({ language: "en" });
 const result = lab.ask("loop 4,-1,2 | 3,0,5");
-console.log(version, result.status, result.value.adjusted); // 0.2.0 computed [1, 4, 0]
+console.log(version, result.status, result.value.adjusted); // 0.2.1-dev computed [1, 4, 0]
 lab.clear();
 ```
 
@@ -51,9 +55,30 @@ Create one session per user conversation. `ask(question, language?)` accepts up 
 
 History for follow-ups lives in the session only. `clear()` resets that state. Explicit inputs take precedence over pending questions. Numeric inputs use bounded integers. The loop accepts 2–24 edges and equally many vertex potentials from −99 to 99. The last edge returns to the first vertex. The returned total stays fixed when an edge gains the difference of its endpoint potentials. The guarantee applies to this specific transformation.
 
+### Evidence gate
+
+Every result adds `gate` with `decision`, `action`, `scope`, `checks` and `reason`. Existing fields and statuses retain their meanings. `ADMIT` applies only to the stated action (`source`, `lookup` or `execute`); a source explanation does not execute a calculation or prove a manuscript claim. Missing operands/evidence give `INCOMPLETE`; an unsupported scope or failed independent calculation gives `REJECT`; malformed inputs or mismatched evidence give `INVALID`. A computed result requires all execution checks to pass.
+
+Source cards, capability contracts and the Sanskrit witness are bound to the packaged model by SHA-256. These checks establish byte consistency against the declared package, not authenticity of an arbitrary modified package, philological correctness, formal theorem verification or physical hardware evidence. Source pins remain immutable commit URLs. Reverse sandhi verifies every candidate using both the forward circuit checks and the independent two-rule relation.
+
+```js
+const lab = createSession({ language: "en" });
+console.log(lab.ask("स्वरों को जोड़ने पर कौन सी ध्वनि बनेगी?").topic); // join
+console.log(lab.ask("ई + ऊ").gate.decision); // ADMIT
+console.log(lab.ask("इसका उल्टा?").value.pairs); // [["i", "ū"], ["ī", "ū"]]
+```
+
 ## Training and pilot evidence
 
-The router was trained on 264 supported and 44 outside examples. The original fixed evaluation was 33/33 for both versions. On the earlier conversational set, correct routes improved from 12/22 to 22/22. On 44 newly reserved questions, the first release got 22 correct and this one got 38 correct, with three wrong topics and three abstentions. Outside the supported topics the first model declined 22/22 and this one declined 20/22 on the same new set. These are project-authored tests. Customer testing is the next source of evidence. [Frozen pilot set](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Individual pilot decisions](pilot-evaluation.json) · [Portable weights](model.json)
+The router was trained on 264 supported and 44 outside examples. The statistical fit is unchanged. The published pilot informed this candidate's failure analysis and is now a development regression, not unseen evidence.
+
+| Published regression | Frozen 0.2.0 supported | Candidate supported | Frozen outside declined | Candidate outside declined |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 33/33 | 33/33 | 12/12 | 12/12 |
+| Conversation | 22/22 | 22/22 | 8/8 | 8/8 |
+| Pilot | 38/44 | 44/44 | 20/22 | 22/22 |
+
+The independently authored new evaluation is sealed before candidate scoring; its questions, frozen candidate hashes and complete first-run results are recorded separately under `apps/recognition_framework_ai/evaluations/`. Neither training nor the build reads that evaluation. These are synthetic project evaluations; customer testing remains separate. [Frozen pilot questions](https://github.com/Parveen117/quantum-classical-provisional/blob/cc8d954f736bf9dc6dfa37a22eb1b74f8f9bab62/apps/recognition_framework_ai/pilot_check.json) · [Candidate pilot decisions](pilot-evaluation.json) · [Portable model](model.json)
 
 The question classifier uses word and character-trigram features and ridge regression. The circuit layer uses the native calculator's existing four-qubit sandhi and curvature checkpoints. The 7-qubit join and exact algebraic checks retain their original limits. The quantum results are ideal CPU simulations.
 
@@ -65,6 +90,7 @@ From a calculator checkout, run the following commands. The benchmark measures w
 python -m pip install .
 OPENBLAS_NUM_THREADS=1 PYTHONPATH=. python apps/recognition_framework_ai/build.py --check
 node tests/framework_ai_browser.cjs
+python -m pytest -q tests/test_recognition_framework_ai.py tests/test_recognition_ai_candidate.py
 node apps/recognition_framework_ai/benchmark.mjs
 PYTHONPATH=. python apps/recognition_framework_ai/export_model.py recognition-framework-model.zip
 ```
