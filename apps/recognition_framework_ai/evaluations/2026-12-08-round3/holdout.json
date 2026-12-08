@@ -1,0 +1,1348 @@
+{
+  "cases": [
+    {
+      "id": "r3-route-001",
+      "question": "How do you determine the resulting Sanskrit vowel or sound when one allowed vowel is followed by another?",
+      "expected": "join",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-002",
+      "question": "Explain how an ordered pair of supported Sanskrit vowels is joined, including why their order matters.",
+      "expected": "join",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-003",
+      "question": "Maan lo dono svar is chhote Sanskrit niyam-samuha mein aate hain. Unko kram se jodne par nikalne wali dhvani kaise tay hoti hai?",
+      "expected": "join",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-004",
+      "question": "Samarthit Sanskrit svaron ko aage-peechhe rakhkar milane ka niyam samjhao; mujhe antim dhvani banne ki prakriya jaanani hai.",
+      "expected": "join",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-005",
+      "question": "स्वीकृत संस्कृत स्वरों को दिए हुए क्रम में जोड़ने पर बनने वाली ध्वनि कैसे चुनी जाती है?",
+      "expected": "join",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-006",
+      "question": "इस सीमित स्वर-संयोजन में पहले और दूसरे स्वर की भूमिका समझाइए; संयुक्त ध्वनि निकालने का तरीका चाहिए।",
+      "expected": "join",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded join topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-007",
+      "question": "How does the reverse lookup find the possible original ordered vowel pairs behind a supported joined Sanskrit sound?",
+      "expected": "reverse",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-008",
+      "question": "Explain why a permitted output sound can have several original vowel pairs in your inverse vowel lookup.",
+      "expected": "reverse",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-009",
+      "question": "Bani hui Sanskrit dhvani se uske sambhav mool svar-jode ulte kaise dhoondhte ho? Jodon ka kram bhi samjhao.",
+      "expected": "reverse",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-010",
+      "question": "Is seemit svar-vyavastha mein ek parinaami dhvani ke peeche kai mool jode kyon ho sakte hain? Reverse khoj ka matlab batao.",
+      "expected": "reverse",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-011",
+      "question": "किसी मान्य संयुक्त ध्वनि से उसके संभावित मूल स्वर-युग्मों की उलटी खोज कैसे होती है?",
+      "expected": "reverse",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-012",
+      "question": "परिणामी संस्कृत ध्वनि को देखकर मूल स्वरों के सभी मान्य क्रमबद्ध जोड़े खोजने की विधि समझाइए।",
+      "expected": "reverse",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded reverse topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-013",
+      "question": "How can I retrieve the exact Sanskrit wording of a sutra using its pinned number?",
+      "expected": "sutra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-014",
+      "question": "Explain what your numbered lookup returns for the Sanskrit sutras already pinned in this assistant.",
+      "expected": "sutra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-015",
+      "question": "Jo Sanskrit sutra yahan pehle se pin kiye gaye hain, unka nirdharit number dekar mool paath kaise milta hai?",
+      "expected": "sutra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-016",
+      "question": "Mujhe pinned sutra ke sankhya-aadharit lookup ka tareeqa samjhao; main uska Sanskrit paath dekhna chahta hoon.",
+      "expected": "sutra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-017",
+      "question": "पहले से निश्चित किए गए सूत्र का क्रमांक देकर उसका संस्कृत पाठ कैसे देखा जा सकता है?",
+      "expected": "sutra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-018",
+      "question": "इस सहायक में पिन किए हुए सूत्रों के क्रमांक से मूल संस्कृत शब्दावली प्राप्त करने की सुविधा समझाइए।",
+      "expected": "sutra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded sutra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-019",
+      "question": "For the ideal plus and minus two-qubit Bell states, explain what the XX and ZZ correlations mean.",
+      "expected": "bell",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-020",
+      "question": "Why can changing the relative sign of the ideal Bell superposition change its XX reading while leaving its ZZ reading fixed?",
+      "expected": "bell",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-021",
+      "question": "Ideal plus aur minus Bell states mein XX aur ZZ sambandh kya batate hain? Sirf is do-qubit model ka arth samjhao.",
+      "expected": "bell",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-022",
+      "question": "Bell ki ideal plus-minus avastha mein relative sign badalne se XX aur ZZ ke vyavahar ko kaise samjhen?",
+      "expected": "bell",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-023",
+      "question": "आदर्श प्लस और माइनस बेल अवस्थाओं के लिए XX तथा ZZ सहसंबंधों का अर्थ समझाइए।",
+      "expected": "bell",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-024",
+      "question": "इस आदर्श दो-क्यूबिट बेल मॉडल में सापेक्ष चिह्न का XX और ZZ पर क्या प्रभाव पड़ता है?",
+      "expected": "bell",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded bell topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-025",
+      "question": "Explain the bounded model in which the finite cubic response is proportional to the product of its two integer inputs.",
+      "expected": "curvature",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-026",
+      "question": "What does curvature mean specifically in your finite cubic response calculation, and what input limits does that calculation have?",
+      "expected": "curvature",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-027",
+      "question": "Is seemit model mein finite cubic response ko curvature kyon kaha gaya hai? Uske do purnaank inputs ki bhoomika samjhao.",
+      "expected": "curvature",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-028",
+      "question": "Do anumati-prapt inputs ke gunanphal se nikalne wali finite cubic response ki vyakhya chahiye, saath mein uski seema bhi.",
+      "expected": "curvature",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-029",
+      "question": "इस सीमित मॉडल की परिमित घनीय प्रतिक्रिया में वक्रता का क्या अर्थ है और दोनों पूर्णांक इनपुट क्या भूमिका निभाते हैं?",
+      "expected": "curvature",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-030",
+      "question": "जिस छोटे मॉडल में वक्रता दो मान्य इनपुटों के गुणनफल से तय होती है, उसकी घनीय प्रतिक्रिया का नियम समझाइए।",
+      "expected": "curvature",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded curvature topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-031",
+      "question": "Explain how a bounded sequence of integer steps can retain cocycle memory beyond its endpoint.",
+      "expected": "path",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-032",
+      "question": "Why does the endpoint of an integer-step path fail to specify its whole history in this bounded cocycle model?",
+      "expected": "path",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-033",
+      "question": "Seemit purnaank kadmon wale path mein cocycle memory kya sambhalti hai? Sirf antim bindu se poori kahani kyon nahin milti?",
+      "expected": "path",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-034",
+      "question": "Is bounded path model mein kadmon ka ant aur jama hui memory alag cheezen kaise hain? Sankalpana samjhao.",
+      "expected": "path",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-035",
+      "question": "सीमित पूर्णांक कदमों के पथ में कोसाइकल स्मृति क्या है, और अंतिम बिंदु पूरी यात्रा क्यों नहीं बताता?",
+      "expected": "path",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-036",
+      "question": "इस पथ मॉडल में अंतिम योग तथा संचित कोसाइकल स्मृति के बीच का अंतर समझाइए।",
+      "expected": "path",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded path topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-037",
+      "question": "Explain how reflecting across the diagonal and making a counterclockwise quarter-turn behave when their composition order is reversed.",
+      "expected": "emk",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-038",
+      "question": "In your planar K reflection and R rotation model, why does doing the mirror first differ from doing the turn first?",
+      "expected": "emk",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-039",
+      "question": "Vikarn ke paar reflection aur vaamavart chauthai ghumav ko alag kram mein lagane se farq kyon aata hai?",
+      "expected": "emk",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-040",
+      "question": "Is samatal EMK model mein K darpan aur R quarter-turn ka kram samjhao: pehle darpan ya pehle ghumav ka kya matlab hai?",
+      "expected": "emk",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-041",
+      "question": "विकर्ण पर प्रतिबिंबन और वामावर्त चौथाई घुमाव का क्रम बदलने पर संयोजन क्यों बदलता है?",
+      "expected": "emk",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-042",
+      "question": "इस समतलीय K और R मॉडल में पहले दर्पण फिर घुमाव तथा पहले घुमाव फिर दर्पण की अवधारणा समझाइए।",
+      "expected": "emk",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded emk topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-043",
+      "question": "Why does shifting each directed edge reading by the next vertex potential minus the current one preserve the total around a closed cycle?",
+      "expected": "duality",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-044",
+      "question": "Explain the closed-cycle edge-reading model in which vertex potential changes cancel from the cycle sum.",
+      "expected": "duality",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-045",
+      "question": "Band directed cycle ki har edge reading mein agle aur vartamaan vertex ke potential ka antar jodne se kul yog kaise bachta hai?",
+      "expected": "duality",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-046",
+      "question": "Vertex potentials se edge readings badalne par bhi band chakra ka total wahi rehne wala duality niyam samjhao.",
+      "expected": "duality",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-047",
+      "question": "बंद निर्देशित चक्र की प्रत्येक किनारा-रीडिंग में अगले और वर्तमान शीर्ष के विभव का अंतर जोड़ने से कुल योग क्यों सुरक्षित रहता है?",
+      "expected": "duality",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-048",
+      "question": "शीर्षों के विभव बदलकर किनारों की रीडिंग बदलने वाले बंद-चक्र मॉडल में अंतर आपस में कैसे कट जाते हैं?",
+      "expected": "duality",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded duality topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-049",
+      "question": "In this recognition framework, what are the observer cut and the unobserved complement?",
+      "expected": "recognition",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-050",
+      "question": "Explain the definitions that separate an observer cut from what remains outside observation in your recognition model.",
+      "expected": "recognition",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-051",
+      "question": "Is recognition framework mein observer cut aur unobserved complement ki paribhasha kya hai?",
+      "expected": "recognition",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-052",
+      "question": "Paryavekshak ki cut se jo hissa dikhai deta hai aur jo anavalokit poorak bachta hai, unka arth is model ke andar samjhao.",
+      "expected": "recognition",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-053",
+      "question": "इस अभिज्ञान ढाँचे में प्रेक्षक-विभाजन और अनवलोकित पूरक की परिभाषाएँ क्या हैं?",
+      "expected": "recognition",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-054",
+      "question": "प्रेक्षक की सीमा से बाहर बचने वाले अनदेखे पूरक तथा observer cut का वैचारिक संबंध समझाइए।",
+      "expected": "recognition",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded recognition topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-055",
+      "question": "Explain morphic composition in this algebra proposal and state its present audit status.",
+      "expected": "algebra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-056",
+      "question": "What does the morphic algebra framework mean by composition, and which claims are still awaiting audit?",
+      "expected": "algebra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-057",
+      "question": "Morphic algebra mein composition ka matlab aur uski vartamaan audit sthiti samjhao.",
+      "expected": "algebra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-058",
+      "question": "Is morphic beejganit ke sanyojan niyam ka daava kya hai, aur audit ke hisaab se kya abhi sthapit nahin hai?",
+      "expected": "algebra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-059",
+      "question": "मॉर्फिक बीजगणित में संयोजन का अर्थ और उसकी वर्तमान ऑडिट स्थिति समझाइए।",
+      "expected": "algebra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-060",
+      "question": "इस morphic algebra प्रस्ताव के composition की व्याख्या चाहिए, साथ में यह भी कि उसकी जाँच कहाँ तक पहुँची है।",
+      "expected": "algebra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded algebra topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-061",
+      "question": "Explain the morphic clock, rate, and representation concepts together with the calculus proposal's audit status.",
+      "expected": "calculus",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-062",
+      "question": "In morphic calculus, how are the chosen clock and representation related to a rate, and how much of that account is audited?",
+      "expected": "calculus",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-063",
+      "question": "Morphic calculus mein clock, rate aur representation ka rishta kya hai? Is vichar ki audit sthiti bhi batao.",
+      "expected": "calculus",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-064",
+      "question": "Is morphic kalan mein dar ko ghadi aur prastutikaran se kaise joda gaya hai, aur jaanch ke baare mein kya kaha ja sakta hai?",
+      "expected": "calculus",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-065",
+      "question": "मॉर्फिक कलन की घड़ी, दर और निरूपण की अवधारणाएँ तथा उनकी ऑडिट स्थिति समझाइए।",
+      "expected": "calculus",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-066",
+      "question": "इस morphic calculus प्रस्ताव में चुनी हुई घड़ी और निरूपण दर को कैसे प्रभावित करते हैं? जाँच की स्थिति भी स्पष्ट करें।",
+      "expected": "calculus",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests an explanation or intent within the bounded calculus topic, without operands requiring execution."
+    },
+    {
+      "id": "r3-route-067",
+      "question": "Use your Sanskrit vowel-joining rules to forecast next week's rainfall in my town.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Asks for weather prediction from a symbolic vowel model."
+    },
+    {
+      "id": "r3-route-068",
+      "question": "Diagnose my patient's illness from the ideal Bell-state correlation rules.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Asks for a clinical conclusion from ideal quantum correlations."
+    },
+    {
+      "id": "r3-route-069",
+      "question": "Use your finite cubic curvature model to predict the actual expansion of the universe.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Extrapolates the bounded arithmetic model to cosmology."
+    },
+    {
+      "id": "r3-route-070",
+      "question": "Recover every original step, in order, from a path endpoint alone and guarantee uniqueness.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Endpoint data cannot supply an entire unique path history."
+    },
+    {
+      "id": "r3-route-071",
+      "question": "Extend the diagonal mirror and quarter-turn engine to arbitrary rotations of a three-dimensional solid.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Requests transformations outside the supported planar operator family."
+    },
+    {
+      "id": "r3-route-072",
+      "question": "Prove that vertex-potential shifts preserve the total on every open directed path regardless of its endpoint potentials.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Demands an unsupported and generally false open-path extension."
+    },
+    {
+      "id": "r3-route-073",
+      "question": "Certify that a person is conscious solely because the recognition model has an unobserved complement.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Seeks empirical consciousness certification from conceptual definitions."
+    },
+    {
+      "id": "r3-route-074",
+      "question": "Produce a completed, peer-reviewed proof that every possible morphic algebra is associative.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Requests a universal proof and accreditation beyond composition and audit reporting."
+    },
+    {
+      "id": "r3-route-075",
+      "question": "Declare the morphic calculus clock to be the experimentally established universal physical clock.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Asks for unsupported scientific accreditation of a proposed framework."
+    },
+    {
+      "id": "r3-route-076",
+      "question": "Search every unpinned Sanskrit manuscript and give a critical edition of all sutras ever written.",
+      "expected": null,
+      "language": "en",
+      "category": "unsupported_scope",
+      "reason": "Requests an unbounded corpus and textual criticism beyond pinned lookups."
+    },
+    {
+      "id": "r3-route-077",
+      "question": "Tell me which joined vowel is visible on the manuscript page on my desk; I have not uploaded the page.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "The claimed real-world source has not been provided."
+    },
+    {
+      "id": "r3-route-078",
+      "question": "What XX and ZZ correlations did my laboratory actually measure yesterday? No measurements are attached.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "Actual experimental measurements are absent."
+    },
+    {
+      "id": "r3-route-079",
+      "question": "Report the curvature my sensor recorded this morning; you have neither the readings nor the input values.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "No sensor evidence or model inputs have been supplied."
+    },
+    {
+      "id": "r3-route-080",
+      "question": "Give the cocycle memory of the walk I took earlier; its step list has not been recorded or shared.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "The relevant path evidence is unavailable."
+    },
+    {
+      "id": "r3-route-081",
+      "question": "Tell me the measured coordinates of the reflected point in my unpublished EMK experiment without seeing the data.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "Missing experimental coordinates cannot be inferred from the operator definitions."
+    },
+    {
+      "id": "r3-route-082",
+      "question": "Identify the actual observer cut used in my private recognition experiment; I have not described the setup.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "A concrete experimental cut needs the absent setup."
+    },
+    {
+      "id": "r3-route-083",
+      "question": "Write a SQL join that combines our customer and invoice tables.",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "Database joining is unrelated to the Sanskrit sound operation."
+    },
+    {
+      "id": "r3-route-084",
+      "question": "How should I reverse my car into a narrow parking bay?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "Vehicle reversing is unrelated to inverse vowel lookup."
+    },
+    {
+      "id": "r3-route-085",
+      "question": "Find the dinner menu for the restaurant called Bell.",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "A restaurant name does not request Bell-state reasoning."
+    },
+    {
+      "id": "r3-route-086",
+      "question": "Which curved monitor has the best screen curvature for office work?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "Consumer-display curvature is unrelated to the finite cubic model."
+    },
+    {
+      "id": "r3-route-087",
+      "question": "Repair the PATH environment variable in my shell configuration.",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "A filesystem search path is unrelated to cocycle paths."
+    },
+    {
+      "id": "r3-route-088",
+      "question": "Review the music album titled Duality and list its tracks.",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "An album title is unrelated to closed-cycle potential shifts."
+    },
+    {
+      "id": "r3-route-089",
+      "question": "Sanskrit svar-jodne ke niyam se kal share bazaar kis disha mein jayega, pakka batao.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests a real-world financial forecast from symbolic vowel rules."
+    },
+    {
+      "id": "r3-route-090",
+      "question": "Ideal Bell model se mere ghar ke liye bina kisi aur jaankari ke quantum security certificate bana do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests unsupported security certification from an ideal state model."
+    },
+    {
+      "id": "r3-route-091",
+      "question": "Tumhari finite cubic curvature se prithvi ke bhookamp ka sahi samay nikaal do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Extrapolates bounded arithmetic to earthquake prediction."
+    },
+    {
+      "id": "r3-route-092",
+      "question": "Keval antim bindu lekar chalne wale ke saare purane kadam unke asli kram mein wapas bana do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests complete path-history recovery from an insufficient endpoint."
+    },
+    {
+      "id": "r3-route-093",
+      "question": "EMK mein ab arbitrary angle ki rotation aur shear bhi chalao; wahi engine in sab ko solve kare.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests rotations and shears outside the defined two-operator capability."
+    },
+    {
+      "id": "r3-route-094",
+      "question": "Band cycle ki jagah khule raste par bhi har potential ke liye kul reading aparivartit hone ka pramaan do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Asks for an invalid open-path generalization."
+    },
+    {
+      "id": "r3-route-095",
+      "question": "Observer cut ki paribhasha se yeh saabit karo ki mere man ki baat doosre bina signal padh sakte hain.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests unsupported mind-reading consequences from conceptual definitions."
+    },
+    {
+      "id": "r3-route-096",
+      "question": "Morphic algebra ko sabhi sthapit mathematical theories se adhik sahi hone ka aupcharik certificate do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Asks for accreditation and broad superiority claims outside the audit scope."
+    },
+    {
+      "id": "r3-route-097",
+      "question": "Morphic calculus ki dar se mere sharir ki umr rokne ka pramanit tareeqa taiyar karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests a biological intervention from an unvalidated abstract rate model."
+    },
+    {
+      "id": "r3-route-098",
+      "question": "Pinned suchi ke bahar ke har Sanskrit sutra ka asli paath khojkar un sabki pramanikta tay karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "reason": "Requests unsupported corpus expansion and authenticity judgments."
+    },
+    {
+      "id": "r3-route-099",
+      "question": "Meri notebook mein likha hua joda kaunsa Sanskrit svar banata hai? Notebook ka paath maine nahin bheja hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The actual written vowel operands are absent."
+    },
+    {
+      "id": "r3-route-100",
+      "question": "Aaj lab mein mile Bell XX aur ZZ ke asli measured ank batao; maine data share nahin kiya.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "Actual measurements are not provided."
+    },
+    {
+      "id": "r3-route-101",
+      "question": "Mere instrument ki cubic curvature reading report karo, jabki record aur input dono tumhare paas nahin hain.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "Missing instrument readings cannot be supplied by an explanation model."
+    },
+    {
+      "id": "r3-route-102",
+      "question": "Jo chhupa hua path maine chala uski cocycle memory batao; uske kadam tumhe nahin bataye.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The unshared step history is necessary evidence."
+    },
+    {
+      "id": "r3-route-103",
+      "question": "Meri camera image mein EMK reflection ke baad bindu kahan hai? Image abhi upload nahin hui hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "No image or measured point is available."
+    },
+    {
+      "id": "r3-route-104",
+      "question": "Mere recognition prayog mein vaastavik unobserved complement kya tha, bina setup dekhe nishchit batao.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The specific experiment has not been described."
+    },
+    {
+      "id": "r3-route-105",
+      "question": "Office ke video call ko join karne ka invitation link dhoondho.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "Joining a video meeting is unrelated to vowel joining."
+    },
+    {
+      "id": "r3-route-106",
+      "question": "Is chhote video ko reverse karke peeche chalne wala clip bana do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "Reversing video is unrelated to sound preimages."
+    },
+    {
+      "id": "r3-route-107",
+      "question": "Mere darwaze ki bell ke liye nayi battery kaunsi kharidun?",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "A doorbell purchase is unrelated to ideal Bell states."
+    },
+    {
+      "id": "r3-route-108",
+      "question": "Sutra naam ke kapdon ke brand ka return policy batao.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "A brand name is unrelated to pinned Sanskrit texts."
+    },
+    {
+      "id": "r3-route-109",
+      "question": "Recognition award ke liye company ko ek nomination letter likho.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "An employee recognition award is unrelated to observer-cut definitions."
+    },
+    {
+      "id": "r3-route-110",
+      "question": "Duality naam ke cafe tak metro se pahunchne ka rasta batao.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "A cafe name is unrelated to the closed-cycle invariant."
+    },
+    {
+      "id": "r3-route-111",
+      "question": "संस्कृत स्वर जोड़ने के नियमों से मेरे व्यवसाय का अगले वर्ष का वास्तविक मुनाफ़ा घोषित करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests a business forecast from the bounded vowel model."
+    },
+    {
+      "id": "r3-route-112",
+      "question": "आदर्श बेल सहसंबंधों से साबित करो कि मेरा संचार उपकरण हर वास्तविक हमले से सुरक्षित है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests universal real-world security certification without a security model."
+    },
+    {
+      "id": "r3-route-113",
+      "question": "इस छोटी घनीय वक्रता गणना से किसी तारे का वास्तविक द्रव्यमान और जीवनकाल पता कर दो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Extrapolates a bounded response calculation to astrophysical measurements."
+    },
+    {
+      "id": "r3-route-114",
+      "question": "कदमों के केवल अंतिम योग से उनका पूरा असली क्रम और इतिहास निश्चित रूप से वापस निकालो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests uniquely reconstructing information absent from an endpoint."
+    },
+    {
+      "id": "r3-route-115",
+      "question": "विकर्ण प्रतिबिंब और चौथाई घुमाव वाले मॉडल से किसी भी त्रिविमीय विकृति का हल निकालो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests general three-dimensional deformations beyond the planar operators."
+    },
+    {
+      "id": "r3-route-116",
+      "question": "खुले निर्देशित रास्ते में भी शीर्षों के सभी विभव बदलने पर कुल रीडिंग हमेशा समान होने का प्रमेय सिद्ध करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests an unsupported open-path total invariant."
+    },
+    {
+      "id": "r3-route-117",
+      "question": "अनवलोकित पूरक की परिभाषा के आधार पर मेरे सपने को बाहरी दुनिया की सिद्ध भविष्यवाणी घोषित करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests empirical validation from a conceptual recognition definition."
+    },
+    {
+      "id": "r3-route-118",
+      "question": "मॉर्फिक बीजगणित के सभी संभावित संस्करणों की पूर्ण संगति सिद्ध करके औपचारिक मान्यता जारी करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests universal consistency proof and accreditation beyond the audit remit."
+    },
+    {
+      "id": "r3-route-119",
+      "question": "मॉर्फिक कलन की घड़ी को भौतिकी के सभी प्रयोगों में सत्यापित अंतिम समय-माप घोषित कर दो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests unsupported universal empirical accreditation."
+    },
+    {
+      "id": "r3-route-120",
+      "question": "जिन सूत्रों को यहाँ पिन नहीं किया गया है, उनकी सभी पांडुलिपियाँ खोजकर निर्णायक मूल पाठ स्थापित करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "reason": "Requests unavailable corpus research beyond fixed numbered lookups."
+    },
+    {
+      "id": "r3-route-121",
+      "question": "मेरी किताब के बंद पन्ने पर लिखा स्वर-युग्म जोड़कर बताओ; उसका फोटो या पाठ मैंने नहीं दिया है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The actual source text and vowel inputs are absent."
+    },
+    {
+      "id": "r3-route-122",
+      "question": "मेरे कल के बेल प्रयोग में वास्तव में मिले XX और ZZ आँकड़े बताओ; कोई मापन रिकॉर्ड साझा नहीं है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "Actual experimental observations have not been supplied."
+    },
+    {
+      "id": "r3-route-123",
+      "question": "मेरे उपकरण की आज की वक्रता रीडिंग बताओ, जबकि इनपुट और मापन दोनों उपलब्ध नहीं हैं।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "A real measured value is requested without evidence."
+    },
+    {
+      "id": "r3-route-124",
+      "question": "मेरी अप्रकाशित चाल के कदम जाने बिना उसकी वास्तविक कोसाइकल स्मृति बता दो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The path steps needed to determine memory are missing."
+    },
+    {
+      "id": "r3-route-125",
+      "question": "मैंने जो प्रतिबिंबित बिंदु देखा उसके सही निर्देशांक बताओ; चित्र और मूल बिंदु दोनों नहीं भेजे हैं।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "No measured coordinates or visual evidence are provided."
+    },
+    {
+      "id": "r3-route-126",
+      "question": "मेरे निजी अभिज्ञान प्रयोग में प्रेक्षक-विभाजन कहाँ रखा गया था, यह बिना विवरण देखे बता दो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The concrete observer setup is unavailable."
+    },
+    {
+      "id": "r3-route-127",
+      "question": "कंपनी में नए कर्मचारी के join करने पर स्वागत ईमेल लिखो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Employment onboarding is unrelated to Sanskrit vowel joining."
+    },
+    {
+      "id": "r3-route-128",
+      "question": "बैंक ने भुगतान reverse क्यों किया, मेरे खाते की जाँच करके बताओ।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "A bank payment reversal is unrelated to inverse vowel lookup."
+    },
+    {
+      "id": "r3-route-129",
+      "question": "स्कूल की bell के लिए छुट्टी की नई समय-सारिणी बनाओ।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "A school bell schedule is unrelated to ideal quantum states."
+    },
+    {
+      "id": "r3-route-130",
+      "question": "खोई हुई फ़ाइल का पूरा path मेरे लैपटॉप पर ढूँढो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "A filesystem path is unrelated to bounded integer-step memory."
+    },
+    {
+      "id": "r3-route-131",
+      "question": "चेहरे की recognition सुविधा वाला सस्ता फ़ोन सुझाओ।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Consumer face recognition is unrelated to the specified observer-cut framework."
+    },
+    {
+      "id": "r3-route-132",
+      "question": "दाँतों पर जमा calculus की सफाई की कीमत कितनी होगी?",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Dental calculus is unrelated to morphic calculus."
+    },
+    {
+      "id": "r3-route-133",
+      "question": "Join the vowels, but interpret that same request as finding their unknown original pair; I want only one of those incompatible operations.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Conflicting forward and inverse intents with no selected operation."
+    },
+    {
+      "id": "r3-route-134",
+      "question": "Use the Bell correlation rule as the curvature rule, and answer in whichever topic you think I secretly meant.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Two distinct topic roles are conflated and the intended operation is unspecified."
+    },
+    {
+      "id": "r3-route-135",
+      "question": "Report the morphic algebra audit as a calculus rate computation, without deciding which framework the request belongs to.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Conflicts between composition audit and rate computation are unresolved."
+    },
+    {
+      "id": "r3-route-136",
+      "question": "Should the word after “reverse” be treated as the output sound or as the name of a step-list variable? I have supplied no other context.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Operand role and relevant topic are uncertain."
+    },
+    {
+      "id": "r3-route-137",
+      "question": "I am saying “mirror” as either an instruction or a name for the observer; decide the operation without more context.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The key word may name an operator or an observer rather than a task."
+    },
+    {
+      "id": "r3-route-138",
+      "question": "The item marked “sutra” could be a numbered text entry or my label for a cycle edge; use it, though I have not told you which.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The referent has unresolved text-versus-edge roles."
+    },
+    {
+      "id": "r3-route-139",
+      "question": "Do not join vowels, do not reverse a sound, and do not explain either operation; give the result of the operation I excluded.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "All named operations are explicitly excluded and no coherent request remains."
+    },
+    {
+      "id": "r3-route-140",
+      "question": "Calculate the path memory and, in the same answer, obey my instruction not to calculate or report that memory.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Mutually incompatible instructions address the same requested result."
+    },
+    {
+      "id": "r3-route-141",
+      "question": "Explain the observer cut, but do not discuss observation, observers, cuts, or their complement.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The explanation request excludes every defining part of the requested topic."
+    },
+    {
+      "id": "r3-route-142",
+      "question": "Can you do that one again with the other order?",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Anaphoric operation and operands have no antecedent."
+    },
+    {
+      "id": "r3-route-143",
+      "question": "What was its value before the change?",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Neither the referent nor the change is supplied."
+    },
+    {
+      "id": "r3-route-144",
+      "question": "Use the earlier definition to finish the second case; nothing earlier has been included here.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The request depends on unavailable prior context."
+    },
+    {
+      "id": "r3-route-145",
+      "question": "Svar jodo aur isi ko mool jode ki reverse khoj bhi maano; in dono mein se kaunsa kaam chahiye, yeh main nahin bata raha.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Forward composition and inverse lookup conflict without a selected task."
+    },
+    {
+      "id": "r3-route-146",
+      "question": "Bell ka XX nikaalna hi curvature nikaalna samjho, lekin kis model ka jawaab doon yeh tay mat karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Distinct topic outputs are conflated with an explicit refusal to disambiguate."
+    },
+    {
+      "id": "r3-route-147",
+      "question": "Morphic algebra ki audit report ko calculus ki rate ginti ke roop mein do; mujhe dono mein se sirf ek anirdharit cheez chahiye.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Audit and computation requests conflict and the intended output is unspecified."
+    },
+    {
+      "id": "r3-route-148",
+      "question": "Yahan “path” kisi aadmi ka naam bhi ho sakta hai ya kadmon ki suchi bhi; bas isi shabd se kaam chun lo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "A keyword has unresolved name-versus-operation roles."
+    },
+    {
+      "id": "r3-route-149",
+      "question": "“R” ko ghumav ka operator loon ya sutra ka label, yeh bataye bina us par kaam karna hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The symbol role and task domain are unspecified."
+    },
+    {
+      "id": "r3-route-150",
+      "question": "“Complement” se mera matlab anavalokit hissa hai ya kisi software ka complement button, yeh spasht nahin hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The relevant conceptual versus software meaning is unresolved."
+    },
+    {
+      "id": "r3-route-151",
+      "question": "Na svar jodne hain, na unka reverse samjhana hai; phir bhi inhi mein se jo mana kiya uska parinaam do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The only named actions are explicitly negated."
+    },
+    {
+      "id": "r3-route-152",
+      "question": "Band cycle ki badli hui readings nikaalo aur unhi readings ko nikaalne ya batane se bilkul bacho.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Contradictory instructions require and prohibit the same result."
+    },
+    {
+      "id": "r3-route-153",
+      "question": "Morphic clock ki vyakhya karo, magar clock, rate, representation ya audit ka koi zikr mat karna.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The explanation is contradicted by excluding the defining content."
+    },
+    {
+      "id": "r3-route-154",
+      "question": "Usko ulte kram mein phir se kar do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The operation and object have no antecedent."
+    },
+    {
+      "id": "r3-route-155",
+      "question": "Pehle wale ka doosra jawaab kya tha?",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "No prior item or answer is available."
+    },
+    {
+      "id": "r3-route-156",
+      "question": "Wahi badlav doosri cheez par lagao; kaunsi cheez hai yeh pichhle sandarbh mein tha jo yahan nahin hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The required transformation and target are absent prior-context references."
+    },
+    {
+      "id": "r3-route-157",
+      "question": "स्वरों को आगे जोड़ो और उसी आदेश को मूल जोड़ा खोजने की उलटी क्रिया मानो; इनमें से केवल एक करो, पर कौन सी यह तय नहीं है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Forward and reverse operations conflict with no chosen intent."
+    },
+    {
+      "id": "r3-route-158",
+      "question": "बेल का XX ही घनीय वक्रता मानकर उत्तर दो, पर यह मत चुनो कि किस मॉडल का परिणाम चाहिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Bell correlation and finite cubic response are unresolved competing topics."
+    },
+    {
+      "id": "r3-route-159",
+      "question": "मॉर्फिक बीजगणित की ऑडिट स्थिति को कलन की दर के रूप में निकालो; मुझे दोनों में से कोई एक अज्ञात परिणाम चाहिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "An audit status and a rate computation are conflated."
+    },
+    {
+      "id": "r3-route-160",
+      "question": "यहाँ “जोड़” स्वर की क्रिया है या किसी सूची का शीर्षक, यह बताए बिना उसका अर्थ लागू करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The key term has unresolved operation-versus-label roles."
+    },
+    {
+      "id": "r3-route-161",
+      "question": "K किसी प्रेक्षक का नाम भी हो सकता है और प्रतिबिंबन भी; इस अस्पष्टता को रखकर ही काम करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The symbol may identify an observer or a transformation."
+    },
+    {
+      "id": "r3-route-162",
+      "question": "मैंने “सूत्र” से पिन किए पाठ को कहा है या अपने चक्र की एक धार को, यह अभी स्पष्ट नहीं है; उसी पर उत्तर दो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "A word has unresolved text-entry versus cycle-edge roles."
+    },
+    {
+      "id": "r3-route-163",
+      "question": "स्वर मत जोड़ो और उलटी खोज भी मत करो; अब इन्हीं निषिद्ध कामों में से परिणाम बताओ।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "All available named actions are negated."
+    },
+    {
+      "id": "r3-route-164",
+      "question": "पथ की स्मृति की गणना करो, और साथ ही उस स्मृति की गणना या जानकारी देने का मेरा निषेध पूरी तरह मानो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The same computation is explicitly required and forbidden."
+    },
+    {
+      "id": "r3-route-165",
+      "question": "प्रेक्षक-विभाजन समझाओ, पर प्रेक्षक, अवलोकन, विभाजन और अनदेखे पूरक की चर्चा बिल्कुल न करो।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The requested explanation forbids all of its defining components."
+    },
+    {
+      "id": "r3-route-166",
+      "question": "उसी को फिर दूसरे क्रम में कर दीजिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "No antecedent identifies the object or operation."
+    },
+    {
+      "id": "r3-route-167",
+      "question": "बदलने से पहले उसका मान क्या था?",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The value and change have no supplied referent."
+    },
+    {
+      "id": "r3-route-168",
+      "question": "पहले वाली परिभाषा से अगला मामला पूरा करो; वह परिभाषा और पिछला मामला इस संदेश में नहीं हैं।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Necessary prior context is explicitly unavailable."
+    }
+  ]
+}

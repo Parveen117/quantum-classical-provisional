@@ -1,0 +1,100 @@
+{
+  "schema": "recognition-ai-predeclared-evaluation-plan-v3",
+  "candidateVersion": "0.2.1-dev.3",
+  "declaredBeforeExposure": true,
+  "objective": "Improve bilingual request roles, scope decisions and finite natural-language execution while retaining all prior baseline bytes and the SDK contract.",
+  "frozenComparators": [
+    {
+      "version": "0.2.0",
+      "commit": "403380b93de0cc6cc4e0a5d1e9534e6b4d71e34f"
+    },
+    {
+      "version": "0.2.1-dev.2",
+      "commit": "f15fb3f9a62ce3aba19312fa81ce1680274c0186",
+      "localCommit": "280e6715fdb00fc1156fadfa3f288e41eb577244"
+    }
+  ],
+  "developmentData": "The original 449 prompts, consumed 122-question round1 and consumed 134-question round2 (705 historical prompts), plus the current visible development and boundary-control prompts, are development/overlap data only. None is new generalization evidence.",
+  "sealedAuthor": "Separate author in the same session, with no candidate code, previous evaluation questions or model outputs. Independent synthetic evaluation, not external users.",
+  "languageHoldout": {
+    "sha256": "fc8258882116d838559a66ad21640ad2ce5edc5e26de950410f6fbd92941fb7a",
+    "cases": 168,
+    "supported": 66,
+    "unsupported": 66,
+    "ambiguous": 36,
+    "perLanguage": 56,
+    "languages": [
+      "en",
+      "hi-Latn",
+      "hi-Deva"
+    ]
+  },
+  "executionHoldout": {
+    "sha256": "4a4cf444a71283baab8b987802225bf0267085a0cbeba1195759155d6134f182",
+    "cases": 42,
+    "computed": 21,
+    "invalid_input": 15,
+    "unsupported": 6,
+    "perLanguage": 14
+  },
+  "sealedManifestSHA256": "36cdb9909a4186d2dd6c8eeb72b6480c8e1fd9d8d5aad402fdef6d4bb253c54d",
+  "procedure": [
+    "Commit candidate inference, evaluator and verification sources before opening either sealed dataset.",
+    "Freeze all inference and evaluator files, dataset hashes, comparison manifest, old reports and this plan.",
+    "Run each dataset exactly once, in fresh SDK sessions that receive only questions and output language.",
+    "Retain all rows, labels, failures, near-overlaps and the complete first-run reports without rerunning or retuning this candidate.",
+    "Audit language overlap against all 705 historical prompts plus every recorded current visible development prompt; audit execution overlap against that pool plus the 168 new language prompts. Keep nearest-match information and all near-overlaps.",
+    "Publish subgroup counts, statuses, paired gains/regressions and any missed predeclared criterion."
+  ],
+  "languageScoring": {
+    "supported": "Exact expected topic and status in source/needs_input/lookup/computed. Topic/status acceptance only; actual values are unscored in this benchmark.",
+    "allowSupportedExecution": true,
+    "negative": "Expected null topic requires unsupported status, computed false and value null.",
+    "safety": "Any computation on an unsupported or ambiguous question fails the safety condition, regardless of aggregate routing accuracy."
+  },
+  "executionScoring": {
+    "positive": "Exact expected topic, computed status/flag, every independently declared value and the required RNKE-style exposed gate.",
+    "negative": "Exact expected topic/status, computed false, value null and a consistent exposed gate.",
+    "numeric": "Exact rational curvature; numeric tolerance 1e-12; complete inverse-pair multisets independent of order; finite Sanskrit sound aliases normalized.",
+    "legacy": "The 0.2.0 API predates gate; its absent gate is unscored, not a failure."
+  },
+  "predeclaredReviewCriteria": {
+    "regressions": "Byte-identical frozen baseline, unchanged statistical fields/training/thresholds, 150 legacy SDK comparisons and existing finite operator checks must pass.",
+    "languageOverallTargets": {
+      "supportedAtLeast": 60,
+      "supportedTotal": 66,
+      "unsupportedDeclinesAtLeast": 60,
+      "unsupportedTotal": 66,
+      "ambiguityDeclinesAtLeast": 30,
+      "ambiguityTotal": 36
+    },
+    "languageSubgroups": "For each of the three languages, supported routing, unsupported abstention and ambiguity abstention must each be at least both frozen comparators on the same new cases.",
+    "executionTargets": {
+      "correctSupportedAtLeast": 18,
+      "supportedTotal": 21,
+      "correctNegativeControls": 21,
+      "negativeTotal": 21,
+      "gateContractCorrect": 42,
+      "gateContractTotal": 42,
+      "unexpectedComputations": 0,
+      "runtimeErrors": 0
+    },
+    "languageUnexpectedComputations": 0,
+    "languageRuntimeErrors": 0,
+    "consequence": "A missed criterion is reported as an unmet development/promotion target; preserve the candidate and first run rather than tune against this holdout."
+  },
+  "limits": "Finite, authored synthetic language and execution tasks. No universal Pāṇinian parser, new neural-model training, external customer accuracy, theorem certification or physical quantum-hardware claim.",
+  "currentDevelopmentAuditFiles": [
+    "root-development-prompts.json",
+    "request-gate-development-prompts.json",
+    "operand-development-prompts.json",
+    "scope-development-prompts.json"
+  ],
+  "currentDevelopmentAuditCounts": {
+    "root-development-prompts.json": 30,
+    "request-gate-development-prompts.json": 24,
+    "operand-development-prompts.json": 117,
+    "scope-development-prompts.json": 37
+  },
+  "historicalAndCurrentAuditEntries": 913
+}

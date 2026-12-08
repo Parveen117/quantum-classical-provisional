@@ -1,0 +1,37 @@
+{
+  "schema": "recognition-ai-git-publication-v1",
+  "repository": "Parveen117/quantum-classical-provisional",
+  "branch": "codex/recognition-ai-intent-evidence-20261208",
+  "explanation": "GitHub connector commit metadata differs from local git metadata. Exact tree and blob equality binds the public snapshots to the locally evaluated candidates. Branch updates use an expected-head lease without force.",
+  "snapshots": [
+    {
+      "candidate": "0.2.1-dev",
+      "localCommit": "41c26f10ba2ecd37a67525717dcb78c2b00ee89e",
+      "remoteCommit": "0b3b1203df91c5919e6a2204427ed3e3aa691b9b",
+      "tree": "81a17a85e5bb1c2cdcd93c440b66313192bddad0",
+      "remoteParent": "18c00e96d7871872a44f3342248c4a88360f93f4",
+      "blobHashesVerified": 26,
+      "existingBaselineBlobsReused": 14,
+      "remoteTreeEqualityVerified": true
+    },
+    {
+      "candidate": "0.2.1-dev.2",
+      "localCommit": "280e6715fdb00fc1156fadfa3f288e41eb577244",
+      "remoteCommit": "f15fb3f9a62ce3aba19312fa81ce1680274c0186",
+      "tree": "802c1658c52130c9b5d7e85b44fc4645dec7a53c",
+      "remoteParent": "0b3b1203df91c5919e6a2204427ed3e3aa691b9b",
+      "blobHashesVerified": 22,
+      "remoteTreeEqualityVerified": true
+    },
+    {
+      "candidate": "0.2.1-dev.3",
+      "localCommit": "74d6894399cdd565959cde5354f3b5751e3cccf8",
+      "remoteCommit": "99a9b5454b54860904e11ad33f78b13bf6dc1a56",
+      "tree": "5e047009baa158a6faec39f7c6a007be448f7173",
+      "remoteParent": "56d1147c451f96c423e450de28225a807c6688ea",
+      "blobHashesVerified": 33,
+      "existingComparisonBlobsReused": 3,
+      "remoteTreeEqualityVerified": true
+    }
+  ]
+}

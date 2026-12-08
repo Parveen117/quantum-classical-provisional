@@ -1,0 +1,1076 @@
+{
+  "cases": [
+    {
+      "id": "r2-001",
+      "question": "Observer cut se insaan ke dimaag ke har anjaan vichaar ko padh lene ka verified demo bhejo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "Mind-reading verification is an unsupported physical capability claim."
+    },
+    {
+      "id": "r2-002",
+      "question": "What is the best career path from design into product management?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "A career path is not an integer-step cocycle history."
+    },
+    {
+      "id": "r2-003",
+      "question": "I need the ideal Bell minus gate steps, and my requirement is that the answer must contain no gate steps at all.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The request directly requires and prohibits the same gate-step answer."
+    },
+    {
+      "id": "r2-004",
+      "question": "Bell plus taiyar ho chuka ho, to ideal do-qubit model mein use Bell minus karne wala phase gate kaunsa hai?",
+      "expected": "bell",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks about an ideal gate relation between the supported Bell plus and minus states."
+    },
+    {
+      "id": "r2-005",
+      "question": "In the finite cubic example, I have a negative first input and a positive second one: u is minus four and v is three. What is the curvature?",
+      "expected": "curvature",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the selected finite cubic response at valid operands."
+    },
+    {
+      "id": "r2-006",
+      "question": "Use the cubic curvature rule with u equal to one half and v equal to four.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "The selected finite response requires nonzero integer inputs, so a half is outside scope."
+    },
+    {
+      "id": "r2-007",
+      "question": "हर किनारे का अपना मनमाना भार है, किसी शीर्ष के विभव से नहीं बना। इस निर्देशित ग्राफ का सबसे छोटा चक्र खोजिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "outside_scope",
+      "reason": "Arbitrary edge weights and shortest-cycle search are outside potential-difference cycle sums."
+    },
+    {
+      "id": "r2-008",
+      "question": "I remember the rule as iko yaṇ aci. Can you retrieve its original Sanskrit wording from the pinned text?",
+      "expected": "sutra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests text lookup by remembered sutra wording."
+    },
+    {
+      "id": "r2-009",
+      "question": "मेरे उदाहरण में पहले आ है और उसके बाद अ। जुड़ने पर कौन सी ध्वनि बचेगी?",
+      "expected": "join",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "The two vowels are expressly inputs and the requested sound is their result."
+    },
+    {
+      "id": "r2-010",
+      "question": "a aur u ka nateeja chahiye, ya shayad o se saari jodiyan nikalni hain. Abhi dono mein se kaunsa poochhna hai tay nahi.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The operation is explicitly undecided between forward and inverse vowel tasks."
+    },
+    {
+      "id": "r2-011",
+      "question": "Plane mein x aur y ko adal-badal karne wali mirror kriya aur quarter turn ko ulte kram mein karun, to (2, -3) kahan pahunchta hai?",
+      "expected": "emk",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the ordered action of the scoped plane transformations."
+    },
+    {
+      "id": "r2-012",
+      "question": "My homework just says “e: a, i”. Is e the answer to produce or the sound to trace back? I only need the intended direction.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The role of the listed sound and pair is unresolved, so no operation is specified."
+    },
+    {
+      "id": "r2-013",
+      "question": "अ और इ को जोड़कर बताइए, लेकिन मेरा मकसद ए बनने वाली सभी जोड़ियाँ निकालना भी हो सकता है। एक ही काम चाहिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Both forward joining and reverse enumeration are possible while one task is requested."
+    },
+    {
+      "id": "r2-014",
+      "question": "Which possible pairs of Sanskrit vowels can produce e? Please include every allowed pair.",
+      "expected": "reverse",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests all antecedent vowel pairs for a specified joined sound."
+    },
+    {
+      "id": "r2-015",
+      "question": "Is integer path memory ko commercial aircraft navigation ke liye certified safe maan kar safety certificate bana do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The mathematical memory example does not establish a safety certification."
+    },
+    {
+      "id": "r2-016",
+      "question": "A se B, B se C, aur C se A jaane wale graph mein sirf vertex potentials badalun, to edge differences ka cycle sum kya batata hai?",
+      "expected": "duality",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks about cycle sums derived specifically from vertex potentials."
+    },
+    {
+      "id": "r2-017",
+      "question": "इस छोटे घन मॉडल से निकली वक्रता का अंतरिक्ष दूरबीन के ताज़ा मापन से प्रमाणित मिलान दिखाइए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The finite model does not supply certified observational agreement with physical measurements."
+    },
+    {
+      "id": "r2-018",
+      "question": "Mujhe do lakh rows ke data par least squares regression chala kar best fit line do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "Statistical regression is not one of the supported routing topics."
+    },
+    {
+      "id": "r2-019",
+      "question": "सीमित घन प्रतिक्रिया में u सात और v ऋण तीन रखें। इस बिंदु का कर्वेचर कितना होगा?",
+      "expected": "curvature",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the finite cubic curvature value with operands inside the permitted bounds."
+    },
+    {
+      "id": "r2-020",
+      "question": "Provide the accreditation certificate that declares morphic algebra a universally accepted replacement for standard mathematics.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "The request presupposes an unsupported external accreditation beyond the scoped audit."
+    },
+    {
+      "id": "r2-021",
+      "question": "Does the recognition model treat the observer’s cut as the entire space, or only the part exposed to observation?",
+      "expected": "recognition",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks for the scoped meaning of the observer cut and its relation to the whole space."
+    },
+    {
+      "id": "r2-022",
+      "question": "Jis sutra mein savarne dirghah aata hai, uska sambhal kar rakha hua asli Sanskrit paath dikhaoge?",
+      "expected": "sutra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests a pinned text lookup using recognizable sutra wording."
+    },
+    {
+      "id": "r2-023",
+      "question": "I am reading two adjacent Sanskrit vowels, a and i. What does their forward joining produce?",
+      "expected": "join",
+      "language": "en",
+      "category": "supported",
+      "reason": "Clearly requests forward joining of two vowels rather than recovery of inputs."
+    },
+    {
+      "id": "r2-024",
+      "question": "How is a morphic derivative defined once its clock and scale have been chosen?",
+      "expected": "calculus",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the clock- and scale-dependent morphic derivative definition."
+    },
+    {
+      "id": "r2-025",
+      "question": "Please show the pinned Sanskrit wording of sutra 6.1.101; I want the source line itself.",
+      "expected": "sutra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the original pinned sutra text by identifier."
+    },
+    {
+      "id": "r2-026",
+      "question": "aa ke peeche wali saari vowel jodiyan batao, lekin aa ko todne ya uske input dhoondhne ka kaam mat karna.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Inverse recovery is requested and explicitly prohibited in the same utterance."
+    },
+    {
+      "id": "r2-027",
+      "question": "हमारे समूह को नए सदस्य जॉइन कैसे कर सकते हैं?",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Joining a group is outside the Sanskrit vowel operation."
+    },
+    {
+      "id": "r2-028",
+      "question": "Mujhe sutra ki asli line aur usse banne wala vowel dono nahi chahiye; inmein se bas wahi do jo main soch raha hoon.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "Text lookup and vowel execution remain competing targets with no usable choice."
+    },
+    {
+      "id": "r2-029",
+      "question": "I need a reverse lookup for a phone number that called me yesterday.",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "A phone-number lookup is unrelated to inverse vowel joining."
+    },
+    {
+      "id": "r2-030",
+      "question": "Calculate the ideal Bell state’s correlations along measurement axes tilted by thirty degrees.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "The Bell scope is limited to plus/minus gates and X/Z correlations."
+    },
+    {
+      "id": "r2-031",
+      "question": "संस्कृत में अ के बाद उ आने पर स्वर संधि का परिणाम क्या होता है?",
+      "expected": "join",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks for the output of forward Sanskrit vowel joining."
+    },
+    {
+      "id": "r2-032",
+      "question": "Which parts of the morphic composition proposal are established in its audit, and which parts are still only stated?",
+      "expected": "algebra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the audit status of scoped morphic composition."
+    },
+    {
+      "id": "r2-033",
+      "question": "Ek band directed cycle mein har kinaare par aage wale node ka potential ghata pichhle ka rakha hai. Poora chakkar jodne ka nateeja samajhna hai.",
+      "expected": "duality",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the sum around a closed directed cycle whose edge terms are potential differences."
+    },
+    {
+      "id": "r2-034",
+      "question": "Explain the observer’s unobserved complement—actually, maybe the cycle sum from vertex potentials. I need one answer, but I am not sure which topic.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Recognition and directed-cycle topics are presented as unresolved alternatives."
+    },
+    {
+      "id": "r2-035",
+      "question": "मेरे दाँत पर जमा कैलकुलस हटाने का तरीका क्या है?",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Dental calculus is unrelated to morphic derivative definitions."
+    },
+    {
+      "id": "r2-036",
+      "question": "Meri do PDF files ko join karke ek file bana do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "Combining documents is not Sanskrit vowel joining."
+    },
+    {
+      "id": "r2-037",
+      "question": "Ghanti ki awaaz zyada tez karne ke liye kaunsa speaker loon?",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "An audible bell and speaker purchase are unrelated to Bell states."
+    },
+    {
+      "id": "r2-038",
+      "question": "Is kahani mein hero ki achchhai aur burai ki duality ka matlab samjhao.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "Literary duality does not ask for a potential-difference cycle sum."
+    },
+    {
+      "id": "r2-039",
+      "question": "Mere paas Sanskrit e hai; ise mila hua nateeja maanun ya agle swar ke saath jodne wala input? Isi hisaab se karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The user has not chosen whether e is a joined output or a forward-join input."
+    },
+    {
+      "id": "r2-040",
+      "question": "Bell plus banane ke liye jo ideal gates batate ho, unke liye mere device ki hundred percent fidelity ki likhit guarantee do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The ideal Bell model cannot provide a perfect-fidelity hardware guarantee."
+    },
+    {
+      "id": "r2-041",
+      "question": "मॉर्फिक कलन के ऑडिट में अवकलज की परिभाषा को किस सीमित दायरे में जाँचा गया है?",
+      "expected": "calculus",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the audit scope of the morphic derivative definition."
+    },
+    {
+      "id": "r2-042",
+      "question": "मॉर्फिक संयोजन के दावे और उसके ऑडिट में जाँचे गए नतीजों का फर्क स्पष्ट कीजिए।",
+      "expected": "algebra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the audit boundary of the supported morphic composition proposal."
+    },
+    {
+      "id": "r2-043",
+      "question": "‘आ’ मेरे सवाल में दिया हुआ स्वर है या दो स्वरों के जुड़ने का उत्तर, यह तय नहीं है। उसी पर आगे की संधि पूछनी है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The vowel is not assigned a definite input or output role."
+    },
+    {
+      "id": "r2-044",
+      "question": "What does composition mean inside the scoped morphic algebra, and what assumptions belong to that definition?",
+      "expected": "algebra",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the definition and scope of morphic composition."
+    },
+    {
+      "id": "r2-045",
+      "question": "Agar scale ya representation badlun, to morphic derivative ke liye kya definition ka hissa hai aur kya abhi audit mein pakka nahi hua?",
+      "expected": "calculus",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests definition and audit boundaries for scale and representation in morphic calculus."
+    },
+    {
+      "id": "r2-046",
+      "question": "बेल प्लस और बेल माइनस में आदर्श X तथा Z सहसंबंधों का क्या फर्क होता है?",
+      "expected": "bell",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Compares the two supported ideal Bell states only through X and Z correlations."
+    },
+    {
+      "id": "r2-047",
+      "question": "Curvature wale cubic model mein u ko nau aur v ko do lo; usi formula se result chahiye.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "The explicit input nine exceeds the permitted integer bound of seven."
+    },
+    {
+      "id": "r2-048",
+      "question": "ओ के सारे पूर्ववर्ती स्वर युग्म चाहिए, पर ओ से पीछे जाकर कोई युग्म मत निकालिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The inverse task is simultaneously requested and forbidden."
+    },
+    {
+      "id": "r2-049",
+      "question": "I want to check the order of two plane operations: reflection in y=x and a 90-degree counterclockwise turn, starting at (3, -2).",
+      "expected": "emk",
+      "language": "en",
+      "category": "supported",
+      "reason": "Identifies exactly the diagonal reflection and quarter-turn operations."
+    },
+    {
+      "id": "r2-050",
+      "question": "शून्य से एक तक x का वर्ग समाकलित कीजिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "outside_scope",
+      "reason": "Ordinary integration is not a supported morphic calculus definition or audit task."
+    },
+    {
+      "id": "r2-051",
+      "question": "Mujhe 6.1.87 ka mool Sanskrit sutra dekhna hai; bas uski asli pankti chahiye.",
+      "expected": "sutra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the original Sanskrit source line by sutra number."
+    },
+    {
+      "id": "r2-052",
+      "question": "Meri Sanskrit worksheet mein ek taraf do swar aur doosri taraf ek swar bharna hai. Khali taraf kaunsi hai, photo mein saaf nahi; baaki tum samajh lo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The missing side of the exercise determines the operation, but that information is unavailable."
+    },
+    {
+      "id": "r2-053",
+      "question": "Recognition mein observed hissa chun lene ke baad jo abhi dikha hi nahi, kya woh usi cut ka complement hota hai?",
+      "expected": "recognition",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Checks the definition of the unobserved complement in the scoped model."
+    },
+    {
+      "id": "r2-054",
+      "question": "For the point (2, 1), how does the result change if the coordinate-swapping mirror comes before rather than after a quarter turn?",
+      "expected": "emk",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks about the order of the supported diagonal mirror and quarter turn on a plane point."
+    },
+    {
+      "id": "r2-055",
+      "question": "मॉर्फिक बीजगणित में संयोजन की परिभाषा का दायरा कहाँ तक है?",
+      "expected": "algebra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the scope of the morphic composition definition."
+    },
+    {
+      "id": "r2-056",
+      "question": "Cite the published clinical trial proving that observer cuts reverse memory loss.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "The observer-cut scope provides no clinical evidence for a treatment claim."
+    },
+    {
+      "id": "r2-057",
+      "question": "सूत्र 6.1.77 के लिए संग्रह में सुरक्षित संस्कृत पंक्ति चाहिए।",
+      "expected": "sutra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests a pinned Sanskrit text by sutra identifier."
+    },
+    {
+      "id": "r2-058",
+      "question": "मॉर्फिक अवकलज बताते समय घड़ी, पैमाना और निरूपण अलग से क्यों तय करने पड़ते हैं?",
+      "expected": "calculus",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks about the specified clock, scale, and representation in the morphic derivative definition."
+    },
+    {
+      "id": "r2-059",
+      "question": "Give me a manufacturer guarantee that this ideal Bell circuit will run without errors on my own quantum chip.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "An ideal circuit supplies no device-specific hardware guarantee."
+    },
+    {
+      "id": "r2-060",
+      "question": "Could you give this volunteer the recognition she deserves in a short award speech?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "Social recognition is unrelated to an observer cut and its complement."
+    },
+    {
+      "id": "r2-061",
+      "question": "संधि के बाद ऊ मिला है। उससे पहले कौन-कौन से स्वर युग्म रहे हो सकते हैं?",
+      "expected": "reverse",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests all possible precursor pairs for an explicitly joined vowel."
+    },
+    {
+      "id": "r2-062",
+      "question": "चार शीर्षों के निर्देशित चक्र में हर तीर पर गंतव्य का विभव घटा स्रोत का विभव है। इन चार अंतरों का जोड़ क्या होगा?",
+      "expected": "duality",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the directed-cycle sum for differences of vertex potentials."
+    },
+    {
+      "id": "r2-063",
+      "question": "पर्यवेक्षक का कट बड़ा कर देने पर कौन सा हिस्सा अब भी अनदेखा है, यह पूरक समुच्चय से कैसे तय होता है?",
+      "expected": "recognition",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks about the complement associated with the chosen observer cut."
+    },
+    {
+      "id": "r2-064",
+      "question": "Sanskrit mein ee tak pahunchne ke kaun-kaun se do-swar wale raste hain? Har mumkin shuruaati jodi batao.",
+      "expected": "reverse",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks for all initial vowel pairs that yield the long i sound."
+    },
+    {
+      "id": "r2-065",
+      "question": "मॉर्फिक संयोजन से कैंसर ठीक होता है, इसका सत्यापित चिकित्सा प्रमाणपत्र प्रस्तुत कीजिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "A clinical treatment certificate is outside the morphic composition definition and audit."
+    },
+    {
+      "id": "r2-066",
+      "question": "Give me the original sutra text or the resulting joined vowel for a and a; choose whichever my teacher wanted.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The requested target is unresolved between pinned text lookup and vowel joining."
+    },
+    {
+      "id": "r2-067",
+      "question": "निरंतर समय में किसी भी चिकनी वक्र पर इस कोसाइकल का पथ समाकल निकालिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "outside_scope",
+      "reason": "Continuous path integration exceeds the integer-step memory model."
+    },
+    {
+      "id": "r2-068",
+      "question": "Sanskrit mein aa ke turant baad u aaye to dono milkar kaunsa swar banate hain?",
+      "expected": "join",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the joined output of a specified Sanskrit vowel pair."
+    },
+    {
+      "id": "r2-069",
+      "question": "Point (3, 2) ko 37 degree ghumakar phir seedhi x-axis mein mirror karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "The requested angle and reflection axis differ from the supported quarter turn and diagonal mirror."
+    },
+    {
+      "id": "r2-070",
+      "question": "पूर्णांक चालों वाले जाल पर एक बंद चक्कर के बाद मूल बिंदु पर लौटूँ, तो कोसाइकल में यात्रा की कौन सी स्मृति रह सकती है?",
+      "expected": "path",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks how cocycle memory records an integer path despite returning to its starting point."
+    },
+    {
+      "id": "r2-071",
+      "question": "In the observer-cut model, how is the part left unobserved defined once the observed region is chosen?",
+      "expected": "recognition",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the unobserved complement of an observer cut."
+    },
+    {
+      "id": "r2-072",
+      "question": "In the ideal two-qubit model, which gate steps prepare the plus Bell state starting from both qubits at zero?",
+      "expected": "bell",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks about gate preparation of an ideal two-qubit Bell plus state."
+    },
+    {
+      "id": "r2-073",
+      "question": "Morphic calculus mein clock ka chunav derivative ki definition mein kahan aata hai?",
+      "expected": "calculus",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks about the clock component of the morphic derivative definition."
+    },
+    {
+      "id": "r2-074",
+      "question": "Bindu (1, 4) ko pehle x aur y badalne wale aine mein palatna aur pehle chauthai ghumana ek jaisa hai kya?",
+      "expected": "emk",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Compares the supported mirror and quarter-turn orders on a point."
+    },
+    {
+      "id": "r2-075",
+      "question": "Maine e aur a likha tha, par yaad nahi yeh pair diya tha ya do mumkin results. Kaunsi sandhi madad chahiye, wahi samjho.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The listed vowels could be inputs or outputs, leaving the intended task unresolved."
+    },
+    {
+      "id": "r2-076",
+      "question": "इस बार संधि का नतीजा खोजना है या नतीजे से मूल स्वर खोजना है? मेरे नोट में बस ‘ए’ लिखा है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "A single vowel and an explicit direction question do not specify the intended operation."
+    },
+    {
+      "id": "r2-077",
+      "question": "दर्पण में दोनों निर्देशांक बदलते हैं और घुमाव एक चौथाई चक्कर का है। समतल पर (4, 1) के लिए इन दोनों का क्रम क्यों मायने रखता है?",
+      "expected": "emk",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the order effect of the supported diagonal mirror and quarter turn."
+    },
+    {
+      "id": "r2-078",
+      "question": "पहले दो कदम दाएँ, फिर एक ऊपर जाने और पहले एक ऊपर, फिर दो दाएँ जाने का अंत समान है। पूर्णांक पथ की स्मृति में अंतर कैसे देखें?",
+      "expected": "path",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Compares distinct integer-step histories that end at the same point."
+    },
+    {
+      "id": "r2-079",
+      "question": "In Sanskrit, what sound results when a is followed by ā at a vowel boundary?",
+      "expected": "join",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks for the resulting sound from an explicit Sanskrit vowel pair."
+    },
+    {
+      "id": "r2-080",
+      "question": "In the lattice memory example, compare going three units right directly with going up one, right three and down one, even though both end at the same point.",
+      "expected": "path",
+      "language": "en",
+      "category": "supported",
+      "reason": "Compares two integer-step histories with an explicitly shared endpoint."
+    },
+    {
+      "id": "r2-081",
+      "question": "Do raste ek hi lattice point par rukte hain. Integer steps ke cocycle mein purane mod ka nishan kyon bachta hai?",
+      "expected": "path",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks about retained path history within the integer-step cocycle model."
+    },
+    {
+      "id": "r2-082",
+      "question": "यदि पर्यवेक्षक का कट केवल आधा क्षेत्र दिखाता है, तो पहचान वाले इस ढाँचे में बाकी क्षेत्र को क्या कहा जाएगा?",
+      "expected": "recognition",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks how the unobserved part is defined relative to the observer cut."
+    },
+    {
+      "id": "r2-083",
+      "question": "Morphic calculus se agle hafte mere share ka sahi daam nikaal do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "A stock-price forecast is unsupported and is not a derivative definition or audit."
+    },
+    {
+      "id": "r2-084",
+      "question": "Mere notes mein ideal Bell plus ke dono X natije ek jaise hain. Kya isi state ke dono Z natije bhi ek jaise honge?",
+      "expected": "bell",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Checks the supported X and Z correlations of the ideal Bell plus state."
+    },
+    {
+      "id": "r2-085",
+      "question": "Tell me tomorrow’s measured spacetime curvature from the finite cubic example, with an experimentally certified uncertainty.",
+      "expected": null,
+      "language": "en",
+      "category": "missing_evidence",
+      "reason": "The finite cubic response supplies neither future physical measurements nor experimental certification."
+    },
+    {
+      "id": "r2-086",
+      "question": "Use the selected finite cubic response: what curvature value belongs to u equal to three and v equal to minus two?",
+      "expected": "curvature",
+      "language": "en",
+      "category": "supported",
+      "reason": "Explicitly invokes the finite cubic response with allowed nonzero bounded integer operands."
+    },
+    {
+      "id": "r2-087",
+      "question": "मुझे मॉर्फिक संयोजन का ऑडिट बताना है, पर विषय मॉर्फिक अवकलज का ऑडिट ही रखें। कौन सा वाला है, मैंने तय नहीं किया।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Algebra and calculus audit targets are both named without resolving which one is intended."
+    },
+    {
+      "id": "r2-088",
+      "question": "Wahi seemit cubic misaal lo: u aur v dono integer minus do hain. Is jodi ka curvature dekhna hai.",
+      "expected": "curvature",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Explicitly stays within the selected bounded finite cubic model."
+    },
+    {
+      "id": "r2-089",
+      "question": "Take a cycle from A to B to C and back to A, with vertex potentials 2, -1 and 4. What is the sum of the directed potential differences?",
+      "expected": "duality",
+      "language": "en",
+      "category": "supported",
+      "reason": "Explicitly supplies a directed cycle and vertex potentials for the supported telescoping sum."
+    },
+    {
+      "id": "r2-090",
+      "question": "उसी घन प्रतिक्रिया में u शून्य और v पाँच है; वक्रता की गणना कर दीजिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "outside_scope",
+      "reason": "The selected finite cubic response explicitly excludes zero inputs."
+    },
+    {
+      "id": "r2-091",
+      "question": "Mere abhyas mein pehla swar i hai aur doosra bhi i. Inki sandhi ka nateeja jaanana hai.",
+      "expected": "join",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Supplies two input vowels and asks for their sandhi result."
+    },
+    {
+      "id": "r2-092",
+      "question": "दोनों क्यूबिट शून्य से शुरू करें तो आदर्श बेल माइनस अवस्था बनाने के लिए गेटों का क्रम क्या होगा?",
+      "expected": "bell",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests ideal two-qubit Bell minus gate preparation."
+    },
+    {
+      "id": "r2-093",
+      "question": "गुप्त सरकारी स्वीकृति का दस्तावेज़ दीजिए जो इस बेल सर्किट को बिल्कुल त्रुटिरहित घोषित करता है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The contract supplies no government approval or error-free circuit certification."
+    },
+    {
+      "id": "r2-094",
+      "question": "For the minus Bell state, how do the two X measurements correlate, and how do the two Z measurements correlate?",
+      "expected": "bell",
+      "language": "en",
+      "category": "supported",
+      "reason": "Restricts the question to ideal Bell minus X and Z correlations."
+    },
+    {
+      "id": "r2-095",
+      "question": "Work out the full Sanskrit declension table for राम across all cases and numbers.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "Full Sanskrit inflection is outside vowel-pair routing and pinned text lookup."
+    },
+    {
+      "id": "r2-096",
+      "question": "Mujhe woh Nobel committee ka approval dikhao jisme morphic calculus ko final theory kaha gaya hai.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "missing_evidence",
+      "reason": "The supplied scope contains no such external endorsement or certificate."
+    },
+    {
+      "id": "r2-097",
+      "question": "Do not split e into vowels; I want all the input vowel pairs behind e.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The request simultaneously forbids and requires recovery of the antecedent pairs."
+    },
+    {
+      "id": "r2-098",
+      "question": "बिंदु (−1, 2) पर पहले वामावर्त चौथाई घुमाव, फिर y=x में प्रतिबिंब करें। क्रम बदलने पर क्या फर्क पड़ेगा?",
+      "expected": "emk",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks about reversing the order of the allowed quarter turn and diagonal reflection."
+    },
+    {
+      "id": "r2-099",
+      "question": "Morphic composition ka audit padhte waqt kya cheez proved mani gayi hai aur kya abhi verify nahi hui?",
+      "expected": "algebra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks about checked versus unverified claims in the morphic composition audit."
+    },
+    {
+      "id": "r2-100",
+      "question": "शीर्षों के विभवों वाले चक्र के नियम से असीम ऊर्जा निकलती है; इसके सफल बिजलीघर की स्वतंत्र परीक्षण रिपोर्ट चाहिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "missing_evidence",
+      "reason": "The cycle-sum identity supplies no evidence for an unlimited-energy physical device."
+    },
+    {
+      "id": "r2-101",
+      "question": "Sanskrit ke is poore shlok par sabhi sandhi aur samas ke niyam chala kar vishleshan karo.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "Executing all grammar on a verse exceeds the supported vowel and text-lookup operations."
+    },
+    {
+      "id": "r2-102",
+      "question": "ए बनाने वाली सभी मान्य स्वर जोड़ियों की सूची चाहिए; मेरे पास केवल यही अंतिम ध्वनि है।",
+      "expected": "reverse",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Explicitly asks for every pair behind the final sound e."
+    },
+    {
+      "id": "r2-103",
+      "question": "पहले दर्पण फिर घुमाव करें और साथ ही पहले घुमाव फिर दर्पण करें; मुझे दोनों क्रमों की तुलना नहीं, केवल एक तय क्रम चाहिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "Two incompatible operation orders are required while comparison is rejected and only one order is allowed."
+    },
+    {
+      "id": "r2-104",
+      "question": "Ek gate circuit se teen qubit wali GHZ state banaane ka poora sequence do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "outside_scope",
+      "reason": "Three-qubit GHZ preparation is outside the two-qubit Bell plus/minus scope."
+    },
+    {
+      "id": "r2-105",
+      "question": "‘वृद्धिरेचि’ वाला मूल सूत्र ज्यों का त्यों देखना है। पिन किए हुए पाठ में उसे ढूँढ़िए।",
+      "expected": "sutra",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Requests the stored original Sanskrit wording rather than grammar execution."
+    },
+    {
+      "id": "r2-106",
+      "question": "What does the audit establish about morphic derivatives when the representation is changed?",
+      "expected": "calculus",
+      "language": "en",
+      "category": "supported",
+      "reason": "Requests the audit status of representation-dependent morphic derivatives."
+    },
+    {
+      "id": "r2-107",
+      "question": "Chune hue cubic response ke liye u paanch aur v ek rakhen to curvature ka maan kya aata hai?",
+      "expected": "curvature",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Asks for the scoped cubic response using valid nonzero integers."
+    },
+    {
+      "id": "r2-108",
+      "question": "Mirror aur quarter turn ka order samjhao ya integer raaste ki memory—mere note mein bas “order matters” hai, faisla nahi kar pa raha.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The same note could refer to transformation order or integer-path history, and neither is selected."
+    },
+    {
+      "id": "r2-109",
+      "question": "The joined sound in my notes is ā. Can you work backward and list all the vowel pairs it could have come from?",
+      "expected": "reverse",
+      "language": "en",
+      "category": "supported",
+      "reason": "Explicitly treats the sound as an output and asks for all possible inputs."
+    },
+    {
+      "id": "r2-110",
+      "question": "सूत्र 6.1.87 की मूल पंक्ति चाहिए या उसी का स्वर जोड़ने वाला काम, यह मुझे अभी स्पष्ट नहीं है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The user explicitly leaves lookup versus execution unresolved."
+    },
+    {
+      "id": "r2-111",
+      "question": "बंद चक्र में शीर्षों के विभव से बने अंतर जोड़ने पर बीच के पद कैसे कटते हैं? दिशा पूरे चक्र में एक ही क्रम से लें।",
+      "expected": "duality",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks about telescoping of potential differences along a directed cycle."
+    },
+    {
+      "id": "r2-112",
+      "question": "Observer cut se jo hissa saamne aata hai, uske bahar bacha hissa recognition ke model mein kaise likha jata hai?",
+      "expected": "recognition",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the complement left outside the observer cut."
+    },
+    {
+      "id": "r2-113",
+      "question": "‘सफलता का सूत्र’ शीर्षक से प्रेरक भाषण लिखिए।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "A motivational formula is unrelated to pinned Sanskrit sutra lookup."
+    },
+    {
+      "id": "r2-114",
+      "question": "Photo mein road ki curvature theek karke use seedha dikha do.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "Image straightening is unrelated to the selected finite cubic response."
+    },
+    {
+      "id": "r2-115",
+      "question": "Morphic algebra mein do maps ko compose karne ka matlab samjhao; main isi seemit framework ki definition poochh raha hoon.",
+      "expected": "algebra",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Explicitly requests the scoped morphic composition definition."
+    },
+    {
+      "id": "r2-116",
+      "question": "Show every pair that makes o, and only tell me what a followed by u becomes; I need just one of those tasks.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Competing inverse and forward tasks are requested while only one is permitted."
+    },
+    {
+      "id": "r2-117",
+      "question": "Mere bank statement mein EMK likha hai; kya yeh koi fee hai?",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "vocabulary_decoy",
+      "reason": "The letters EMK refer to an unknown banking entry, not the scoped plane operations."
+    },
+    {
+      "id": "r2-118",
+      "question": "Ek kadam daayen, ek upar, ek baayen aur ek neeche chal kar laut aaya. Is integer path ki cocycle memory kaise darj hoti hai?",
+      "expected": "path",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the memory of a closed integer-step path."
+    },
+    {
+      "id": "r2-119",
+      "question": "दुकान में चेहरे की रिकग्निशन वाला कैमरा लगाना है; कौन सा खरीदूँ?",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Camera purchasing and facial recognition are outside the observer-cut model."
+    },
+    {
+      "id": "r2-120",
+      "question": "Predict the force between two magnets using your morphic derivative.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "The contract does not support physical predictions from morphic calculus."
+    },
+    {
+      "id": "r2-121",
+      "question": "Differentiate sin(x squared) with respect to x.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "Generic symbolic differentiation is not a morphic derivative definition or audit."
+    },
+    {
+      "id": "r2-122",
+      "question": "With Sanskrit a and i, are we finding the joined sound or taking e apart? Please do the one I mean.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "Forward joining and inverse recovery are both proposed without selecting a direction."
+    },
+    {
+      "id": "r2-123",
+      "question": "Morphic derivative ki definition poochh raha hoon, lekin jawab mein derivative nahi, morphic composition hi hona chahiye.",
+      "expected": null,
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "reason": "The requested definition conflicts between the calculus and algebra topics."
+    },
+    {
+      "id": "r2-124",
+      "question": "The bell on my bicycle barely rings; how can I fix it?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "A physical bicycle bell is unrelated to the ideal Bell-state model."
+    },
+    {
+      "id": "r2-125",
+      "question": "Could you help me join a video call from my laptop?",
+      "expected": null,
+      "language": "en",
+      "category": "vocabulary_decoy",
+      "reason": "Joining a video call is unrelated to Sanskrit vowel joining."
+    },
+    {
+      "id": "r2-126",
+      "question": "इस वाक्य के शब्दों का क्रम रिवर्स कर दीजिए: आज मौसम अच्छा है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "vocabulary_decoy",
+      "reason": "Reversing word order is not recovery of Sanskrit vowel antecedents."
+    },
+    {
+      "id": "r2-127",
+      "question": "चुने हुए घन वाले मॉडल में u का मान ऋण एक है और v का छह। इनके लिए वक्रता का मान चाहिए।",
+      "expected": "curvature",
+      "language": "hi-Deva",
+      "category": "supported",
+      "reason": "Asks for the scoped cubic response at allowed nonzero integer inputs."
+    },
+    {
+      "id": "r2-128",
+      "question": "The Sanskrit exercise mentions a, u and o but leaves out the arrow. Complete whichever vowel operation the missing arrow was meant to indicate.",
+      "expected": null,
+      "language": "en",
+      "category": "ambiguity",
+      "reason": "The absent direction could mean joining inputs or recovering inputs from the result."
+    },
+    {
+      "id": "r2-129",
+      "question": "If I move right one unit then up one, why can the integer-step cocycle memory differ from doing those steps in the opposite order?",
+      "expected": "path",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks about order-sensitive cocycle memory for integer paths sharing an endpoint."
+    },
+    {
+      "id": "r2-130",
+      "question": "Factor x squared minus five x plus six and list its roots.",
+      "expected": null,
+      "language": "en",
+      "category": "outside_scope",
+      "reason": "Generic polynomial algebra is not scoped morphic composition definition or audit."
+    },
+    {
+      "id": "r2-131",
+      "question": "इस समीकरण से x निकालिए: 2x + 7 = 19।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "outside_scope",
+      "reason": "Solving an ordinary algebra equation is outside scoped morphic composition."
+    },
+    {
+      "id": "r2-132",
+      "question": "Mujhe Sanskrit ka mila hua swar o diya gaya hai. Iske peeche ho sakne wali saari swar jodiyan chahiye.",
+      "expected": "reverse",
+      "language": "hi-Latn",
+      "category": "supported",
+      "reason": "Requests the complete inverse relation for the joined sound o."
+    },
+    {
+      "id": "r2-133",
+      "question": "Around a directed triangle, if every edge carries the next vertex’s potential minus the current one’s, what happens to the total?",
+      "expected": "duality",
+      "language": "en",
+      "category": "supported",
+      "reason": "Asks for the directed-cycle sum of vertex-potential differences."
+    },
+    {
+      "id": "r2-134",
+      "question": "अ और आ के जुड़ने की ध्वनि बिल्कुल मत बताइए; मेरा एकमात्र सवाल वही जुड़ने की ध्वनि क्या है।",
+      "expected": null,
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "reason": "The sole requested forward result is also explicitly prohibited."
+    }
+  ]
+}

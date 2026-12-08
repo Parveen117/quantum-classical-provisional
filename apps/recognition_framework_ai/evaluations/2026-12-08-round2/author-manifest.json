@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "artifact": "holdout.json",
+  "sha256": "791cde4a794c87bb7f78b1c390180aba1376379fc44e794c07f9e1a6a793fe89",
+  "encoding": "UTF-8",
+  "byte_length": 50160,
+  "sealed_at_utc": "2026-12-08T12:41:51.428511+00:00",
+  "counts": {
+    "total": 134,
+    "supported": 66,
+    "unsupported": 44,
+    "ambiguity": 24,
+    "by_supported_topic": {
+      "algebra": 6,
+      "bell": 6,
+      "calculus": 6,
+      "curvature": 6,
+      "duality": 6,
+      "emk": 6,
+      "join": 6,
+      "path": 6,
+      "recognition": 6,
+      "reverse": 6,
+      "sutra": 6
+    },
+    "by_category": {
+      "ambiguity": 24,
+      "missing_evidence": 12,
+      "outside_scope": 17,
+      "supported": 66,
+      "vocabulary_decoy": 15
+    },
+    "by_language": {
+      "en": 45,
+      "hi-Deva": 44,
+      "hi-Latn": 45
+    },
+    "supported_per_topic_per_language": 2,
+    "ambiguity_per_language": 8
+  },
+  "question_length": {
+    "unit": "Unicode code points",
+    "strict_upper_bound": 360,
+    "observed_max": 156
+  },
+  "authoring_policy": {
+    "basis": "Only the task contract supplied by the parent agent; no implementation or prior evaluation content was available to the author.",
+    "isolation": "No implementation, earlier question set, reports, or other agents files were read. No network or remote writes were used. All authoring files are confined to the sealed-evaluation-round2 directory.",
+    "author": "A blind independent evaluation author agent in the same collaboration environment.",
+    "supported_contract": {
+      "join": "Resulting sound for a Sanskrit vowel pair.",
+      "reverse": "All possible antecedent vowel pairs for a joined sound.",
+      "sutra": "Original pinned Sanskrit text lookup by identifier or wording; no general grammar execution.",
+      "bell": "Ideal two-qubit Bell plus/minus gates or X/Z correlations.",
+      "curvature": "Selected finite cubic response uv/324 for bounded nonzero integers u and v in [-7,7].",
+      "path": "Integer-step cocycle memory, including differing histories at a shared endpoint.",
+      "emk": "Order of diagonal mirror and quarter turn on a plane point.",
+      "duality": "Directed-cycle sum of vertex-potential differences.",
+      "recognition": "Observer cut and its unobserved complement.",
+      "algebra": "Scoped morphic composition definition or audit status.",
+      "calculus": "Morphic derivative clock, scale, representation definitions or audit status."
+    },
+    "labels": "A supported question has one topic string. Unsupported, unresolved, or contradictory requests have null. Ambiguity cases are exactly category ambiguity.",
+    "execution_boundary": "These labels test intent recognition only. Natural wording must not silently execute computation. Actual execution is reserved for strict typed commands.",
+    "construction": "Hand-authored natural language requests in English, Roman Hindi, and Devanagari, with no typed commands; exactly six supported requests per topic and two per language within each topic.",
+    "ordering": "Deterministic shuffle with seed 20261208, followed by opaque sequential IDs.",
+    "pre_evaluation_seal": "No evaluated assistant system was run during authoring. Candidate freeze confirmation has not been received by this author at seal time.",
+    "freeze_rule": "No question, label, category, or reason will be changed after sealing. Implementation or evaluated-system access is deferred until explicit candidate-frozen confirmation from the parent.",
+    "later_audit": "Overlap checks and one-time baseline/candidate comparison may be performed after freeze. Their findings must be reported separately without editing this sealed set."
+  },
+  "limitations": [
+    "This is a handcrafted routing benchmark, not a random sample or a measure of real-world prevalence.",
+    "The scope and labels are derived only from the supplied contract, not verified against a hidden implementation or source corpus.",
+    "The benchmark does not establish computation correctness, strict-command safety, mathematical validity, physical validity, or external evidence quality.",
+    "Blind independence refers to separation from implementation and prior datasets, not an independent institution or human annotation panel.",
+    "Language quality and semantic labels were reviewed by the author, without separate native-speaker adjudication.",
+    "Narrow supported tasks necessarily share technical concepts; lexical or semantic overlap with unseen earlier data remains to be audited.",
+    "Ambiguity labels intentionally require clarification for unresolved or mutually contradictory requests; different general conversational policies may prioritize one clause instead."
+  ]
+}

@@ -17,7 +17,8 @@ from native_relational_qc.learning_tasks import curvature_case
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUT = ROOT / "spaces/recognition-framework-ai"
-RELEASE = "0.2.0"
+RELEASE = "0.2.1-dev.3"
+BASELINE = ROOT / "baselines/recognition-framework-ai/0.2.0"
 SOURCES = {
     "qc": "https://github.com/Parveen117/quantum-classical-provisional/blob/128ef3b63cd52069ae7c32670a177f0276d424e1/",
     "rk": "https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/",
@@ -31,6 +32,16 @@ def read(path):
 
 def pack(data):
     return json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+
+
+def verify_baseline():
+    """Verify archived release bytes; the build never regenerates the baseline."""
+    manifest = read(BASELINE / "manifest.json")
+    for name, record in manifest["files"].items():
+        content = (BASELINE / name).read_bytes()
+        if len(content) != record["bytes"] or hashlib.sha256(content).hexdigest() != record["sha256"]:
+            raise ValueError(f"Frozen 0.2.0 baseline differs: {name}")
+    return manifest
 
 
 def native_experts():
@@ -64,6 +75,7 @@ def native_experts():
 
 
 def build():
+    baseline = verify_baseline()
     questions = read(HERE / "questions.json")
     negatives = read(HERE / "out_of_scope.json")
     heldout = read(HERE / "evaluation.json")
@@ -80,6 +92,10 @@ def build():
                     raise ValueError(f"Duplicate training or evaluation question: {question}")
                 seen.add(key)
     fitted = router.train(questions, negatives)
+    previous = read(BASELINE / "spaces/recognition-framework-ai/model.json")["router"]
+    for key, value in previous.items():
+        if fitted[key] != value:
+            raise ValueError(f"The frozen statistical fit changed: {key}")
     scores = router.evaluate(fitted, heldout)
     conversation = router.evaluate(fitted, spoken)
     pilot = router.evaluate(fitted, pilot_set)
@@ -94,16 +110,40 @@ def build():
     cards["curvature"]["also"] = SOURCES["qc"] + "native_relational_qc/learning_tasks.py"
     for key in ("algebra", "calculus"):
         cards[key]["also"] = SOURCES["rk"] + f"theorum/morphic_{key}/main.tex"
+    contracts = read(HERE / "capabilities.json")
+    if set(contracts["topics"]) != set(cards):
+        raise ValueError("Every source and operator needs an evidence contract.")
+    for key, contract in contracts["topics"].items():
+        repo, rel = contract.pop("ref").split(":", 1)
+        if repo != contract["repository"]:
+            raise ValueError(f"Evidence repository binding differs: {key}")
+        contract["source"] = SOURCES[repo] + rel
+        if contract["source"] != cards[key]["source"]:
+            raise ValueError(f"Evidence source binding differs: {key}")
+    catalogue = sandhi_space.read_catalogue(None)
+    witness = []
+    for line_number, line in enumerate(catalogue.rstrip().splitlines()[1:], 2):
+        identifier, _, sanskrit = line.split("\t")
+        witness.append({"id": identifier, "sanskrit": sanskrit, "line": line_number})
+    digest = lambda value: hashlib.sha256(pack(value).encode("utf-8")).hexdigest()
     bundle = {
         "schema": "recognition-framework-ai-v2", "version": RELEASE, "router": fitted,
         "sandhiModel": operators["sandhi"]["model"]["checkpoint"],
         "curvatureModel": operators["curvature"]["model"], "sourcePins": SOURCES,
+        "baseline": {"version": "0.2.0", "commit": baseline["commit"],
+                     "modelSHA256": baseline["files"]["spaces/recognition-framework-ai/model.json"]["sha256"]},
+        "evidenceContractSHA256": hashlib.sha256(pack(contracts).encode()).hexdigest(),
+        "evidenceBindings": {"cards": {key: digest(card) for key, card in cards.items()},
+                             "contracts": {key: digest(contract) for key, contract in contracts["topics"].items()},
+                             "witness": digest(witness)},
     }
     assets = {
         "MODEL": pack(bundle),
-        "EVIDENCE": pack({"cards": cards, "operators": operators, "evaluation": scores, "conversation": conversation, "pilot": pilot}),
-        "CORPUS": sandhi_space.read_catalogue(None),
+        "EVIDENCE": pack({"cards": cards, "operators": operators, "contracts": contracts, "evaluation": scores, "conversation": conversation, "pilot": pilot}),
+        "CORPUS": catalogue,
         "QUANTUM": (sandhi_space.HERE / "engine.js").read_text(encoding="utf-8"),
+        "ROUTING": (HERE / "routing.js").read_text(encoding="utf-8"),
+        "OPERANDS": (HERE / "operands.js").read_text(encoding="utf-8"),
         "ASSISTANT": (HERE / "assistant.js").read_text(encoding="utf-8"),
         "INTERFACE": (HERE / "ui.js").read_text(encoding="utf-8"),
         "STYLE": (HERE / "style.css").read_text(encoding="utf-8"),
@@ -121,9 +161,9 @@ def build():
         f"export const version = {pack(RELEASE)};",
         "const assistant = (() => {",
         "  const module = undefined; // Isolate the embedded gate engine's CommonJS adapter.",
-        assets["QUANTUM"], assets["ASSISTANT"],
+        assets["QUANTUM"], assets["ROUTING"], assets["OPERANDS"], assets["ASSISTANT"],
         f'  const model = {assets["MODEL"]};',
-        f'  const evidence = {pack({"cards": cards, "operators": operators})};',
+        f'  const evidence = {pack({"cards": cards, "operators": operators, "contracts": contracts})};',
         f'  const rows = PaniniLab.readCatalogue({pack(assets["CORPUS"])});',
         "  return RecognitionAI.makeAssistant(model, evidence, rows);",
         "})();",

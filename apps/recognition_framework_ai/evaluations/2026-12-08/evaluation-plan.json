@@ -1,0 +1,22 @@
+{
+  "schema": "recognition-ai-sealed-evaluation-plan-v1",
+  "version": "0.2.1-dev",
+  "baselineCommit": "403380b93de0cc6cc4e0a5d1e9534e6b4d71e34f",
+  "holdoutSHA256": "f48b404e540103a22560242226ba30149a8b70429b5240f77a5719140f408889",
+  "expectedCounts": {
+    "supported": 66,
+    "unsupported": 44,
+    "ambiguity": 12
+  },
+  "authoring": "Separate blind author used only a declared capability contract, without candidate code or baseline question access.",
+  "exposurePolicy": "Implementers do not open questions or labels until inference artifacts are frozen; preserve first-run results without tuning this candidate on them.",
+  "comparison": "Score frozen baseline and candidate on identical questions; report route and SDK outcomes separately, with language/topic breakdowns and all failures.",
+  "overlapPolicy": "Reject exact normalized duplicates with historical data; publish nearest historical char-trigram similarity, without dropping difficult cases.",
+  "inferencePolicy": "Training and build never read this set; SDK receives only question text and language, not expected labels.",
+  "limitations": [
+    "Synthetic authored set, not external customer evidence.",
+    "Exact and lexical overlap audits do not prove semantic independence.",
+    "Opening this set consumes its unseen status for future development.",
+    "Finite software evidence does not establish full grammar coverage, physical performance or theorem certification."
+  ]
+}
