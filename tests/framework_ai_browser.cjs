@@ -9,6 +9,9 @@ const scripts = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
 const data = (id) => scripts.find((row) => row[1].includes('id="' + id + '"'))[2];
 const model = JSON.parse(data("framework-model"));
 const evidence = JSON.parse(data("framework-evidence"));
+const theory = JSON.parse(data("theory-corpus"));
+assert.equal(theory.sources, 18);
+assert.deepEqual(theory, JSON.parse(fs.readFileSync(path.join(dir, "theory-corpus.json"))));
 assert.deepEqual(model, JSON.parse(fs.readFileSync(path.join(dir, "model.json"))));
 assert.deepEqual(evidence.evaluation, JSON.parse(fs.readFileSync(path.join(dir, "evaluation.json"))));
 assert.deepEqual(
@@ -17,10 +20,10 @@ assert.deepEqual(
 );
 assert.deepEqual(evidence.pilot, JSON.parse(fs.readFileSync(path.join(dir, "pilot-evaluation.json"))));
 const runner = vm.createContext({});
-for (const symbol of ["PaniniLab", "RecognitionAI"])
+for (const symbol of ["PaniniLab", "TheoryLibrary", "RecognitionAI"])
   vm.runInContext(scripts.find((row) => row[2].includes("const " + symbol + " ="))[2], runner);
 const tools = vm.runInContext("({P:PaniniLab,R:RecognitionAI})", runner);
-const app = tools.R.makeAssistant(model, evidence, tools.P.readCatalogue(data("root-text")));
+const app = tools.R.makeAssistant(model, evidence, tools.P.readCatalogue(data("root-text")), theory);
 const publishedCases = [
   ...evidence.evaluation.cases,
   ...evidence.conversation.cases,
@@ -51,6 +54,22 @@ assert.ok(reply("sutra 9.9.9").text.includes("No matching"));
 assert.ok(reply("sutra गुणः").text.includes("1.1.2"));
 assert.equal(reply("a pancake recipe for breakfast").topic, null);
 assert.equal(reply("morphic calculus ki derivative kya hai").method, "learned");
+for (const [question, sourcePart] of [
+  ["zero as cut kya hai in maths?", "SE27_CONNECTED_CUT_REFERENCE"],
+  ["Zero as cut se physics theory kaise banti hai?", "uncut-cut-measurement/README.md"],
+  ["Has quantum gravity been experimentally validated?", "native-quantum-gravity-consistency/README.md"],
+  ["How does measurement cut derive spacetime?", "uncut-cut-measurement/MANUSCRIPT.md"],
+  ["What remains open in RH positivity?", "MATHEMATICS_INDEX.md"],
+  ["Does the framework prove Yang Mills mass gap?", "MATHEMATICS_INDEX.md"],
+  ["What does the atom interferometer audit say?", "uncut-cut-measurement/README.md"],
+]) {
+  const result = reply(question);
+  assert.equal(result.status, "source", question);
+  assert.ok(result.source.includes(sourcePart), question);
+  assert.ok(result.source.includes("/blob/"), question);
+  assert.equal(result.computed, false);
+}
+assert.equal(reply("How do I cook breakfast?").status, "unsupported");
 const cases = evidence.operators.curvature.reference;
 assert.equal(Object.keys(cases).length, 196);
 for (const [key, v] of Object.entries(cases)) {

@@ -1,0 +1,29 @@
+{
+  "schema": "recognition-theory-sources-v1",
+  "repositories": {
+    "Parveen117/Recognition-Kernel-Framework": "5ca20e149a23de26fae7323cadadc598299863bb",
+    "Parveen117/Publications": "c5b69452d554cbaa25db0895a0479b438b24d903",
+    "Parveen117/Quantum-Classical-public": "f61c9a8bfb5c35115658a9d29b610a5f47af0c8d",
+    "Parveen117/quantum-classical-provisional": "403380b93de0cc6cc4e0a5d1e9534e6b4d71e34f"
+  },
+  "files": [
+    ["Parveen117/Recognition-Kernel-Framework", "MATHEMATICS_INDEX.md", "Framework mathematics and open gates"],
+    ["Parveen117/Recognition-Kernel-Framework", "operator_foundation/theory/NATIVE_PRIMITIVE_ORDER.md", "Native primitive order"],
+    ["Parveen117/Recognition-Kernel-Framework", "operator_foundation/theory/01_NATIVE_ALGEBRA.md", "Native algebra"],
+    ["Parveen117/Recognition-Kernel-Framework", "theorum/24_clock_free_recognition_seam_cut_calculus.md", "Clock-free recognition seam"],
+    ["Parveen117/Recognition-Kernel-Framework", "theorum/morphic_algebra/CERTIFICATION_SUMMARY.md", "Morphic algebra claim status"],
+    ["Parveen117/Recognition-Kernel-Framework", "theorum/morphic_calculus/CERTIFICATION_SUMMARY.md", "Morphic calculus claim status"],
+    ["Parveen117/Recognition-Kernel-Framework", "papers/rkf_completed_weil_endpoint/development/SE27_CONNECTED_CUT_REFERENCE_AND_RH_RECOVERY.md", "Connected zero-reference cut"],
+    ["Parveen117/Publications", "papers/uncut-cut-measurement/README.md", "Physics from cuts overview"],
+    ["Parveen117/Publications", "papers/uncut-cut-measurement/MANUSCRIPT.md", "Cut and observer mathematics"],
+    ["Parveen117/Publications", "papers/uncut-cut-measurement/GRAVITY_EXPERIMENT_CONTRACT.md", "Gravity experiment contract"],
+    ["Parveen117/Publications", "papers/uncut-cut-measurement/ATOM_INTERFEROMETER_AUDIT.md", "Atom interferometer audit"],
+    ["Parveen117/Publications", "papers/native-quantum-gravity-consistency/README.md", "Quantum gravity consistency scope"],
+    ["Parveen117/Publications", "papers/native-quantum-gravity-consistency/PREDICTIONS.md", "Quantum and geometry predictions"],
+    ["Parveen117/Publications", "papers/emk-recognition-geometry/README.md", "EMK geometry"],
+    ["Parveen117/Publications", "papers/curvature-information-duality/README.md", "Information curvature duality"],
+    ["Parveen117/Quantum-Classical-public", "README.md", "Quantum classical public evidence"],
+    ["Parveen117/quantum-classical-provisional", "native_relational_qc/STRUCTURE_LEARNING.md", "Finite curvature model"],
+    ["Parveen117/quantum-classical-provisional", "native_relational_qc/CIRCUIT_SYNTHESIS.md", "Quantum circuit synthesis"]
+  ]
+}

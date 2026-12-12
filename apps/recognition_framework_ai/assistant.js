@@ -221,8 +221,9 @@ const RecognitionAI = (() => {
     return null;
   }
 
-  function makeAssistant(bundle, evidence, rows) {
+  function makeAssistant(bundle, evidence, rows, theoryCorpus) {
     const route = makeRouter(bundle.router);
+    const library = TheoryLibrary.create(theoryCorpus);
     const op = evidence.operators,
       cards = evidence.cards;
     const index = new Map(rows.map((r) => [r.id, r]));
@@ -271,7 +272,15 @@ const RecognitionAI = (() => {
         /^(?:kaunsa sutra|kaun sa sutra|which rule|which sutra|iska sutra|what rule was that)$/i.test(t);
       const followup = backwards || sameRule;
       const cmd = followup ? null : parseCommand(t, memory.awaiting, sounds);
-      const topic = backwards ? "reverse" : sameRule ? "sutra" : cmd?.topic || route(t).topic;
+      const routed = cmd?.topic || route(t).topic;
+      if (!cmd && !followup && (
+        !routed || (["recognition", "algebra", "calculus"].includes(routed) &&
+          /\b(?:zero|shunya|cut|measurement|spacetime|gravity|physical|physics|experiment|interferometer|yang|mills|newton|rh|thermodynamic|quantum.classical)\b/iu.test(t))
+      )) {
+        const sourced = library.answer(t, lang);
+        if (sourced) return sourced;
+      }
+      const topic = backwards ? "reverse" : sameRule ? "sutra" : routed;
       if (!topic) return empty;
       const card = cards[topic];
       const out = {

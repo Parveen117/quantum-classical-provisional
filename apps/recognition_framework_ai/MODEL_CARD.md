@@ -9,9 +9,11 @@ tags:
 - numpy
 ---
 
-# Recognition Framework AI 0.2.0
+# Recognition Framework AI 0.3.0
 
 A local, bilingual assistant for Pāṇini grammar, morphic mathematics and bounded quantum-circuit calculations. Its question classifier selects one of 11 research topics or declines the question. The runtime can retrieve a cited passage, ask for missing operands, or return a checked calculation with its source. The output language can be English or Hinglish. Training includes Roman Hindi and Devanagari. [Browser app and source](https://github.com/Parveen117/quantum-classical-provisional/tree/master/spaces/recognition-framework-ai)
+
+The 0.3.0 assistant adds a separate offline term-weighted index of 724 passages from 18 selected public maths and physics source files. It provides commit-pinned excerpts and reviewed source-status answers covering zero as cut, physics routes, gravity validation, spacetime, RH, Yang–Mills and the atom-interferometer audit. The existing classifier weights were not retrained for this release; the corpus index is built from repository text at startup. This is not a generative model trained on every repository, and it cannot establish new mathematics or physical validation. [Corpus snapshot](https://github.com/Parveen117/quantum-classical-provisional/blob/master/spaces/recognition-framework-ai/theory-corpus.json) · [Source manifest](https://github.com/Parveen117/quantum-classical-provisional/blob/master/apps/recognition_framework_ai/theory_sources.json)
 
 ## Use the trained model
 
