@@ -1,0 +1,473 @@
+{
+  "schema": "recognition-ai-exposed-development-prompts-v1",
+  "cases": [
+    {
+      "id": "operand-001",
+      "question": "Please combine the Sanskrit vowels i and ū in that order."
+    },
+    {
+      "id": "operand-002",
+      "question": "Sanskrit mein ī ke baad u jodo."
+    },
+    {
+      "id": "operand-003",
+      "question": "इ को ऊ से मिलाइए और संधि का परिणाम बताइए।"
+    },
+    {
+      "id": "operand-004",
+      "question": "पहले ई और फिर उ जोड़कर ध्वनि बताइए।"
+    },
+    {
+      "id": "operand-005",
+      "question": "Join 'short i' with 'long u' using Sanskrit sandhi."
+    },
+    {
+      "id": "operand-006",
+      "question": "I want to combine u with ī."
+    },
+    {
+      "id": "operand-007",
+      "question": "Put ū after i and give the sandhi sound."
+    },
+    {
+      "id": "operand-008",
+      "question": "List every original vowel pair for the Sanskrit sound yū."
+    },
+    {
+      "id": "operand-009",
+      "question": "Sanskrit ki vī dhwani ke saare mool jode batao."
+    },
+    {
+      "id": "operand-010",
+      "question": "यू ध्वनि के सभी मूल स्वर-जोड़े निकालिए।"
+    },
+    {
+      "id": "operand-011",
+      "question": "I need the possible parents of a sound, ī."
+    },
+    {
+      "id": "operand-012",
+      "question": "Prepare the ideal Bell minus state and show its XX and ZZ correlations."
+    },
+    {
+      "id": "operand-013",
+      "question": "Bell plus ki circuit dikhao."
+    },
+    {
+      "id": "operand-014",
+      "question": "बेल माइनस अवस्था तैयार करके सहसंबंध दिखाइए।"
+    },
+    {
+      "id": "operand-015",
+      "question": "Calculate the finite cubic curvature when u is minus two and v equals five."
+    },
+    {
+      "id": "operand-016",
+      "question": "Cubic response mein u ko minus do aur v ko paanch lo; curvature batao."
+    },
+    {
+      "id": "operand-017",
+      "question": "u का मान ऋण एक है और v का छह। वक्रता निकालिए।"
+    },
+    {
+      "id": "operand-018",
+      "question": "वक्रता निकालो: u = -३ और v = ५।"
+    },
+    {
+      "id": "operand-019",
+      "question": "For the cubic response, u and v are both negative two; calculate the curvature."
+    },
+    {
+      "id": "operand-020",
+      "question": "Wahi seemit cubic misaal lo: u aur v dono integer minus do hain. Is jodi ka curvature dekhna hai."
+    },
+    {
+      "id": "operand-021",
+      "question": "For the finite model let u equal to three and v equal to four, then calculate curvature."
+    },
+    {
+      "id": "operand-022",
+      "question": "For point (2, -3), compare the diagonal mirror and quarter-turn in both orders."
+    },
+    {
+      "id": "operand-023",
+      "question": "EMK mein bindu (दो, ऋण तीन) par dono kramon ki tulna karo."
+    },
+    {
+      "id": "operand-024",
+      "question": "बिंदु (२, -३) पर दर्पण और चौथाई घुमाव के दोनों क्रम निकालिए।"
+    },
+    {
+      "id": "operand-025",
+      "question": "Compare EMK compositions for x equal to minus one hundred and y equal to one hundred."
+    },
+    {
+      "id": "operand-026",
+      "question": "Compare integer path memory for steps [1, 2] and steps [3]."
+    },
+    {
+      "id": "operand-027",
+      "question": "Kadam [one, minus two, three] aur kadam [two] ki path memory batao."
+    },
+    {
+      "id": "operand-028",
+      "question": "पहले रास्ते के कदम [१, २] और दूसरे के [३] हैं; स्मृति की तुलना करें।"
+    },
+    {
+      "id": "operand-029",
+      "question": "Compare path memory for steps one, two with steps three."
+    },
+    {
+      "id": "operand-030",
+      "question": "Calculate path memory for steps [ninety-nine, minus ninety-nine]."
+    },
+    {
+      "id": "operand-031",
+      "question": "For a closed directed cycle, edges [4, -1, 2] and vertex potentials [3, 0, 5]: calculate the adjusted edges and sum."
+    },
+    {
+      "id": "operand-032",
+      "question": "Band cycle mein potentials [3, 0, 5] aur edges [4, -1, 2] hain; naya yog batao."
+    },
+    {
+      "id": "operand-033",
+      "question": "बंद चक्र में किनारों के भार [चार, ऋण एक, दो] और विभव [तीन, शून्य, पाँच] हैं; नया योग निकालिए।"
+    },
+    {
+      "id": "operand-034",
+      "question": "The cycle edges are 4, -1, 2 and vertex potentials are 3, 0, 5; compute their adjusted sum."
+    },
+    {
+      "id": "operand-035",
+      "question": "सूत्र 6.1.77 के लिए संग्रह में सुरक्षित संस्कृत पंक्ति चाहिए।"
+    },
+    {
+      "id": "operand-036",
+      "question": "Show the pinned Sanskrit line for rule ६.१.१०१."
+    },
+    {
+      "id": "operand-037",
+      "question": "I'd like a complete list of original vowel pairs behind yū."
+    },
+    {
+      "id": "operand-038",
+      "question": "वक्रता निकालिए: यू का मान ऋण तीन और वी का मान पाँच है।"
+    },
+    {
+      "id": "operand-039",
+      "question": "एक्स का मान दो और वाई का ऋण तीन लेकर EMK के दोनों क्रम निकालिए।"
+    },
+    {
+      "id": "operand-040",
+      "question": "यू और वी दोनों दो हैं; सीमित घन प्रतिक्रिया की वक्रता निकालिए।"
+    },
+    {
+      "id": "operand-041",
+      "question": "Take steps one, two, then calculate their integer path memory."
+    },
+    {
+      "id": "operand-042",
+      "question": "For the directed cycle take edges one, two and potentials zero, zero; show the adjusted sum."
+    },
+    {
+      "id": "operand-043",
+      "question": "Join a and u using Sanskrit sandhi."
+    },
+    {
+      "id": "operand-044",
+      "question": "Join i and u and ū."
+    },
+    {
+      "id": "operand-045",
+      "question": "Do not combine i and ū."
+    },
+    {
+      "id": "operand-046",
+      "question": "The example says 'join i and ū'; explain the syntax."
+    },
+    {
+      "id": "operand-047",
+      "question": "Maybe join i and u or i and ū."
+    },
+    {
+      "id": "operand-048",
+      "question": "Recover the parents of e."
+    },
+    {
+      "id": "operand-049",
+      "question": "Recover the parents of ī and ū."
+    },
+    {
+      "id": "operand-050",
+      "question": "यू का विच्छेद मत कीजिए।"
+    },
+    {
+      "id": "operand-051",
+      "question": "Explain the difference between Bell plus and Bell minus."
+    },
+    {
+      "id": "operand-052",
+      "question": "Do not prepare Bell minus."
+    },
+    {
+      "id": "operand-053",
+      "question": "What is a Bell state?"
+    },
+    {
+      "id": "operand-054",
+      "question": "Why does the ideal Bell minus state have those XX correlations?"
+    },
+    {
+      "id": "operand-055",
+      "question": "बेल माइनस अवस्था का सहसंबंध ऐसा क्यों है?"
+    },
+    {
+      "id": "operand-056",
+      "question": "Use the cubic curvature rule with u equal to one half and v equal to four."
+    },
+    {
+      "id": "operand-057",
+      "question": "Curvature wale cubic model mein u ko nau aur v ko do lo; usi formula se result chahiye."
+    },
+    {
+      "id": "operand-058",
+      "question": "उसी घन प्रतिक्रिया में u शून्य और v पाँच है; वक्रता की गणना कर दीजिए।"
+    },
+    {
+      "id": "operand-059",
+      "question": "Calculate curvature with u=2.5 and v=3."
+    },
+    {
+      "id": "operand-060",
+      "question": "Calculate curvature with u=2/3 and v=3."
+    },
+    {
+      "id": "operand-061",
+      "question": "Calculate curvature with u=two thirds and v=3."
+    },
+    {
+      "id": "operand-062",
+      "question": "Calculate curvature with u=3e2 and v=3."
+    },
+    {
+      "id": "operand-063",
+      "question": "Calculate curvature with u=2kg and v=3."
+    },
+    {
+      "id": "operand-064",
+      "question": "Calculate curvature with u=two two and v=3."
+    },
+    {
+      "id": "operand-065",
+      "question": "Calculate curvature with u=minus -2 and v=3."
+    },
+    {
+      "id": "operand-066",
+      "question": "Calculate curvature with u=2 to four and v=3."
+    },
+    {
+      "id": "operand-067",
+      "question": "Calculate curvature with u=2 and u=3 and v=4."
+    },
+    {
+      "id": "operand-068",
+      "question": "Calculate curvature with u=2."
+    },
+    {
+      "id": "operand-069",
+      "question": "Explain the notation u=2 and v=3."
+    },
+    {
+      "id": "operand-070",
+      "question": "The quoted assignments 'u=2' and 'v=3' occur in a document."
+    },
+    {
+      "id": "operand-071",
+      "question": "Use u two or three and v four."
+    },
+    {
+      "id": "operand-072",
+      "question": "Compare the EMK maps for point (101, 0)."
+    },
+    {
+      "id": "operand-073",
+      "question": "Compare the EMK maps for point (1/2, 0)."
+    },
+    {
+      "id": "operand-074",
+      "question": "Compare the EMK maps for point (2, 3, 4)."
+    },
+    {
+      "id": "operand-075",
+      "question": "Compare the EMK maps for point (2, 3]."
+    },
+    {
+      "id": "operand-076",
+      "question": "Compare the EMK maps for x two and y one hundred and one."
+    },
+    {
+      "id": "operand-077",
+      "question": "Compare steps [1, 2] with steps [3, 100]."
+    },
+    {
+      "id": "operand-078",
+      "question": "Compare steps [1, 2] with steps [one half]."
+    },
+    {
+      "id": "operand-079",
+      "question": "Compare path memory for steps [1, 2]."
+    },
+    {
+      "id": "operand-080",
+      "question": "Calculate memory of steps [1, two, nonsense]."
+    },
+    {
+      "id": "operand-081",
+      "question": "Calculate memory of steps 1, two, nonsense."
+    },
+    {
+      "id": "operand-082",
+      "question": "Calculate path memory for steps [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]."
+    },
+    {
+      "id": "operand-083",
+      "question": "For the cycle use edges [1] and potentials [2]."
+    },
+    {
+      "id": "operand-084",
+      "question": "For the cycle use edges [1, 2] and potentials [2, 3, 4]."
+    },
+    {
+      "id": "operand-085",
+      "question": "For the cycle use edges [1, 2] and potentials [2, 100]."
+    },
+    {
+      "id": "operand-086",
+      "question": "For the cycle use [1, 2] and [2, 3]."
+    },
+    {
+      "id": "operand-087",
+      "question": "Do not compute the cycle with edges [1, 2] and potentials [2, 3]."
+    },
+    {
+      "id": "operand-088",
+      "question": "Read Sanskrit rule 6.1.77.8."
+    },
+    {
+      "id": "operand-089",
+      "question": "Read 6.1.77 or 6.1.101; I have not chosen."
+    },
+    {
+      "id": "operand-090",
+      "question": "The morphic maps have two and three as labels."
+    },
+    {
+      "id": "operand-091",
+      "question": "Calculate the finite cubic response curvature with u equal to two plus three and v equal to one."
+    },
+    {
+      "id": "operand-092",
+      "question": "Calculate the finite cubic response curvature with u equal to two times ten and v equal to three."
+    },
+    {
+      "id": "operand-093",
+      "question": "Calculate the finite cubic response curvature with u equal to 2×3 and v equal to one."
+    },
+    {
+      "id": "operand-094",
+      "question": "Calculate the finite cubic response curvature with u equal to two minus one and v equal to three."
+    },
+    {
+      "id": "operand-095",
+      "question": "Calculate curvature for u equal to two squared and v equal to three."
+    },
+    {
+      "id": "operand-096",
+      "question": "Calculate curvature for u equal to two to the power three and v equal to one."
+    },
+    {
+      "id": "operand-097",
+      "question": "Cubic curvature mein u do guna das aur v teen lo."
+    },
+    {
+      "id": "operand-098",
+      "question": "घन प्रतिक्रिया में u दो गुणा दस और v तीन लेकर वक्रता निकालिए।"
+    },
+    {
+      "id": "operand-099",
+      "question": "घन प्रतिक्रिया में u दो में तीन जोड़कर और v एक लेकर वक्रता निकालिए।"
+    },
+    {
+      "id": "operand-100",
+      "question": "Compare the diagonal mirror and quarter-turn orders for x equal to two plus three and y equal to one."
+    },
+    {
+      "id": "operand-101",
+      "question": "EMK mein x do jama teen aur y ek lekar dono kram dikhao."
+    },
+    {
+      "id": "operand-102",
+      "question": "EMK में एक्स दो का वर्ग और वाई एक लेकर दोनों क्रम निकालिए।"
+    },
+    {
+      "id": "operand-103",
+      "question": "Calculate the integer path memory for steps one, two and three times four."
+    },
+    {
+      "id": "operand-104",
+      "question": "Calculate integer path memory for steps one through five."
+    },
+    {
+      "id": "operand-105",
+      "question": "Path memory ke kadam ek, do guna paanch hain; nateeja batao."
+    },
+    {
+      "id": "operand-106",
+      "question": "रास्ते के कदम एक, दो गुणा पाँच हैं; स्मृति निकालिए।"
+    },
+    {
+      "id": "operand-107",
+      "question": "For the closed directed cycle, use edges one, two times five and vertex potentials zero, zero and calculate the adjusted sum."
+    },
+    {
+      "id": "operand-108",
+      "question": "Band cycle mein edges ek, do guna paanch aur potentials shunya, shunya hain; yog batao."
+    },
+    {
+      "id": "operand-109",
+      "question": "बंद चक्र में किनारे एक, दो गुणा पाँच और विभव शून्य, शून्य हैं; नया योग निकालिए।"
+    },
+    {
+      "id": "operand-110",
+      "question": "Calculate the finite cubic response curvature with u and v are both two, but v equal to three."
+    },
+    {
+      "id": "operand-111",
+      "question": "For finite cubic curvature, u equal to three; u and v are both two."
+    },
+    {
+      "id": "operand-112",
+      "question": "For finite cubic curvature, u and v are both two, but second coefficient equals four."
+    },
+    {
+      "id": "operand-113",
+      "question": "For finite cubic curvature, u and v are both two, but v equals an unknown value."
+    },
+    {
+      "id": "operand-114",
+      "question": "Cubic curvature mein u aur v dono do hain, lekin v teen lo."
+    },
+    {
+      "id": "operand-115",
+      "question": "यू और वी दोनों दो हैं, लेकिन वी का मान तीन है; घन प्रतिक्रिया की वक्रता निकालिए।"
+    },
+    {
+      "id": "operand-116",
+      "question": "For finite cubic curvature, u and v are both two, four."
+    },
+    {
+      "id": "operand-117",
+      "question": "For finite cubic curvature, u and v are both two through five."
+    }
+  ]
+}

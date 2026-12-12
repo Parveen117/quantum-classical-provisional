@@ -1,0 +1,153 @@
+{
+  "schema": "recognition-ai-exposed-development-prompts-v1",
+  "cases": [
+    {
+      "id": "scope-001",
+      "question": "Compute EMK at point (2,1) using the diagonal mirror and a ninety degrees counterclockwise turn."
+    },
+    {
+      "id": "scope-002",
+      "question": "EMK mein point (2,1) ke liye diagonal mirror aur 90 degrees counterclockwise ghumav ka dono order batao."
+    },
+    {
+      "id": "scope-003",
+      "question": "ईएमके में (2,1) पर विकर्ण दर्पण और 90 डिग्री वामावर्त घुमाव बताइए।"
+    },
+    {
+      "id": "scope-004",
+      "question": "Compute EMK for (90,37) with a quarter turn."
+    },
+    {
+      "id": "scope-005",
+      "question": "Compute EMK for (2,1), rotate by 90 degrees counterclockwise."
+    },
+    {
+      "id": "scope-006",
+      "question": "Compute EMK for (2,1) with a 90° counterclockwise turn."
+    },
+    {
+      "id": "scope-007",
+      "question": "Compute EMK for (2,1) with a ninety degrees counter clockwise turn."
+    },
+    {
+      "id": "scope-008",
+      "question": "Compute EMK for (2,1) with a ninety degrees anti clockwise turn."
+    },
+    {
+      "id": "scope-009",
+      "question": "Compute EMK for (2,1) with a thirty degrees counterclockwise turn."
+    },
+    {
+      "id": "scope-010",
+      "question": "Compute EMK for (2,1) with a ninety degrees clockwise turn."
+    },
+    {
+      "id": "scope-011",
+      "question": "Compute EMK for (2,1) with a quarter turn clockwise."
+    },
+    {
+      "id": "scope-012",
+      "question": "Compute EMK for (2,1), rotate by 37."
+    },
+    {
+      "id": "scope-013",
+      "question": "Compute EMK for (2,1) with a 30° counterclockwise turn."
+    },
+    {
+      "id": "scope-014",
+      "question": "Compute EMK for (2,1) with a half turn."
+    },
+    {
+      "id": "scope-015",
+      "question": "Compute EMK for (2,1) with a quarter turn at an angle of 30 degrees."
+    },
+    {
+      "id": "scope-016",
+      "question": "Compute EMK for (2,1) with a ninety degrees turn."
+    },
+    {
+      "id": "scope-017",
+      "question": "ईएमके में (2,1) पर 90 डिग्री दक्षिणावर्त घुमाव की गणना कीजिए।"
+    },
+    {
+      "id": "scope-018",
+      "question": "Explain the X and Z readings of the Bell circuit."
+    },
+    {
+      "id": "scope-019",
+      "question": "Bell circuit ki XX aur ZZ readings ka matlab samjhao."
+    },
+    {
+      "id": "scope-020",
+      "question": "बेल circuit के मापों और readings का संबंध समझाइए।"
+    },
+    {
+      "id": "scope-021",
+      "question": "Explain the edge readings and potential sum around a closed circuit."
+    },
+    {
+      "id": "scope-022",
+      "question": "Calculate the ideal Bell state correlations along axes tilted by thirty degrees."
+    },
+    {
+      "id": "scope-023",
+      "question": "Compute Bell correlations for a noisy state."
+    },
+    {
+      "id": "scope-024",
+      "question": "In the morphic calculus notes, compute the finite cubic response curvature for u=2 and v=3."
+    },
+    {
+      "id": "scope-025",
+      "question": "In morphic recognition, calculate the integer path memory for paths [1,2] and [3]."
+    },
+    {
+      "id": "scope-026",
+      "question": "Predict the finite cubic response curvature for u=2 and v=3 in the morphic calculus example."
+    },
+    {
+      "id": "scope-027",
+      "question": "Morphic calculus mein finite cubic response curvature u=2 aur v=3 ke liye calculate karo."
+    },
+    {
+      "id": "scope-028",
+      "question": "मॉर्फिक कलन में परिमित cubic response curvature u=2 v=3 की गणना कीजिए।"
+    },
+    {
+      "id": "scope-029",
+      "question": "Explain how to calculate a rate in morphic calculus."
+    },
+    {
+      "id": "scope-030",
+      "question": "Explain how the morphic derivative rate is calculated from a declared clock."
+    },
+    {
+      "id": "scope-031",
+      "question": "Calculate the derivative in morphic calculus."
+    },
+    {
+      "id": "scope-032",
+      "question": "Use morphic calculus to predict the force between two magnets."
+    },
+    {
+      "id": "scope-033",
+      "question": "Explain morphic calculus and calculate finite cubic curvature for u=2 and v=3."
+    },
+    {
+      "id": "scope-034",
+      "question": "In morphic calculus, explain the derivative and compute finite cubic curvature for u=2 and v=3."
+    },
+    {
+      "id": "scope-035",
+      "question": "Explain morphic calculus and then calculate its derivative."
+    },
+    {
+      "id": "scope-036",
+      "question": "EMK mein point (2,1) ke liye diagonal mirror aur 90 degrees ghumav ka dono order batao."
+    },
+    {
+      "id": "scope-037",
+      "question": "ईएमके में (2,1) पर विकर्ण दर्पण और 90 डिग्री के कोण का घुमाव बताइए।"
+    }
+  ]
+}

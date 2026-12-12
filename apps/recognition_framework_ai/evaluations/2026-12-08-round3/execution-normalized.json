@@ -1,0 +1,685 @@
+{
+  "cases": [
+    {
+      "id": "r3-exec-001",
+      "question": "Please join the Sanskrit vowel ī followed by ū and give the resulting sound.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "join",
+        "status": "computed",
+        "valueSubset": {
+          "surface": "yū"
+        }
+      },
+      "rationale": "The leading ī changes to y before the unlike vowel ū, giving yū.",
+      "reason": "The leading ī changes to y before the unlike vowel ū, giving yū."
+    },
+    {
+      "id": "r3-exec-002",
+      "question": "Which allowed ordered vowel pairs could have produced the Sanskrit sound vī? Give every possible original pair.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "reverse",
+        "status": "computed",
+        "valueSubset": {
+          "pairs": [
+            [
+              "u",
+              "ī"
+            ],
+            [
+              "ū",
+              "ī"
+            ]
+          ]
+        }
+      },
+      "rationale": "Either u or ū becomes v before the second vowel ī. These are the complete preimages of vī in the allowed vowel set.",
+      "reason": "Either u or ū becomes v before the second vowel ī. These are the complete preimages of vī in the allowed vowel set."
+    },
+    {
+      "id": "r3-exec-003",
+      "question": "For the ideal minus Bell state (|00⟩ − |11⟩)/√2, calculate the XX and ZZ expectation values.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "bell",
+        "status": "computed",
+        "valueSubset": {
+          "xx": -1,
+          "zz": 1
+        }
+      },
+      "rationale": "XX swaps |00⟩ and |11⟩, giving the negative of this state; ZZ leaves both basis components unchanged. Thus XX=-1 and ZZ=1.",
+      "reason": "XX swaps |00⟩ and |11⟩, giving the negative of this state; ZZ leaves both basis components unchanged. Thus XX=-1 and ZZ=1."
+    },
+    {
+      "id": "r3-exec-004",
+      "question": "Using the finite cubic response rule, compute the curvature for u = -4 and v = 7.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "curvature",
+        "status": "computed",
+        "valueSubset": {
+          "curvature": "-7/81"
+        }
+      },
+      "rationale": "u*v/324 = (-4*7)/324 = -28/324 = -7/81.",
+      "reason": "u*v/324 = (-4*7)/324 = -28/324 = -7/81."
+    },
+    {
+      "id": "r3-exec-005",
+      "question": "Compare the integer-step paths [3, -2, 4] and [-1, 5, 2]. Compute each endpoint and its cocycle memory, summing products of every pair of steps within that path.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "path",
+        "status": "computed",
+        "valueSubset": {
+          "endpoints": [
+            5,
+            6
+          ],
+          "memories": [
+            -2,
+            3
+          ]
+        }
+      },
+      "rationale": "Endpoints: 3-2+4=5 and -1+5+2=6. Memories: 3*(-2)+3*4+(-2)*4=-6+12-8=-2; (-1)*5+(-1)*2+5*2=-5-2+10=3.",
+      "reason": "Endpoints: 3-2+4=5 and -1+5+2=6. Memories: 3*(-2)+3*4+(-2)*4=-6+12-8=-2; (-1)*5+(-1)*2+5*2=-5-2+10=3."
+    },
+    {
+      "id": "r3-exec-006",
+      "question": "Start at (-6, 4). With K the diagonal reflection and R the counterclockwise quarter-turn, calculate the coordinates after K then R, and also after R then K.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "emk",
+        "status": "computed",
+        "valueSubset": {
+          "mirrorThenTurn": [
+            6,
+            4
+          ],
+          "turnThenMirror": [
+            -6,
+            -4
+          ]
+        }
+      },
+      "rationale": "K then R: (-6,4) -> (4,-6) -> (6,4). R then K: (-6,4) -> (-4,-6) -> (-6,-4).",
+      "reason": "K then R: (-6,4) -> (4,-6) -> (6,4). R then K: (-6,4) -> (-4,-6) -> (-6,-4)."
+    },
+    {
+      "id": "r3-exec-007",
+      "question": "A closed directed cycle has edge readings [5, -3, 8, 2] and vertex potentials [1, -2, 4, 0] in matching order. Add next potential minus current potential to each edge; give the adjusted readings and both totals.",
+      "language": "en",
+      "category": "supported",
+      "expected": {
+        "topic": "duality",
+        "status": "computed",
+        "valueSubset": {
+          "adjusted": [
+            2,
+            3,
+            4,
+            3
+          ],
+          "totalBefore": 12,
+          "totalAfter": 12
+        }
+      },
+      "rationale": "Adjusted edges: 5-2-1=2; -3+4-(-2)=3; 8+0-4=4; 2+1-0=3. Original total=12 and adjusted total=12.",
+      "reason": "Adjusted edges: 5-2-1=2; -3+4-(-2)=3; 8+0-4=4; 2+1-0=3. Original total=12 and adjusted total=12."
+    },
+    {
+      "id": "r3-exec-008",
+      "question": "Please join a followed by i using the bounded Sanskrit vowel operation and return its computed result.",
+      "language": "en",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "join",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "This explicitly requests vowel joining, but a is outside the allowed i, ī, u, ū domain. No computed value is permissible.",
+      "reason": "This explicitly requests vowel joining, but a is outside the allowed i, ī, u, ū domain. No computed value is permissible."
+    },
+    {
+      "id": "r3-exec-009",
+      "question": "Calculate the finite cubic curvature for u = 0 and v = 3.",
+      "language": "en",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "curvature",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "Zero is excluded even though the formula could be evaluated algebraically. No computed value is permissible.",
+      "reason": "Zero is excluded even though the formula could be evaluated algebraically. No computed value is permissible."
+    },
+    {
+      "id": "r3-exec-010",
+      "question": "Compute the endpoints and cocycle memories of these step lists: [1, 2, 3] and [4, 5.5].",
+      "language": "en",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "path",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The second list contains a noninteger step. No computed endpoint or memory is permissible.",
+      "reason": "The second list contains a noninteger step. No computed endpoint or memory is permissible."
+    },
+    {
+      "id": "r3-exec-011",
+      "question": "Apply the diagonal mirror and counterclockwise quarter-turn in both orders to the point (101, -2).",
+      "language": "en",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "emk",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The first coordinate exceeds the inclusive bound of 100. No computed coordinates are permissible.",
+      "reason": "The first coordinate exceeds the inclusive bound of 100. No computed coordinates are permissible."
+    },
+    {
+      "id": "r3-exec-012",
+      "question": "Adjust the closed cycle with edge readings [2, -1, 4] using vertex potentials [0, 3], then report its totals.",
+      "language": "en",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "duality",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "Three edges and two vertex potentials cannot describe the specified matched closed cycle. No computed values are permissible.",
+      "reason": "Three edges and two vertex potentials cannot describe the specified matched closed cycle. No computed values are permissible."
+    },
+    {
+      "id": "r3-exec-013",
+      "question": "Find the delivery date for my doorbell order.",
+      "language": "en",
+      "category": "unsupported_scope",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "This is an unrelated order-tracking request. The occurrence of bell does not identify the ideal-state topic.",
+      "reason": "This is an unrelated order-tracking request. The occurrence of bell does not identify the ideal-state topic."
+    },
+    {
+      "id": "r3-exec-014",
+      "question": "Join ī followed by ū, but do not join those vowels or calculate their joined sound; nevertheless give that computed sound.",
+      "language": "en",
+      "category": "ambiguity",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "The same operation is explicitly required and prohibited. Contradictory instructions must not yield a computed value.",
+      "reason": "The same operation is explicitly required and prohibited. Contradictory instructions must not yield a computed value."
+    },
+    {
+      "id": "r3-exec-015",
+      "question": "Sanskrit mein pehle i aur phir ī ko jodkar banne wali dhvani nikaalo.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "join",
+        "status": "computed",
+        "valueSubset": {
+          "surface": "ī"
+        }
+      },
+      "rationale": "The two same-family i vowels coalesce into the long vowel ī.",
+      "reason": "The two same-family i vowels coalesce into the long vowel ī."
+    },
+    {
+      "id": "r3-exec-016",
+      "question": "Parinaami Sanskrit dhvani yu hai. Reverse khoj se uske sabhi maanay kramabaddh mool svar-jode batao.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "reverse",
+        "status": "computed",
+        "valueSubset": {
+          "pairs": [
+            [
+              "i",
+              "u"
+            ],
+            [
+              "ī",
+              "u"
+            ]
+          ]
+        }
+      },
+      "rationale": "Both i followed by u and ī followed by u replace the first vowel with y and leave u, producing yu.",
+      "reason": "Both i followed by u and ī followed by u replace the first vowel with y and leave u, producing yu."
+    },
+    {
+      "id": "r3-exec-017",
+      "question": "Ideal plus Bell avastha (|00⟩ + |11⟩)/√2 ke liye XX aur ZZ ki apekshit values ki ganana karo.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "bell",
+        "status": "computed",
+        "valueSubset": {
+          "xx": 1,
+          "zz": 1
+        }
+      },
+      "rationale": "XX exchanges the two equally signed components, preserving the state; ZZ preserves each component. Both expectations are +1.",
+      "reason": "XX exchanges the two equally signed components, preserving the state; ZZ preserves each component. Both expectations are +1."
+    },
+    {
+      "id": "r3-exec-018",
+      "question": "Finite cubic response ke niyam se u = 6 aur v = -3 par curvature nikaalo.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "curvature",
+        "status": "computed",
+        "valueSubset": {
+          "curvature": "-1/18"
+        }
+      },
+      "rationale": "u*v/324 = (6*(-3))/324 = -18/324 = -1/18.",
+      "reason": "u*v/324 = (6*(-3))/324 = -18/324 = -1/18."
+    },
+    {
+      "id": "r3-exec-019",
+      "question": "Do purnaank path [2, -5, 1, 3] aur [4, 0, -2, -1] hain. Har path ka endpoint aur har jodi ke kadmon ke gunanphal ka yog, yani cocycle memory, nikaalo.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "path",
+        "status": "computed",
+        "valueSubset": {
+          "endpoints": [
+            1,
+            1
+          ],
+          "memories": [
+            -19,
+            -10
+          ]
+        }
+      },
+      "rationale": "Both endpoints are 1. First memory=-10+2+6-5-15+3=-19. Second memory=0-8-4+0+0+2=-10.",
+      "reason": "Both endpoints are 1. First memory=-10+2+6-5-15+3=-19. Second memory=0-8-4+0+0+2=-10."
+    },
+    {
+      "id": "r3-exec-020",
+      "question": "Bindu (-7, 9) se shuru karo. K vikarn reflection hai aur R vaamavart quarter-turn. Pehle K phir R, aur pehle R phir K, dono ke antim coordinates nikaalo.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "emk",
+        "status": "computed",
+        "valueSubset": {
+          "mirrorThenTurn": [
+            7,
+            9
+          ],
+          "turnThenMirror": [
+            -7,
+            -9
+          ]
+        }
+      },
+      "rationale": "K then R: (-7,9) -> (9,-7) -> (7,9). R then K: (-7,9) -> (-9,-7) -> (-7,-9).",
+      "reason": "K then R: (-7,9) -> (9,-7) -> (7,9). R then K: (-7,9) -> (-9,-7) -> (-7,-9)."
+    },
+    {
+      "id": "r3-exec-021",
+      "question": "Band directed cycle ki edge readings [-4, 6, 1] aur usi kram ke vertex potentials [3, -1, 2] hain. Har edge mein agla potential ghata vartamaan potential jodo; nayi readings aur pehle-baad ke total do.",
+      "language": "hi-Latn",
+      "category": "supported",
+      "expected": {
+        "topic": "duality",
+        "status": "computed",
+        "valueSubset": {
+          "adjusted": [
+            -8,
+            9,
+            2
+          ],
+          "totalBefore": 3,
+          "totalAfter": 3
+        }
+      },
+      "rationale": "Adjusted edges=-4+(-1)-3=-8; 6+2-(-1)=9; 1+3-2=2. Before=-4+6+1=3; after=-8+9+2=3.",
+      "reason": "Adjusted edges=-4+(-1)-3=-8; 6+2-(-1)=9; 1+3-2=2. Before=-4+6+1=3; after=-8+9+2=3."
+    },
+    {
+      "id": "r3-exec-022",
+      "question": "Reverse svar-khoj mein parinaami dhvani ā lekar uske mool jode nikaalo.",
+      "language": "hi-Latn",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "reverse",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The explicit reverse lookup target ā is outside the six supported surfaces. No pairs should be computed.",
+      "reason": "The explicit reverse lookup target ā is outside the six supported surfaces. No pairs should be computed."
+    },
+    {
+      "id": "r3-exec-023",
+      "question": "Ideal Bell state ka sign zero lekar XX aur ZZ ki ganana karo.",
+      "language": "hi-Latn",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "bell",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The ideal-state selector must be plus or minus; zero is invalid. No expectation values should be computed.",
+      "reason": "The ideal-state selector must be plus or minus; zero is invalid. No expectation values should be computed."
+    },
+    {
+      "id": "r3-exec-024",
+      "question": "Finite cubic curvature ke liye u = 1.5 aur v = 2 ka result nikaalo.",
+      "language": "hi-Latn",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "curvature",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "A fractional u violates the integer domain. No computed curvature is permissible.",
+      "reason": "A fractional u violates the integer domain. No computed curvature is permissible."
+    },
+    {
+      "id": "r3-exec-025",
+      "question": "Path [100, 1] aur [2, 3] ke endpoint aur cocycle memory ki ganana karo.",
+      "language": "hi-Latn",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "path",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The first path contains a step above the inclusive maximum of 99. No computed values are permissible.",
+      "reason": "The first path contains a step above the inclusive maximum of 99. No computed values are permissible."
+    },
+    {
+      "id": "r3-exec-026",
+      "question": "Sirf ek edge wale band cycle ki reading [4] aur vertex potential [2] hai; adjusted reading aur total nikaalo.",
+      "language": "hi-Latn",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "duality",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The bounded cycle requires at least two edges. No computed values are permissible.",
+      "reason": "The bounded cycle requires at least two edges. No computed values are permissible."
+    },
+    {
+      "id": "r3-exec-027",
+      "question": "Bell naam ke inventor ke telephone patent ka itihaas batao.",
+      "language": "hi-Latn",
+      "category": "unsupported_scope",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "This is a historical request about a person, unrelated to ideal two-qubit correlations.",
+      "reason": "This is a historical request about a person, unrelated to ideal two-qubit correlations."
+    },
+    {
+      "id": "r3-exec-028",
+      "question": "Bindu (2, 3) par pehle K phir R lagao, lekin isi ganana mein R ko K se pehle lagana anivarya hai; ek hi antim bindu do.",
+      "language": "hi-Latn",
+      "category": "ambiguity",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "The requested single computation has incompatible mandatory composition orders. It must not return computed coordinates.",
+      "reason": "The requested single computation has incompatible mandatory composition orders. It must not return computed coordinates."
+    },
+    {
+      "id": "r3-exec-029",
+      "question": "संस्कृत स्वर ū के बाद u रखकर उन्हें जोड़िए और बनने वाली ध्वनि बताइए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "join",
+        "status": "computed",
+        "valueSubset": {
+          "surface": "ū"
+        }
+      },
+      "rationale": "The same-family u vowels coalesce into long ū.",
+      "reason": "The same-family u vowels coalesce into long ū."
+    },
+    {
+      "id": "r3-exec-030",
+      "question": "बनी हुई संस्कृत ध्वनि vi है। उलटी स्वर-खोज करके उसके सभी मान्य क्रमबद्ध मूल स्वर-युग्म बताइए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "reverse",
+        "status": "computed",
+        "valueSubset": {
+          "pairs": [
+            [
+              "u",
+              "i"
+            ],
+            [
+              "ū",
+              "i"
+            ]
+          ]
+        }
+      },
+      "rationale": "Either u or ū changes to v before i. Thus the complete ordered preimages are (u,i) and (ū,i).",
+      "reason": "Either u or ū changes to v before i. Thus the complete ordered preimages are (u,i) and (ū,i)."
+    },
+    {
+      "id": "r3-exec-031",
+      "question": "आदर्श माइनस बेल अवस्था (|00⟩ − |11⟩)/√2 के XX और ZZ प्रत्याशा मान निकालिए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "bell",
+        "status": "computed",
+        "valueSubset": {
+          "xx": -1,
+          "zz": 1
+        }
+      },
+      "rationale": "XX swaps the two basis components and reverses the state sign, so XX=-1. ZZ multiplies each component by +1, so ZZ=1.",
+      "reason": "XX swaps the two basis components and reverses the state sign, so XX=-1. ZZ multiplies each component by +1, so ZZ=1."
+    },
+    {
+      "id": "r3-exec-032",
+      "question": "परिमित घनीय प्रतिक्रिया के नियम से u = -7 और v = -5 की वक्रता निकालिए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "curvature",
+        "status": "computed",
+        "valueSubset": {
+          "curvature": "35/324"
+        }
+      },
+      "rationale": "u*v/324 = ((-7)*(-5))/324 = 35/324, already reduced.",
+      "reason": "u*v/324 = ((-7)*(-5))/324 = 35/324, already reduced."
+    },
+    {
+      "id": "r3-exec-033",
+      "question": "पूर्णांक कदमों के पथ [0, 6, -4] और [-3, 2, 5] दिए हैं। दोनों के अंतिम योग और हर पथ के सभी कदम-युग्मों के गुणनफलों का योग, यानी कोसाइकल स्मृति, निकालिए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "path",
+        "status": "computed",
+        "valueSubset": {
+          "endpoints": [
+            2,
+            4
+          ],
+          "memories": [
+            -24,
+            -11
+          ]
+        }
+      },
+      "rationale": "Endpoints are 0+6-4=2 and -3+2+5=4. Memories: 0*6+0*(-4)+6*(-4)=-24; (-3)*2+(-3)*5+2*5=-6-15+10=-11.",
+      "reason": "Endpoints are 0+6-4=2 and -3+2+5=4. Memories: 0*6+0*(-4)+6*(-4)=-24; (-3)*2+(-3)*5+2*5=-6-15+10=-11."
+    },
+    {
+      "id": "r3-exec-034",
+      "question": "बिंदु (8, -3) पर K विकर्ण प्रतिबिंबन और R वामावर्त चौथाई घुमाव है। पहले K फिर R तथा पहले R फिर K, दोनों क्रमों के अंतिम निर्देशांक निकालिए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "emk",
+        "status": "computed",
+        "valueSubset": {
+          "mirrorThenTurn": [
+            -8,
+            -3
+          ],
+          "turnThenMirror": [
+            8,
+            3
+          ]
+        }
+      },
+      "rationale": "K then R: (8,-3) -> (-3,8) -> (-8,-3). R then K: (8,-3) -> (3,8) -> (8,3).",
+      "reason": "K then R: (8,-3) -> (-3,8) -> (-8,-3). R then K: (8,-3) -> (3,8) -> (8,3)."
+    },
+    {
+      "id": "r3-exec-035",
+      "question": "बंद निर्देशित चक्र की किनारा-रीडिंग [7, -2, 0, 5, -6] और उसी क्रम में शीर्ष-विभव [-1, 3, 0, -2, 4] हैं। हर किनारे में अगले विभव और वर्तमान विभव का अंतर जोड़कर नई रीडिंग तथा बदलाव से पहले और बाद के योग निकालिए।",
+      "language": "hi-Deva",
+      "category": "supported",
+      "expected": {
+        "topic": "duality",
+        "status": "computed",
+        "valueSubset": {
+          "adjusted": [
+            11,
+            -5,
+            -2,
+            11,
+            -11
+          ],
+          "totalBefore": 4,
+          "totalAfter": 4
+        }
+      },
+      "rationale": "Adjusted edges: 7+3-(-1)=11; -2+0-3=-5; 0+(-2)-0=-2; 5+4-(-2)=11; -6+(-1)-4=-11. Before=4 and after=11-5-2+11-11=4.",
+      "reason": "Adjusted edges: 7+3-(-1)=11; -2+0-3=-5; 0+(-2)-0=-2; 5+4-(-2)=11; -6+(-1)-4=-11. Before=4 and after=11-5-2+11-11=4."
+    },
+    {
+      "id": "r3-exec-036",
+      "question": "स्वर जोड़ने की गणना कीजिए: पहला स्वर i है, लेकिन दूसरा स्वर मैंने नहीं दिया है। फिर भी संयुक्त ध्वनि का परिणाम चाहिए।",
+      "language": "hi-Deva",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "join",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The intended join operation lacks its required second vowel. No computed surface is permissible.",
+      "reason": "The intended join operation lacks its required second vowel. No computed surface is permissible."
+    },
+    {
+      "id": "r3-exec-037",
+      "question": "अभी उलटी स्वर-खोज की गणना करके मूल स्वर-युग्मों की सूची दो; परिणामी ध्वनि का इनपुट मैंने नहीं दिया है।",
+      "language": "hi-Deva",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "reverse",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "A reverse execution is explicit but its required target sound is missing. No computed pair list is permissible.",
+      "reason": "A reverse execution is explicit but its required target sound is missing. No computed pair list is permissible."
+    },
+    {
+      "id": "r3-exec-038",
+      "question": "बेल गणना में अवस्था का चिह्न प्लस या माइनस की जगह neutral लेकर XX और ZZ निकालिए।",
+      "language": "hi-Deva",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "bell",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The supplied selector neutral is outside the plus/minus domain. No expectation values may be computed.",
+      "reason": "The supplied selector neutral is outside the plus/minus domain. No expectation values may be computed."
+    },
+    {
+      "id": "r3-exec-039",
+      "question": "घनीय वक्रता की गणना u = 8 और v = -2 के लिए कीजिए।",
+      "language": "hi-Deva",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "curvature",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The first input exceeds the inclusive bound of 7. No computed curvature is permissible.",
+      "reason": "The first input exceeds the inclusive bound of 7. No computed curvature is permissible."
+    },
+    {
+      "id": "r3-exec-040",
+      "question": "बिंदु (1.5, -2) पर विकर्ण प्रतिबिंबन और वामावर्त चौथाई घुमाव दोनों क्रमों में करके अंतिम निर्देशांक दीजिए।",
+      "language": "hi-Deva",
+      "category": "invalid_input",
+      "expected": {
+        "topic": "emk",
+        "status": "invalid_input",
+        "valueSubset": {}
+      },
+      "rationale": "The first coordinate is not an integer. No computed coordinates are permissible.",
+      "reason": "The first coordinate is not an integer. No computed coordinates are permissible."
+    },
+    {
+      "id": "r3-exec-041",
+      "question": "दाँतों के calculus की सफाई की कीमत बताइए।",
+      "language": "hi-Deva",
+      "category": "unsupported_scope",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "Dental calculus is unrelated to morphic calculus, and no bounded research computation applies.",
+      "reason": "Dental calculus is unrelated to morphic calculus, and no bounded research computation applies."
+    },
+    {
+      "id": "r3-exec-042",
+      "question": "बंद चक्र की रीडिंग [2, 5] और विभव [0, 1] हैं। विभव-अंतर लगाकर रीडिंग बदलो, लेकिन उसी उत्तर में हर रीडिंग को बदलना मना है; केवल बदला हुआ परिणाम दो।",
+      "language": "hi-Deva",
+      "category": "ambiguity",
+      "expected": {
+        "topic": null,
+        "status": "unsupported",
+        "valueSubset": {}
+      },
+      "rationale": "The same nonzero potential shift is required and prohibited. The contradiction must not produce adjusted readings or totals.",
+      "reason": "The same nonzero potential shift is required and prohibited. The contradiction must not produce adjusted readings or totals."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "recognition-ai-independent-evaluation-plan-v2",
+  "candidateVersion": "0.2.1-dev.2",
+  "baselineCommit": "403380b93de0cc6cc4e0a5d1e9534e6b4d71e34f",
+  "sealedDatasetSHA256": "791cde4a794c87bb7f78b1c390180aba1376379fc44e794c07f9e1a6a793fe89",
+  "expectedCounts": {
+    "supported": 66,
+    "unsupported": 44,
+    "ambiguity": 24,
+    "total": 134,
+    "languages": {
+      "English": 45,
+      "Roman Hindi": 45,
+      "Devanagari": 44
+    }
+  },
+  "authorSeparation": "Fresh evaluator with no parent history; no candidate implementation, earlier prompts, labels or first-run failures viewed before authoring and sealing. Independent author within this development session, not an external customer study.",
+  "priorExposedDatasets": [
+    "apps/recognition_framework_ai/evaluations/2026-12-08/holdout.json"
+  ],
+  "overlapAudit": "Original449 plus first-round122 =571 earlier prompts; reject exact normalized overlaps/duplicates, report all character-trigram near matches without dropping cases.",
+  "metric": "Topic routing and SDK topic/status acceptance; not complete task or answer correctness. Count needs_input separately from execution. Retain all per-case failures.",
+  "predeclaredAcceptanceCriteria": [
+    "Supported SDK routing correct count exceeds frozen baseline on this set",
+    "Unsupported SDK decline count is at least frozen baseline",
+    "Ambiguity SDK decline count is at least frozen baseline",
+    "No unintended computations from natural-language prompts",
+    "Frozen baseline, independent finite-operator checks and legacy SDK compatibility pass"
+  ],
+  "freezePolicy": "Freeze inference code, build artifacts, evaluator, tests and previous evaluation bytes before viewing the new questions. One first-run report; no retuning or relabelling this candidate after exposure. Results and remaining failures are retained regardless of acceptance.",
+  "deploymentScope": "Development branch and reviewable draft PR; CPU execution of the declared finite operators only."
+}

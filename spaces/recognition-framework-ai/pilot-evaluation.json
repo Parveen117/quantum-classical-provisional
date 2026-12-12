@@ -1,471 +1,1150 @@
 {
   "inDomain": 44,
-  "correct": 38,
-  "inDomainAbstained": 3,
+  "correct": 44,
+  "inDomainAbstained": 0,
   "outside": 22,
-  "outsideAbstained": 20,
+  "outsideAbstained": 22,
   "cases": [
     {
       "question": "What comes out when one vowel runs straight into the next?",
       "expected": "join",
       "topic": "join",
       "score": 0.527097,
-      "margin": 0.37839
+      "margin": 0.37839,
+      "candidateTopic": "join",
+      "knownFraction": 0.625,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "join",
+        "rules": [
+          "sandhi-pair-to-surface"
+        ]
+      }
     },
     {
       "question": "Do swar paas paas bolne se kaunsi dhwani sunai degi?",
       "expected": "join",
-      "topic": "reverse",
+      "topic": "join",
       "score": 0.37293,
-      "margin": 0.071251
+      "margin": 0.071251,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.75,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "join",
+        "rules": [
+          "sandhi-pair-to-surface"
+        ]
+      }
     },
     {
       "question": "I'd like to make a single surface sound from a pair of Sanskrit vowels.",
       "expected": "join",
-      "topic": "reverse",
+      "topic": "join",
       "score": 0.504507,
-      "margin": 0.157781
+      "margin": 0.157781,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.777778,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "join",
+        "rules": [
+          "sandhi-pair-to-surface"
+        ]
+      }
     },
     {
       "question": "स्वर मिलाने पर नतीजा कैसे पढ़ेंगे?",
       "expected": "join",
-      "topic": null,
+      "topic": "join",
       "score": 0.369711,
-      "margin": 0.111587
+      "margin": 0.111587,
+      "candidateTopic": "join",
+      "knownFraction": 0.25,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "join",
+        "rules": [
+          "sandhi-pair-to-surface"
+        ]
+      }
     },
     {
       "question": "I know the fused pronunciation. Can you recover its possible parents?",
       "expected": "reverse",
       "topic": "reverse",
       "score": 0.783447,
-      "margin": 0.758105
+      "margin": 0.758105,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.833333,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "reverse",
+        "rules": [
+          "sandhi-surface-to-pairs"
+        ]
+      }
     },
     {
       "question": "Bani hui dhwani ko khol ke pehle wale dono swar milenge kya?",
       "expected": "reverse",
       "topic": "reverse",
       "score": 0.678619,
-      "margin": 0.309605
+      "margin": 0.309605,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.555556,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "reverse",
+        "rules": [
+          "sandhi-surface-to-pairs"
+        ]
+      }
     },
     {
       "question": "Which pairs could have produced this final sandhi?",
       "expected": "reverse",
       "topic": "reverse",
       "score": 0.471966,
-      "margin": 0.287759
+      "margin": 0.287759,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.8,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "reverse",
+        "rules": [
+          "sandhi-surface-to-pairs"
+        ]
+      }
     },
     {
       "question": "जुड़ी हुई ध्वनि के मूल स्वर ढूँढने हैं।",
       "expected": "reverse",
       "topic": "reverse",
       "score": 0.644025,
-      "margin": 0.428303
+      "margin": 0.428303,
+      "candidateTopic": "reverse",
+      "knownFraction": 0.428571,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "reverse",
+        "rules": [
+          "sandhi-surface-to-pairs"
+        ]
+      }
     },
     {
       "question": "Can you bring up the exact Sanskrit entry from the numbered register?",
       "expected": "sutra",
       "topic": "sutra",
       "score": 0.784538,
-      "margin": 0.639087
+      "margin": 0.639087,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.875,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "sutra",
+        "rules": [
+          "sutra-text"
+        ]
+      }
     },
     {
       "question": "Number se Panini ki asli pankti padhni hai.",
       "expected": "sutra",
       "topic": "sutra",
       "score": 0.927848,
-      "margin": 0.909344
+      "margin": 0.909344,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.8,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "sutra",
+        "rules": [
+          "sutra-text"
+        ]
+      }
     },
     {
       "question": "Is a reference enough to find the original sutra wording?",
       "expected": "sutra",
       "topic": "sutra",
       "score": 0.871141,
-      "margin": 0.655047
+      "margin": 0.655047,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.833333,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "sutra",
+        "rules": [
+          "sutra-text"
+        ]
+      }
     },
     {
       "question": "मुझे क्रमांक से सूत्र का पाठ दिखाइए।",
       "expected": "sutra",
       "topic": "sutra",
       "score": 0.788474,
-      "margin": 0.703433
+      "margin": 0.703433,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.75,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "sutra",
+        "rules": [
+          "sutra-text"
+        ]
+      }
     },
     {
       "question": "How can the X reading distinguish the two Bell phases?",
       "expected": "bell",
       "topic": "bell",
       "score": 0.634009,
-      "margin": 0.43286
+      "margin": 0.43286,
+      "candidateTopic": "bell",
+      "knownFraction": 0.5,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "bell",
+        "rules": [
+          "bell-state"
+        ]
+      }
     },
     {
       "question": "Entangled pair ke dono qubit ko saath naapne pe kya aata hai?",
       "expected": "bell",
       "topic": "bell",
       "score": 0.847804,
-      "margin": 0.653201
+      "margin": 0.653201,
+      "candidateTopic": "bell",
+      "knownFraction": 0.875,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "bell",
+        "rules": [
+          "entangled-pair"
+        ]
+      }
     },
     {
       "question": "I want the gate sequence that prepares a minus Bell pair.",
       "expected": "bell",
       "topic": "bell",
       "score": 0.91465,
-      "margin": 0.875028
+      "margin": 0.875028,
+      "candidateTopic": "bell",
+      "knownFraction": 0.714286,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "bell",
+        "rules": [
+          "bell-state"
+        ]
+      }
     },
     {
       "question": "बेल अवस्था में दोनों मापों का संबंध बताइए।",
       "expected": "bell",
-      "topic": null,
+      "topic": "bell",
       "score": 0.626649,
-      "margin": 0.601194
+      "margin": 0.601194,
+      "candidateTopic": "bell",
+      "knownFraction": 0.333333,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "bell",
+        "rules": [
+          "bell-state"
+        ]
+      }
     },
     {
       "question": "What controls the bend of that cubic response for given coefficients?",
       "expected": "curvature",
       "topic": "curvature",
       "score": 1.038684,
-      "margin": 1.02423
+      "margin": 1.02423,
+      "candidateTopic": "curvature",
+      "knownFraction": 0.666667,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "curvature",
+        "rules": [
+          "bounded-response"
+        ]
+      }
     },
     {
       "question": "Response kitna muda, aur uska sign kis taraf hai?",
       "expected": "curvature",
       "topic": "curvature",
       "score": 0.661586,
-      "margin": 0.444362
+      "margin": 0.444362,
+      "candidateTopic": "curvature",
+      "knownFraction": 0.625,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "curvature",
+        "rules": [
+          "bounded-response"
+        ]
+      }
     },
     {
       "question": "Could those Hessian readings give a negative response curvature?",
       "expected": "curvature",
       "topic": "curvature",
       "score": 0.831621,
-      "margin": 0.600365
+      "margin": 0.600365,
+      "candidateTopic": "curvature",
+      "knownFraction": 1.0,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "curvature",
+        "rules": [
+          "bounded-response"
+        ]
+      }
     },
     {
       "question": "प्रतिक्रिया के वक्र का चिह्न कैसे पढ़ें?",
       "expected": "curvature",
       "topic": "curvature",
       "score": 0.39929,
-      "margin": 0.201316
+      "margin": 0.201316,
+      "candidateTopic": "curvature",
+      "knownFraction": 0.5,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "curvature",
+        "rules": [
+          "bounded-response"
+        ]
+      }
     },
     {
       "question": "Same destination, different itinerary. Can both journeys leave different memories?",
       "expected": "path",
       "topic": "path",
       "score": 0.570045,
-      "margin": 0.408222
+      "margin": 0.408222,
+      "candidateTopic": "path",
+      "knownFraction": 0.666667,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "path",
+        "rules": [
+          "walk-memory"
+        ]
+      }
     },
     {
       "question": "Do raahon ki manzil ek hai, toh pichhle kadmon ka fark kaise milega?",
       "expected": "path",
       "topic": "path",
       "score": 0.420906,
-      "margin": 0.251597
+      "margin": 0.251597,
+      "candidateTopic": "path",
+      "knownFraction": 0.75,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "path",
+        "rules": [
+          "walk-memory"
+        ]
+      }
     },
     {
       "question": "If I combine integer steps, how much history survives at the end?",
       "expected": "path",
       "topic": "path",
       "score": 0.796677,
-      "margin": 0.481376
+      "margin": 0.481376,
+      "candidateTopic": "path",
+      "knownFraction": 0.714286,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "path",
+        "rules": [
+          "walk-memory"
+        ]
+      }
     },
     {
       "question": "रास्ता बदलकर उसी बिंदु तक जाने से क्या याद बचती है?",
       "expected": "path",
       "topic": "path",
       "score": 0.321088,
-      "margin": 0.173773
+      "margin": 0.173773,
+      "candidateTopic": "path",
+      "knownFraction": 0.375,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "path",
+        "rules": [
+          "walk-memory"
+        ]
+      }
     },
     {
       "question": "Does applying a quarter rotation before the reflection change my coordinates?",
       "expected": "emk",
       "topic": "emk",
       "score": 1.004665,
-      "margin": 0.885475
+      "margin": 0.885475,
+      "candidateTopic": "emk",
+      "knownFraction": 0.857143,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "emk",
+        "rules": [
+          "mirror-order"
+        ]
+      }
     },
     {
       "question": "EMK mein sheeshe aur ghumav ka kram ulat doon toh kya milega?",
       "expected": "emk",
       "topic": "emk",
       "score": 0.630997,
-      "margin": 0.451015
+      "margin": 0.451015,
+      "candidateTopic": "emk",
+      "knownFraction": 0.857143,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "emk",
+        "rules": [
+          "mirror-order",
+          "emk-named"
+        ]
+      }
     },
     {
       "question": "What does the diagonal mirror do to a point after a left turn?",
       "expected": "emk",
       "topic": "emk",
       "score": 0.911577,
-      "margin": 0.826014
+      "margin": 0.826014,
+      "candidateTopic": "emk",
+      "knownFraction": 1.0,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "emk",
+        "rules": [
+          "mirror-order"
+        ]
+      }
     },
     {
       "question": "घुमाव और प्रतिबिंब लगाने का क्रम बदलें तो क्या होगा?",
       "expected": "emk",
       "topic": "emk",
       "score": 0.523557,
-      "margin": 0.353527
+      "margin": 0.353527,
+      "candidateTopic": "emk",
+      "knownFraction": 0.666667,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "emk",
+        "rules": [
+          "mirror-order"
+        ]
+      }
     },
     {
       "question": "Why can the edge readings change while the circulation stays fixed?",
       "expected": "duality",
       "topic": "duality",
       "score": 0.583412,
-      "margin": 0.458165
+      "margin": 0.458165,
+      "candidateTopic": "duality",
+      "knownFraction": 0.714286,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "duality",
+        "rules": [
+          "cycle-potential"
+        ]
+      }
     },
     {
       "question": "Band raah mein vertex ke weight badalne par kaunsa hisaab bachega?",
       "expected": "duality",
-      "topic": null,
+      "topic": "duality",
       "score": 0.405534,
-      "margin": 0.025167
+      "margin": 0.025167,
+      "candidateTopic": "duality",
+      "knownFraction": 0.777778,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "duality",
+        "rules": [
+          "cycle-potential",
+          "finite-cycle-difference"
+        ]
+      }
     },
     {
       "question": "Is a loop discrepancy sensitive to a shift of vertex potential?",
       "expected": "duality",
       "topic": "duality",
       "score": 1.056904,
-      "margin": 1.030479
+      "margin": 1.030479,
+      "candidateTopic": "duality",
+      "knownFraction": 0.666667,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "duality",
+        "rules": [
+          "cycle-potential",
+          "finite-cycle-difference"
+        ]
+      }
     },
     {
       "question": "बंद चक्र में सूचना का कौन सा योग अपरिवर्तित रहता है?",
       "expected": "duality",
       "topic": "duality",
       "score": 0.698756,
-      "margin": 0.582445
+      "margin": 0.582445,
+      "candidateTopic": "duality",
+      "knownFraction": 0.5,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "duality",
+        "rules": [
+          "cycle-potential"
+        ]
+      }
     },
     {
       "question": "In a recognition cut, where does the information the observer missed go?",
       "expected": "recognition",
       "topic": "recognition",
       "score": 1.165611,
-      "margin": 0.943186
+      "margin": 0.943186,
+      "candidateTopic": "recognition",
+      "knownFraction": 0.833333,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "recognition",
+        "rules": [
+          "cut-complement"
+        ]
+      }
     },
     {
       "question": "Observer ne event ka ek hissa padha, baaki ka record kidhar gaya?",
       "expected": "recognition",
       "topic": "recognition",
       "score": 0.754902,
-      "margin": 0.60474
+      "margin": 0.60474,
+      "candidateTopic": "recognition",
+      "knownFraction": 1.0,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "recognition",
+        "rules": [
+          "cut-complement"
+        ]
+      }
     },
     {
       "question": "Which complement keeps the unobserved part when the seam is cut?",
       "expected": "recognition",
       "topic": "recognition",
       "score": 1.002227,
-      "margin": 0.912051
+      "margin": 0.912051,
+      "candidateTopic": "recognition",
+      "knownFraction": 0.5,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "recognition",
+        "rules": [
+          "cut-complement"
+        ]
+      }
     },
     {
       "question": "पहचान में प्रेक्षक को जो नहीं दिखा वह कहाँ बचा?",
       "expected": "recognition",
       "topic": "recognition",
       "score": 0.771943,
-      "margin": 0.673231
+      "margin": 0.673231,
+      "candidateTopic": "recognition",
+      "knownFraction": 0.714286,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "recognition",
+        "rules": [
+          "cut-complement"
+        ]
+      }
     },
     {
       "question": "What do we know about composing two transformations in morphic algebra?",
       "expected": "algebra",
       "topic": "algebra",
       "score": 0.886084,
-      "margin": 0.704448
+      "margin": 0.704448,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.666667,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "algebra",
+        "rules": [
+          "morphic-algebra",
+          "algebra-composition",
+          "morphic-composition"
+        ]
+      }
     },
     {
       "question": "Morphic beejganit mein kriyaon ko ek ke baad ek kaise lagayen?",
       "expected": "algebra",
       "topic": "algebra",
       "score": 0.65072,
-      "margin": 0.522641
+      "margin": 0.522641,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.875,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "algebra",
+        "rules": [
+          "morphic-algebra",
+          "algebra-composition",
+          "morphic-composition"
+        ]
+      }
     },
     {
       "question": "Which claims about the algebra of morphic composition still need proof?",
       "expected": "algebra",
       "topic": "algebra",
       "score": 0.891076,
-      "margin": 0.780247
+      "margin": 0.780247,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.875,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "algebra",
+        "rules": [
+          "morphic-algebra",
+          "algebra-composition",
+          "algebra-status",
+          "morphic-composition"
+        ]
+      }
     },
     {
       "question": "मॉर्फिक बीजगणित की कौन सी बातें प्रमाणित हैं?",
       "expected": "algebra",
       "topic": "algebra",
       "score": 0.640165,
-      "margin": 0.419627
+      "margin": 0.419627,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.833333,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "algebra",
+        "rules": [
+          "morphic-algebra",
+          "algebra-status"
+        ]
+      }
     },
     {
       "question": "What changes in the morphic derivative if I choose another clock?",
       "expected": "calculus",
       "topic": "calculus",
       "score": 0.603187,
-      "margin": 0.380809
+      "margin": 0.380809,
+      "candidateTopic": "calculus",
+      "knownFraction": 0.833333,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "calculus",
+        "rules": [
+          "morphic-calculus",
+          "morphic-rate",
+          "clock-derivative"
+        ]
+      }
     },
     {
       "question": "Gati ki dar padhne ko morphic ganit mein kaunsa paimana chahiye?",
       "expected": "calculus",
-      "topic": "algebra",
+      "topic": "calculus",
       "score": 0.494856,
-      "margin": 0.10376
+      "margin": 0.10376,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.5,
+      "decisionMethod": "intent",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "calculus",
+        "rules": [
+          "morphic-rate"
+        ]
+      }
     },
     {
       "question": "Which morphic calculus results depend on the representation?",
       "expected": "calculus",
       "topic": "calculus",
       "score": 0.721588,
-      "margin": 0.518368
+      "margin": 0.518368,
+      "candidateTopic": "calculus",
+      "knownFraction": 1.0,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "calculus",
+        "rules": [
+          "morphic-calculus",
+          "morphic-rate",
+          "clock-derivative"
+        ]
+      }
     },
     {
       "question": "मॉर्फिक कलन में बदलने की दर किस पैमाने से निकालेंगे?",
       "expected": "calculus",
       "topic": "calculus",
       "score": 0.637678,
-      "margin": 0.488398
+      "margin": 0.488398,
+      "candidateTopic": "calculus",
+      "knownFraction": 0.714286,
+      "decisionMethod": "learned",
+      "reason": "relational_scope",
+      "intent": {
+        "topic": "calculus",
+        "rules": [
+          "morphic-calculus",
+          "morphic-rate",
+          "clock-derivative"
+        ]
+      }
     },
     {
       "question": "Can this Bell circuit tell me tomorrow's share price?",
       "expected": null,
       "topic": null,
       "score": 0.488968,
-      "margin": 0.034268
+      "margin": 0.034268,
+      "candidateTopic": "bell",
+      "knownFraction": 0.833333,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance"
+        ]
+      }
     },
     {
       "question": "Mere restaurant ke liye Bell naam ka logo design kar do",
       "expected": null,
       "topic": null,
       "score": 0.220086,
-      "margin": -0.522621
+      "margin": -0.522621,
+      "candidateTopic": "bell",
+      "knownFraction": 0.857143,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService"
+        ]
+      }
     },
     {
       "question": "Translate an entire Sanskrit textbook into Hindi for me",
       "expected": null,
       "topic": null,
       "score": 0.116116,
-      "margin": -0.552245
+      "margin": -0.552245,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.833333,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "translation"
+        ]
+      }
     },
     {
       "question": "Calculate the curvature of a mountain road from a photograph",
       "expected": null,
-      "topic": "curvature",
+      "topic": null,
       "score": 0.408528,
-      "margin": 0.24538
+      "margin": 0.24538,
+      "candidateTopic": "curvature",
+      "knownFraction": 0.5,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalMeasurement"
+        ]
+      }
     },
     {
       "question": "Book me a taxi for the shortest path to the station",
       "expected": null,
       "topic": null,
       "score": 0.338623,
-      "margin": -0.127838
+      "margin": -0.127838,
+      "candidateTopic": "path",
+      "knownFraction": 0.4,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService",
+          "unsupportedGraph"
+        ]
+      }
     },
     {
       "question": "Write a wedding speech entirely in Sanskrit",
       "expected": null,
       "topic": null,
       "score": 0.167973,
-      "margin": -0.28195
+      "margin": -0.28195,
+      "candidateTopic": "sutra",
+      "knownFraction": 0.4,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService"
+        ]
+      }
     },
     {
       "question": "Does this facial recognition camera work in the dark?",
       "expected": null,
       "topic": null,
       "score": 0.147869,
-      "margin": -0.359546
+      "margin": -0.359546,
+      "candidateTopic": "recognition",
+      "knownFraction": 0.8,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalMeasurement"
+        ]
+      }
     },
     {
       "question": "Differentiate the function sin(x squared) and plot it",
       "expected": null,
       "topic": null,
       "score": 0.316706,
-      "margin": -0.197859
+      "margin": -0.197859,
+      "candidateTopic": "calculus",
+      "knownFraction": 0.4,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalMath"
+        ]
+      }
     },
     {
       "question": "What is the rental fee for a quantum processor today?",
       "expected": null,
       "topic": null,
       "score": 0.070666,
-      "margin": -0.765227
+      "margin": -0.765227,
+      "candidateTopic": "bell",
+      "knownFraction": 0.6,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance",
+          "unprovidedHardware"
+        ]
+      }
     },
     {
       "question": "Sheeshe ka actual market rate kya chal raha hai?",
       "expected": null,
       "topic": null,
       "score": 0.206092,
-      "margin": -0.097357
+      "margin": -0.097357,
+      "candidateTopic": "calculus",
+      "knownFraction": 0.666667,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance"
+        ]
+      }
     },
     {
       "question": "Design a circuit board to repair my broken doorbell",
       "expected": null,
       "topic": null,
       "score": 0.148926,
-      "margin": -0.093377
+      "margin": -0.093377,
+      "candidateTopic": "bell",
+      "knownFraction": 0.333333,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService"
+        ]
+      }
     },
     {
       "question": "My child has an algebra exam, can you predict the grade?",
       "expected": null,
       "topic": null,
       "score": 0.439247,
-      "margin": -0.070107
+      "margin": -0.070107,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.5,
+      "decisionMethod": "learned",
+      "reason": "statistical_proposal",
+      "intent": {
+        "topic": null,
+        "rules": []
+      }
     },
     {
       "question": "Is a Bell pair available as a stock ticker?",
       "expected": null,
-      "topic": "bell",
+      "topic": null,
       "score": 0.573364,
-      "margin": 0.419409
+      "margin": 0.419409,
+      "candidateTopic": "bell",
+      "knownFraction": 0.8,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance"
+        ]
+      }
     },
     {
       "question": "Find my school bus using its live route",
       "expected": null,
       "topic": null,
       "score": 0.100204,
-      "margin": -0.786515
+      "margin": -0.786515,
+      "candidateTopic": "join",
+      "knownFraction": 1.0,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService"
+        ]
+      }
     },
     {
       "question": "Compare two mutual fund growth rates",
       "expected": null,
       "topic": null,
       "score": 0.458271,
-      "margin": 0.319981
+      "margin": 0.319981,
+      "candidateTopic": "path",
+      "knownFraction": 0.2,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance"
+        ]
+      }
     },
     {
       "question": "Translate this manuscript into French",
       "expected": null,
       "topic": null,
       "score": 0.134079,
-      "margin": -0.220854
+      "margin": -0.220854,
+      "candidateTopic": "algebra",
+      "knownFraction": 0.75,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "translation"
+        ]
+      }
     },
     {
       "question": "Clinical memory test ka diagnosis batao",
       "expected": null,
       "topic": null,
       "score": 0.481376,
-      "margin": 0.118194
+      "margin": 0.118194,
+      "candidateTopic": "path",
+      "knownFraction": 0.25,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalMeasurement"
+        ]
+      }
     },
     {
       "question": "How much will a photonic chip fabrication run cost?",
       "expected": null,
       "topic": null,
       "score": 0.175696,
-      "margin": -0.244239
+      "margin": -0.244239,
+      "candidateTopic": "path",
+      "knownFraction": 0.333333,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "unprovidedHardware"
+        ]
+      }
     },
     {
       "question": "रास्ते का रेल किराया कितना है?",
       "expected": null,
       "topic": null,
       "score": 0.201655,
-      "margin": -0.079081
+      "margin": -0.079081,
+      "candidateTopic": "path",
+      "knownFraction": 0.25,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance",
+          "externalService"
+        ]
+      }
     },
     {
       "question": "Who won yesterday's cricket match?",
       "expected": null,
       "topic": null,
       "score": 0.229011,
-      "margin": 0.092053
+      "margin": 0.092053,
+      "candidateTopic": "bell",
+      "knownFraction": 0.25,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "externalService"
+        ]
+      }
     },
     {
       "question": "Convert the exchange rate from euros to rupees",
       "expected": null,
       "topic": null,
       "score": 0.330743,
-      "margin": 0.120176
+      "margin": 0.120176,
+      "candidateTopic": "calculus",
+      "knownFraction": 0.333333,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance"
+        ]
+      }
     },
     {
       "question": "Is this mirror in stock for home delivery?",
       "expected": null,
       "topic": null,
       "score": 0.298008,
-      "margin": -0.194319
+      "margin": -0.194319,
+      "candidateTopic": "emk",
+      "knownFraction": 0.75,
+      "decisionMethod": "scope",
+      "reason": "unsupported_scope",
+      "intent": {
+        "topic": null,
+        "rules": [
+          "finance",
+          "externalService"
+        ]
+      }
     }
   ]
 }

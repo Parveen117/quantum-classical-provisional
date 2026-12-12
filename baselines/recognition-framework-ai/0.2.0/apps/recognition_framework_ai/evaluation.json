@@ -1,0 +1,21 @@
+{
+  "heldout": {
+    "join": ["do vowels ka sandhi join batao", "put the two Sanskrit vowels together", "left and right sounds ko jodo"],
+    "reverse": ["yu ka reverse sandhi kya tha", "which pairs are possible origins", "mool swar ki jodi wapas khojo"],
+    "sutra": ["sutrapatha mein paath padho", "give me the numbered Sanskrit text", "सूत्र संख्या का पाठ"],
+    "bell": ["minus Bell ki entangled jodi dikhao", "prepare a Bell state and compare correlations", "bell pair ke gates kaun se hain"],
+    "curvature": ["curvature for native response u v please", "Hessian se response sign batao", "run the cubic energy curvature model"],
+    "path": ["do raston ki path memory compare karo", "same endpoint cocycle example please", "integer path ke steps jodo"],
+    "emk": ["EMK rotation aur reflection ka order badlo", "mirror a point after a quarter turn", "दर्पण घुमाव ईएमके"],
+    "duality": ["information aur curvature ki duality kya kehti hai", "does reweighting alter the closed loop sum", "vertex potential and information discrepancy samjhao"],
+    "recognition": ["what is retained by the recognition cut", "clock free seam ka observer samjhao", "projector P Q recognition kernel meaning"],
+    "algebra": ["morphic algebra kaun se operators compose karti hai", "what is certified in morphic algebra", "ordered transformations in the algebra manuscript"],
+    "calculus": ["morphic calculus mein change kaise naapte hain", "what scale does the morphic derivative use", "how much of the calculus manuscript is verified"]
+  },
+  "outside": [
+    "weather kal Delhi mein kaisa hoga", "give me a paneer recipe", "who won the football match",
+    "hotel booking for my holiday", "which shoe size should I buy", "write a wedding invitation",
+    "pay my electricity bill", "my train ticket refund", "chocolate cake baking temperature",
+    "find a dentist appointment", "why do leaves turn orange in autumn", "movie tickets for tonight"
+  ]
+}

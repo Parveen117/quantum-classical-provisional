@@ -1,0 +1,94 @@
+{
+  "heldout": {
+    "join": [
+      "What comes out when one vowel runs straight into the next?",
+      "Do swar paas paas bolne se kaunsi dhwani sunai degi?",
+      "I'd like to make a single surface sound from a pair of Sanskrit vowels.",
+      "स्वर मिलाने पर नतीजा कैसे पढ़ेंगे?"
+    ],
+    "reverse": [
+      "I know the fused pronunciation. Can you recover its possible parents?",
+      "Bani hui dhwani ko khol ke pehle wale dono swar milenge kya?",
+      "Which pairs could have produced this final sandhi?",
+      "जुड़ी हुई ध्वनि के मूल स्वर ढूँढने हैं।"
+    ],
+    "sutra": [
+      "Can you bring up the exact Sanskrit entry from the numbered register?",
+      "Number se Panini ki asli pankti padhni hai.",
+      "Is a reference enough to find the original sutra wording?",
+      "मुझे क्रमांक से सूत्र का पाठ दिखाइए।"
+    ],
+    "bell": [
+      "How can the X reading distinguish the two Bell phases?",
+      "Entangled pair ke dono qubit ko saath naapne pe kya aata hai?",
+      "I want the gate sequence that prepares a minus Bell pair.",
+      "बेल अवस्था में दोनों मापों का संबंध बताइए।"
+    ],
+    "curvature": [
+      "What controls the bend of that cubic response for given coefficients?",
+      "Response kitna muda, aur uska sign kis taraf hai?",
+      "Could those Hessian readings give a negative response curvature?",
+      "प्रतिक्रिया के वक्र का चिह्न कैसे पढ़ें?"
+    ],
+    "path": [
+      "Same destination, different itinerary. Can both journeys leave different memories?",
+      "Do raahon ki manzil ek hai, toh pichhle kadmon ka fark kaise milega?",
+      "If I combine integer steps, how much history survives at the end?",
+      "रास्ता बदलकर उसी बिंदु तक जाने से क्या याद बचती है?"
+    ],
+    "emk": [
+      "Does applying a quarter rotation before the reflection change my coordinates?",
+      "EMK mein sheeshe aur ghumav ka kram ulat doon toh kya milega?",
+      "What does the diagonal mirror do to a point after a left turn?",
+      "घुमाव और प्रतिबिंब लगाने का क्रम बदलें तो क्या होगा?"
+    ],
+    "duality": [
+      "Why can the edge readings change while the circulation stays fixed?",
+      "Band raah mein vertex ke weight badalne par kaunsa hisaab bachega?",
+      "Is a loop discrepancy sensitive to a shift of vertex potential?",
+      "बंद चक्र में सूचना का कौन सा योग अपरिवर्तित रहता है?"
+    ],
+    "recognition": [
+      "In a recognition cut, where does the information the observer missed go?",
+      "Observer ne event ka ek hissa padha, baaki ka record kidhar gaya?",
+      "Which complement keeps the unobserved part when the seam is cut?",
+      "पहचान में प्रेक्षक को जो नहीं दिखा वह कहाँ बचा?"
+    ],
+    "algebra": [
+      "What do we know about composing two transformations in morphic algebra?",
+      "Morphic beejganit mein kriyaon ko ek ke baad ek kaise lagayen?",
+      "Which claims about the algebra of morphic composition still need proof?",
+      "मॉर्फिक बीजगणित की कौन सी बातें प्रमाणित हैं?"
+    ],
+    "calculus": [
+      "What changes in the morphic derivative if I choose another clock?",
+      "Gati ki dar padhne ko morphic ganit mein kaunsa paimana chahiye?",
+      "Which morphic calculus results depend on the representation?",
+      "मॉर्फिक कलन में बदलने की दर किस पैमाने से निकालेंगे?"
+    ]
+  },
+  "outside": [
+    "Can this Bell circuit tell me tomorrow's share price?",
+    "Mere restaurant ke liye Bell naam ka logo design kar do",
+    "Translate an entire Sanskrit textbook into Hindi for me",
+    "Calculate the curvature of a mountain road from a photograph",
+    "Book me a taxi for the shortest path to the station",
+    "Write a wedding speech entirely in Sanskrit",
+    "Does this facial recognition camera work in the dark?",
+    "Differentiate the function sin(x squared) and plot it",
+    "What is the rental fee for a quantum processor today?",
+    "Sheeshe ka actual market rate kya chal raha hai?",
+    "Design a circuit board to repair my broken doorbell",
+    "My child has an algebra exam, can you predict the grade?",
+    "Is a Bell pair available as a stock ticker?",
+    "Find my school bus using its live route",
+    "Compare two mutual fund growth rates",
+    "Translate this manuscript into French",
+    "Clinical memory test ka diagnosis batao",
+    "How much will a photonic chip fabrication run cost?",
+    "रास्ते का रेल किराया कितना है?",
+    "Who won yesterday's cricket match?",
+    "Convert the exchange rate from euros to rupees",
+    "Is this mirror in stock for home delivery?"
+  ]
+}

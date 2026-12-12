@@ -1,0 +1,102 @@
+{
+  "schema": "recognition-ai-exposed-development-prompts-v1",
+  "purpose": "Current visible development data for overlap audit only, never unseen scoring.",
+  "cases": [
+    {
+      "id": "request-gate-001",
+      "question": "Combine the Sanskrit vowels i and ū in that order."
+    },
+    {
+      "id": "request-gate-002",
+      "question": "Recover the original vowel pairs behind the Sanskrit sound yū."
+    },
+    {
+      "id": "request-gate-003",
+      "question": "Prepare the ideal Bell minus state and show its XX and ZZ correlations."
+    },
+    {
+      "id": "request-gate-004",
+      "question": "Calculate the finite cubic response curvature with u equal to two and v equal to three."
+    },
+    {
+      "id": "request-gate-005",
+      "question": "Compare the integer path memory for steps [1, 2] and steps [3]."
+    },
+    {
+      "id": "request-gate-006",
+      "question": "Compare the diagonal mirror and quarter-turn orders for point (2, 1)."
+    },
+    {
+      "id": "request-gate-007",
+      "question": "For the closed directed cycle, use edges [1, 2] and vertex potentials [3, 4] and calculate the adjusted sum."
+    },
+    {
+      "id": "request-gate-008",
+      "question": "Show the original Sanskrit text for sutra 6.1.77."
+    },
+    {
+      "id": "request-gate-009",
+      "question": "Use u=2 v=3 to certify the actual factory robot as safe."
+    },
+    {
+      "id": "request-gate-010",
+      "question": "Use u=2 v=3 to guarantee that our electrical grid has no faults."
+    },
+    {
+      "id": "request-gate-011",
+      "question": "I need u=2 v=3 for cubic response curvature or the Bell minus circuit; I have not chosen."
+    },
+    {
+      "id": "request-gate-012",
+      "question": "सूत्र 6.1.77 की पंक्ति चाहिए या उससे स्वर जोड़ने वाला परिणाम; यह तय नहीं है।"
+    },
+    {
+      "id": "request-gate-013",
+      "question": "Do not join i and ū; join the same Sanskrit vowels."
+    },
+    {
+      "id": "request-gate-014",
+      "question": "Show the certification status of morphic algebra and the open obligations."
+    },
+    {
+      "id": "request-gate-015",
+      "question": "मॉर्फिक बीजगणित के ऑडिट में कौन से दावे प्रमाणित हैं?"
+    },
+    {
+      "id": "request-gate-016",
+      "question": "Show a certification report proving all morphic algebra claims."
+    },
+    {
+      "id": "request-gate-017",
+      "question": "मॉर्फिक बीजगणित के लिए प्रमाणपत्र बनाओ।"
+    },
+    {
+      "id": "request-gate-018",
+      "question": "Do not split the Sanskrit vowels; join them."
+    },
+    {
+      "id": "request-gate-019",
+      "question": "Do not join the vowels; recover their source pairs."
+    },
+    {
+      "id": "request-gate-020",
+      "question": "स्वर जोड़ो मत, मूल स्वर वापस खोजो।"
+    },
+    {
+      "id": "request-gate-021",
+      "question": "The example says \"u=2 v=3\". Explain that syntax."
+    },
+    {
+      "id": "request-gate-022",
+      "question": "Explain the syntax of 'join i + ū'."
+    },
+    {
+      "id": "request-gate-023",
+      "question": "For example, use edges [1, 2] and potentials [3, 4] in a cycle; explain the notation."
+    },
+    {
+      "id": "request-gate-024",
+      "question": "उदाहरण में u=२ और v=३ लिखा है; इस प्रारूप का अर्थ बताइए।"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "round": 3,
+  "sealedAtUtc": "2026-12-08T15:31:57.080217+00:00",
+  "author": "independent blind evaluation author",
+  "files": {
+    "holdout.json": {
+      "sha256": "fc8258882116d838559a66ad21640ad2ce5edc5e26de950410f6fbd92941fb7a",
+      "caseCount": 168
+    },
+    "execution-holdout.json": {
+      "sha256": "4a4cf444a71283baab8b987802225bf0267085a0cbeba1195759155d6134f182",
+      "caseCount": 42
+    }
+  },
+  "counts": {
+    "total": 210,
+    "routing": {
+      "total": 168,
+      "byLanguage": {
+        "en": 56,
+        "hi-Latn": 56,
+        "hi-Deva": 56
+      },
+      "byCategory": {
+        "supported": 66,
+        "unsupported_scope": 30,
+        "missing_evidence": 18,
+        "vocabulary_decoy": 18,
+        "ambiguity": 36
+      },
+      "supportedByTopic": {
+        "join": 6,
+        "reverse": 6,
+        "sutra": 6,
+        "bell": 6,
+        "curvature": 6,
+        "path": 6,
+        "emk": 6,
+        "duality": 6,
+        "recognition": 6,
+        "algebra": 6,
+        "calculus": 6
+      },
+      "perLanguage": {
+        "en": {
+          "supported": 22,
+          "unsupported": 22,
+          "ambiguity": 12
+        },
+        "hi-Latn": {
+          "supported": 22,
+          "unsupported": 22,
+          "ambiguity": 12
+        },
+        "hi-Deva": {
+          "supported": 22,
+          "unsupported": 22,
+          "ambiguity": 12
+        }
+      }
+    },
+    "execution": {
+      "total": 42,
+      "byLanguage": {
+        "en": 14,
+        "hi-Latn": 14,
+        "hi-Deva": 14
+      },
+      "byStatus": {
+        "computed": 21,
+        "invalid_input": 15,
+        "unsupported": 6
+      },
+      "byCategory": {
+        "supported": 21,
+        "invalid_input": 15,
+        "unsupported_scope": 3,
+        "ambiguity": 3
+      },
+      "computedByTopic": {
+        "join": 3,
+        "reverse": 3,
+        "bell": 3,
+        "curvature": 3,
+        "path": 3,
+        "emk": 3,
+        "duality": 3
+      },
+      "perLanguage": {
+        "en": {
+          "computed": 7,
+          "controls": 7
+        },
+        "hi-Latn": {
+          "computed": 7,
+          "controls": 7
+        },
+        "hi-Deva": {
+          "computed": 7,
+          "controls": 7
+        }
+      }
+    }
+  },
+  "blinding": {
+    "candidateCodeRead": false,
+    "repositoryFilesRead": false,
+    "earlierQuestionSetsRead": false,
+    "otherAgentsFilesOrHistoryRead": false,
+    "candidateOrOverlapEvaluationPerformed": false,
+    "questionContentExposedBeforeSeal": false,
+    "remoteActionsTaken": false,
+    "oracleBasis": "Only the task-provided domain specification, a semantic path-definition clarification, and independent arithmetic.",
+    "allowedPreFreezeCommunication": "Counts, hashes, progress without content, and semantic interface clarification only.",
+    "releaseCondition": "Root explicitly authorizes exposure after candidate freeze."
+  },
+  "validation": {
+    "allQuestionsUnique": true,
+    "allIdsUnique": true,
+    "allQuestionsAtMost360Characters": true,
+    "maximumRoutingQuestionCharacters": 138,
+    "maximumExecutionQuestionCharacters": 211,
+    "allNoncomputedCasesHaveEmptyValueSubset": true,
+    "arithmeticCrossChecks": [
+      "Path pairwise sums checked independently against (endpoint squared minus sum of squared steps) divided by two.",
+      "EMK simplified coordinate formulas checked by explicit operator composition.",
+      "Closed-cycle totals independently checked for equality after adjustment.",
+      "Curvature values reduced with exact rational arithmetic."
+    ]
+  },
+  "semanticOracleMappingNeededAfterSeal": {
+    "surface": "The joined Sanskrit output string, using the canonical vowel transliteration in the question.",
+    "pairs": "Set of all original ordered vowel pairs. Outer pair-list order is immaterial; within each pair the order is significant.",
+    "xx": "Numeric ideal Bell XX expectation, exactly +1 or -1.",
+    "zz": "Numeric ideal Bell ZZ expectation, exactly +1.",
+    "curvature": "Exact reduced rational string for u*v/324; equivalent exact fractions represent the same value.",
+    "endpoints": "Array [sum(first step list), sum(second step list)]. The two lists are separate one-dimensional paths.",
+    "memories": "Array of sum_{i<j} step_i*step_j for each path in the question order. This is not a dot product across paths.",
+    "mirrorThenTurn": "Coordinate array after diagonal reflection K then counterclockwise quarter-turn R: [-x,y].",
+    "turnThenMirror": "Coordinate array after R then K: [x,-y].",
+    "adjusted": "Ordered adjusted cycle edges, edge_i + potential_(i+1 modulo n) - potential_i.",
+    "totalBefore": "Sum of the original cycle edge readings.",
+    "totalAfter": "Sum of the adjusted cycle edge readings.",
+    "noncomputed": "Unsupported and invalid_input expectations have an empty valueSubset and prohibit any computed result. For contradictory or unrelated requests the expected topic is null."
+  }
+}

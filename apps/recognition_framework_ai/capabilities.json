@@ -1,0 +1,92 @@
+{
+  "schema": "recognition-framework-evidence-contract-v1",
+  "protocolSource": "https://github.com/Parveen117/Recognition-Kernel-Framework/blob/7f185fadde6901097883baab507f7cbb273774ce/theorum/morphic_recognition/RNKE_PROOF_PROTOCOL.md",
+  "interpretation": "RNKE-inspired application obligations; admission is scoped to a source lookup or finite calculation, not a theorem or hardware certification.",
+  "topics": {
+    "join": {
+      "scope": "unaccented-vowel-sandhi-16-pairs",
+      "kind": "operator",
+      "repository": "qc",
+      "ref": "qc:native_relational_qc/panini_sandhi.py",
+      "bounds": {"vowels": ["i", "ī", "u", "ū"], "rules": ["6.1.101", "6.1.77"], "pairs": 16},
+      "requirements": ["two explicit supported vowels", "pinned rule records", "four-qubit rule prediction agrees with seven-qubit join", "independent finite grammar relation agrees"]
+    },
+    "reverse": {
+      "scope": "finite-sandhi-antecedent-set",
+      "kind": "operator",
+      "repository": "qc",
+      "ref": "qc:native_relational_qc/panini_sandhi.py",
+      "bounds": {"surfaces": ["ī", "ū", "vi", "vī", "yu", "yū"], "sourcePairs": 16},
+      "requirements": ["one explicit supported surface or prior verified surface", "complete candidate set", "each candidate checked against forward relation", "clean workspace and probability checks"]
+    },
+    "sutra": {
+      "scope": "pinned-sutrapatha-record-lookup",
+      "kind": "lookup",
+      "repository": "rk",
+      "ref": "rk:research/panini_grammar/SUTRAPATHA.tsv",
+      "bounds": {"records": 3983, "maxReturned": 4},
+      "requirements": ["explicit identifier or Sanskrit search term", "pinned witness record and source line", "lookup is not full grammar execution"]
+    },
+    "bell": {
+      "scope": "ideal-two-qubit-bell-plus-minus",
+      "kind": "operator",
+      "repository": "qc",
+      "ref": "qc:native_relational_qc/CIRCUIT_SYNTHESIS.md",
+      "bounds": {"qubits": 2, "signs": [1, -1]},
+      "requirements": ["explicit sign", "permitted finite gate sequence", "XX and ZZ stabilizers", "computational-basis probability mass", "ideal CPU simulation only"]
+    },
+    "curvature": {
+      "scope": "finite-cubic-response-uv-over-324",
+      "kind": "operator",
+      "repository": "qc",
+      "ref": "qc:native_relational_qc/STRUCTURE_LEARNING.md",
+      "bounds": {"minimum": -7, "maximum": 7, "nonzeroIntegers": true, "pairs": 196},
+      "requirements": ["explicit ordered coefficients u and v", "exact fraction uv/324", "reference probability agrees with four-qubit model", "not curvature inferred from external objects"]
+    },
+    "path": {
+      "scope": "mr03-integer-cocycle-example",
+      "kind": "operator",
+      "repository": "rk",
+      "ref": "rk:theorum/morphic_recognition/03_cocycle_lifted_path_recognition.md",
+      "bounds": {"minimum": -99, "maximum": 99, "maxSteps": 24, "maxPaths": 2},
+      "requirements": ["explicit integer steps", "iterated memory equals the independent closed form", "equal memory need not recover the entire path"]
+    },
+    "emk": {
+      "scope": "emk-diagonal-mirror-quarter-turn-plane",
+      "kind": "operator",
+      "repository": "pub",
+      "ref": "pub:papers/emk-recognition-geometry/README.md",
+      "bounds": {"minimum": -100, "maximum": 100, "integerCoordinates": 2},
+      "requirements": ["explicit bounded plane point", "compose K(x,y)=(y,x) and R(x,y)=(-y,x)", "compositions agree with coordinate formulae"]
+    },
+    "duality": {
+      "scope": "finite-directed-cycle-potential-offsets",
+      "kind": "operator",
+      "repository": "pub",
+      "ref": "pub:papers/curvature-information-duality/README.md",
+      "bounds": {"minimum": -99, "maximum": 99, "minEdges": 2, "maxEdges": 24},
+      "requirements": ["explicit equally sized edge and vertex-potential lists", "closed directed cycle", "adjusted sum equals original sum"]
+    },
+    "recognition": {
+      "scope": "recognition-cut-and-complement-definition",
+      "kind": "source",
+      "repository": "rk",
+      "ref": "rk:theorum/24_clock_free_recognition_seam_cut_calculus.md",
+      "requirements": ["source-bound framework explanation", "no arbitrary recognition solver or physical inference"]
+    },
+    "algebra": {
+      "scope": "morphic-algebra-classified-manuscript-obligations",
+      "kind": "source",
+      "repository": "rk",
+      "ref": "rk:theorum/morphic_algebra/CERTIFICATION_SUMMARY.md",
+      "requirements": ["source-bound audit status", "conditional and open obligations remain conditional or open", "no blanket theorem certification"]
+    },
+    "calculus": {
+      "scope": "morphic-calculus-classified-manuscript-obligations",
+      "kind": "source",
+      "repository": "rk",
+      "ref": "rk:theorum/morphic_calculus/CERTIFICATION_SUMMARY.md",
+      "requirements": ["source-bound audit status", "declared clock and representation limits", "no arbitrary differentiation engine or blanket theorem certification"]
+    }
+  }
+}

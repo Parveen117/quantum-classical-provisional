@@ -1,0 +1,89 @@
+{
+  "name": "Recognition Framework AI independent synthetic bilingual routing holdout",
+  "version": 1,
+  "authoring_completed_utc": "2026-12-08T12:18:51.933356+00:00",
+  "artifact": "holdout.json",
+  "sha256": "f48b404e540103a22560242226ba30149a8b70429b5240f77a5719140f408889",
+  "encoding": "UTF-8",
+  "schema": {
+    "root": "{cases: [...] }",
+    "case_fields": [
+      "id",
+      "question",
+      "expected",
+      "language",
+      "category",
+      "reason"
+    ]
+  },
+  "case_count": 122,
+  "counts": {
+    "supported": 66,
+    "unsupported_excluding_ambiguity": 44,
+    "ambiguity": 12,
+    "null_total": 56,
+    "by_category": {
+      "ambiguity": 12,
+      "beyond_capability": 14,
+      "supported": 66,
+      "unsupported_inference": 12,
+      "vocabulary_decoy": 18
+    },
+    "by_language": {
+      "en": 41,
+      "hi-Deva": 40,
+      "hi-Latn": 41
+    },
+    "supported_per_topic": {
+      "algebra": 6,
+      "bell": 6,
+      "calculus": 6,
+      "curvature": 6,
+      "duality": 6,
+      "emk": 6,
+      "join": 6,
+      "path": 6,
+      "recognition": 6,
+      "reverse": 6,
+      "sutra": 6
+    },
+    "supported_per_topic_language": {
+      "en": 2,
+      "hi-Latn": 2,
+      "hi-Deva": 2
+    },
+    "unsupported_by_language": {
+      "en": 15,
+      "hi-Latn": 15,
+      "hi-Deva": 14
+    },
+    "ambiguity_by_language": {
+      "en": 4,
+      "hi-Latn": 4,
+      "hi-Deva": 4
+    }
+  },
+  "authoring_protocol": [
+    "Authored from the routing-capability contract provided by the parent task, before evaluating any baseline or candidate system.",
+    "No candidate implementation, baseline implementation, training or pilot prompts, other evaluation sets, or other agents code was opened or searched during authoring.",
+    "All local authoring operations were restricted to the sealed-evaluation directory; no network operation or remote-repository write was performed.",
+    "Questions were written directly in English, Roman Hindi, and Devanagari Hindi. They were not selected from system responses or adapted to observed router behavior.",
+    "Supported labels express natural-language routing intent. Missing or unknown operand values do not independently turn an otherwise supported intent into an unsupported case.",
+    "Forward and reverse sandhi cases include explicit negation of one direction while affirmatively requesting the other. Separate ambiguity cases retain unresolved alternatives, contradictions, or simultaneous directions.",
+    "Unsupported cases cover ordinary vocabulary decoys, real-world conclusions unsupported by ideal models, and requested abilities beyond the stated scope.",
+    "Case order was shuffled with fixed authoring seed 202612080731 before opaque sequential identifiers were assigned.",
+    "Local checks were limited to schema, counts, exact within-set question uniqueness, and SHA256 hashing. No router or candidate model was executed.",
+    "The raw UTF-8 bytes of holdout.json were hashed after authoring. The parent is to receive only artifact paths, aggregate counts, and this hash until explicitly declaring the candidate frozen.",
+    "Cross-set duplicate auditing is deferred until after the candidate-freeze declaration. The frozen original must be preserved if any overlap is found, and evaluation results must not be used to tune the candidate."
+  ],
+  "limitations": [
+    "This is a synthetic authored holdout rather than a random sample of real user traffic, so accuracy on it cannot be represented as population-level accuracy.",
+    "The set evaluates routing and abstention only. It does not establish correctness of the routed answer, Sanskrit coverage, proof validity, physical validity, or real-world generalization.",
+    "Hindi wording was authored directly without an independent native-speaker review; alternative natural spellings and regional usage are not exhaustively covered.",
+    "The supported portion is balanced across topics and language forms; the unsupported portion is nearly language-balanced and intentionally more heterogeneous.",
+    "Ambiguity labels assume the single-topic router should abstain when direction is unresolved, internally contradicted, or both sandhi directions are simultaneously requested. They are reported separately from clear supported and clear unsupported cases.",
+    "No typed command syntax, adversarial Unicode normalization matrix, speech transcription noise, extensive spelling corruption, or long multi-turn dialogue is included.",
+    "Cross-set exact or near-duplicate overlap was not checked before sealing to preserve blindness to baseline material; that audit remains a post-freeze step.",
+    "The contract includes only bounded scoped capabilities, so requests for extrapolation to unobserved real systems are intentionally unsupported even when they mention supported technical terms."
+  ]
+}

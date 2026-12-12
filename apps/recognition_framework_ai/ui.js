@@ -100,7 +100,7 @@
     report.correct +
     "/" +
     report.inDomain +
-    " held-out routes correct · " +
+    " fixed regression routes correct · " +
     report.outsideAbstained +
     "/" +
     report.outside +
@@ -112,7 +112,7 @@
     evidence.conversation.outsideAbstained +
     "/" +
     evidence.conversation.outside +
-    " unrelated questions were declined. On the new pilot set, " +
+    " unrelated questions were declined. On the published pilot regression set, " +
     evidence.pilot.correct +
     "/" +
     evidence.pilot.inDomain +
@@ -120,7 +120,7 @@
     evidence.pilot.outsideAbstained +
     "/" +
     evidence.pilot.outside +
-    " outside questions were declined. All three sets were authored by the project.";
+    " outside questions were declined. All three published sets now inform development; fresh evaluation is reported separately. The 0.2.0 baseline remains archived.";
   for (const [id, data] of [
     ["download", model],
     ["evaluation", report],

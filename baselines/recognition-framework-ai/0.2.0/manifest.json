@@ -1,0 +1,78 @@
+{
+  "schema": "recognition-ai-frozen-baseline-v1",
+  "version": "0.2.0",
+  "commit": "403380b93de0cc6cc4e0a5d1e9534e6b4d71e34f",
+  "released": "2026-12-04",
+  "files": {
+    "apps/recognition_framework_ai/cards.json": {
+      "sha256": "4211d8d554b82fc21ca54c178063634a8265aed36d30df46f0bb96be22f67773",
+      "gitBlob": "5141041ad1a4d3bb1a5e517bd0a9b7ea13fddb1c",
+      "bytes": 6583
+    },
+    "apps/recognition_framework_ai/conversation_check.json": {
+      "sha256": "742683bf62296b7b753f2a5d30a889b2b905327a6a5796eea95b2f5e9b9f5514",
+      "gitBlob": "a53ad9726e28719dc5d45aa6fc01c1192449dcfe",
+      "bytes": 2071
+    },
+    "apps/recognition_framework_ai/evaluation.json": {
+      "sha256": "37f1c1997f689d8e5b88c729c1ad941c9ed2b0fbbd67235b3a386a25236156d9",
+      "gitBlob": "c01a2b916fbd2fbc83a0ef2739a89304bde4e649",
+      "bytes": 2009
+    },
+    "apps/recognition_framework_ai/out_of_scope.json": {
+      "sha256": "7a1e7f1d30b6f94700671ec8d86609d69b3a34739a09c267e2026ff052eea99f",
+      "gitBlob": "b1c9e2e720933958f1b0a6579be0710d9cfc17bc",
+      "bytes": 2158
+    },
+    "apps/recognition_framework_ai/pilot_check.json": {
+      "sha256": "970ed369b50a66eaa54de1462750a81c812e1ee79631a4f99ccd4d6dace50278",
+      "gitBlob": "240953feb618fe5db9e3c219afa4a83040626f46",
+      "bytes": 5350
+    },
+    "apps/recognition_framework_ai/questions.json": {
+      "sha256": "f2edaccb34c7913486923d366c5674548700351e738204c5c6b0b78ddba43a7f",
+      "gitBlob": "ecaf5488ed96011649a39c4471ea848250131d4b",
+      "bytes": 15863
+    },
+    "apps/recognition_framework_ai/router.py": {
+      "sha256": "5f3032e32f5c824819a58bdc844c37565bd9102a0ad9597ece83ae48cc866e41",
+      "gitBlob": "bf52171b77bb1bc640643bfdcfc7f4095836c581",
+      "bytes": 4948
+    },
+    "spaces/recognition-framework-ai/README.md": {
+      "sha256": "3979dc43286ab2c64c132ceb2e4123150e4fc55f59c777ff9fbb599fa2a718cb",
+      "gitBlob": "7b8de7bca6a15778184a37f37b064fb4b9338379",
+      "bytes": 6082
+    },
+    "spaces/recognition-framework-ai/conversation-evaluation.json": {
+      "sha256": "e3f997f5b3d3403d527f55c1080f71641911c5c1b16cf80ce7a4be7ccc868823",
+      "gitBlob": "07ba3debaf6417f53c1d54a8932a9bc0f6dedfa1",
+      "bytes": 5909
+    },
+    "spaces/recognition-framework-ai/evaluation.json": {
+      "sha256": "99bc30042a1c5d8ee1e7b95a8a3bebb2fa119cfc4ea7b7bbc343e3ee8faf06c6",
+      "gitBlob": "c57f3bda57e8bfc76c75a1fe8072385123754e1d",
+      "bytes": 7846
+    },
+    "spaces/recognition-framework-ai/index.html": {
+      "sha256": "6d798241766f5d8e9ee7bc381fe28a5d10511c3bd1f8d74ab240afa3b368f48e",
+      "gitBlob": "736d6649238fe7c44d82396dd18f32088227a610",
+      "bytes": 768446
+    },
+    "spaces/recognition-framework-ai/model.json": {
+      "sha256": "1b5ef6c87a422b60a388ae7383915964b077db44c369dca34a91b0dd416e4db8",
+      "gitBlob": "a89d259cbb898be44e357b5c413576c1977a39c0",
+      "bytes": 414823
+    },
+    "spaces/recognition-framework-ai/pilot-evaluation.json": {
+      "sha256": "bd54825c14b353e3fe7df30ea3b9371e005979c32b0fa70dd261850ec5841908",
+      "gitBlob": "5d4e810dc792d8da75396ee4de16b4f233e7f09c",
+      "bytes": 13537
+    },
+    "spaces/recognition-framework-ai/recognition.mjs": {
+      "sha256": "069f77b8bf3427d7191e395b80e82a8f289da3a49d3527d83da9b92170fb7628",
+      "gitBlob": "8478989a8fa5cb4eeca5ce54b088a4ce0d65cde3",
+      "bytes": 747483
+    }
+  }
+}

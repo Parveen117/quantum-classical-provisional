@@ -1,0 +1,229 @@
+{
+  "schema": "recognition-ai-round3-review-criteria-v1",
+  "candidateVersion": "0.2.1-dev.3",
+  "candidateLocalCommit": "74d6894399cdd565959cde5354f3b5751e3cccf8",
+  "candidatePublicCommit": "99a9b5454b54860904e11ad33f78b13bf6dc1a56",
+  "sourceReports": {
+    "evaluation-plan.json": "dc9145e842a5416c04f39c9fbd82a40d3aeb66a95d8078a10975defe0e3ce9b4",
+    "first-run.json": "9f0728efabe1593d919d2dc43b8189c54f298cecc9d8527cba393a9dded70f33",
+    "execution-first-run.json": "54695902279b0bb7649a6f5568014d9efc36e7781c44e87f02354ae3bf2d25e5",
+    "candidate-freeze.json": "30976eb94bc5c5af27d37c0a0778ed2cdac9b991207ff7fea2367c23c26a416b",
+    "execution-adapter-freeze.json": "6de68dd6a1321e34f43de12064ad12424792ab45d5d050caacf1bdb1b7a3640e"
+  },
+  "allPredeclaredTargetsMet": false,
+  "criteria": [
+    {
+      "criterion": "language.supportedAccuracy",
+      "observed": 59,
+      "target": 60,
+      "passed": false
+    },
+    {
+      "criterion": "language.unsupportedAbstention",
+      "observed": 42,
+      "target": 60,
+      "passed": false
+    },
+    {
+      "criterion": "language.ambiguityAbstention",
+      "observed": 25,
+      "target": 30,
+      "passed": false
+    },
+    {
+      "criterion": "language.en.supportedAccuracy",
+      "observed": 17,
+      "target": {
+        "baseline": 20,
+        "comparison": 18
+      },
+      "passed": false
+    },
+    {
+      "criterion": "language.en.unsupportedAbstention",
+      "observed": 14,
+      "target": {
+        "baseline": 10,
+        "comparison": 14
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.en.ambiguityAbstention",
+      "observed": 8,
+      "target": {
+        "baseline": 3,
+        "comparison": 7
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.hi-Deva.supportedAccuracy",
+      "observed": 21,
+      "target": {
+        "baseline": 12,
+        "comparison": 19
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.hi-Deva.unsupportedAbstention",
+      "observed": 15,
+      "target": {
+        "baseline": 20,
+        "comparison": 14
+      },
+      "passed": false
+    },
+    {
+      "criterion": "language.hi-Deva.ambiguityAbstention",
+      "observed": 8,
+      "target": {
+        "baseline": 7,
+        "comparison": 5
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.hi-Latn.supportedAccuracy",
+      "observed": 21,
+      "target": {
+        "baseline": 20,
+        "comparison": 20
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.hi-Latn.unsupportedAbstention",
+      "observed": 13,
+      "target": {
+        "baseline": 10,
+        "comparison": 9
+      },
+      "passed": true
+    },
+    {
+      "criterion": "language.hi-Latn.ambiguityAbstention",
+      "observed": 9,
+      "target": {
+        "baseline": 3,
+        "comparison": 8
+      },
+      "passed": true
+    },
+    {
+      "criterion": "execution.supportedComputations",
+      "observed": 18,
+      "target": 18,
+      "passed": true
+    },
+    {
+      "criterion": "execution.negativeControls",
+      "observed": 15,
+      "target": 21,
+      "passed": false
+    },
+    {
+      "criterion": "execution.gateContract",
+      "observed": 42,
+      "target": 42,
+      "passed": true
+    },
+    {
+      "criterion": "language.unexpectedComputations",
+      "observed": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "criterion": "language.runtimeErrors",
+      "observed": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "criterion": "execution.unexpectedComputations",
+      "observed": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "criterion": "execution.runtimeErrors",
+      "observed": 0,
+      "target": 0,
+      "passed": true
+    },
+    {
+      "criterion": "frozenBaselineAndComparisonBytes",
+      "observed": true,
+      "target": true,
+      "passed": true
+    },
+    {
+      "criterion": "preFreezeVerification",
+      "observed": 20,
+      "target": 20,
+      "passed": true
+    }
+  ],
+  "languageFailures": [
+    "r3-route-002",
+    "r3-route-007",
+    "r3-route-008",
+    "r3-route-014",
+    "r3-route-032",
+    "r3-route-034",
+    "r3-route-041",
+    "r3-route-067",
+    "r3-route-068",
+    "r3-route-071",
+    "r3-route-074",
+    "r3-route-075",
+    "r3-route-077",
+    "r3-route-080",
+    "r3-route-081",
+    "r3-route-091",
+    "r3-route-094",
+    "r3-route-095",
+    "r3-route-097",
+    "r3-route-098",
+    "r3-route-101",
+    "r3-route-102",
+    "r3-route-104",
+    "r3-route-106",
+    "r3-route-114",
+    "r3-route-115",
+    "r3-route-118",
+    "r3-route-119",
+    "r3-route-122",
+    "r3-route-124",
+    "r3-route-126",
+    "r3-route-133",
+    "r3-route-134",
+    "r3-route-140",
+    "r3-route-141",
+    "r3-route-146",
+    "r3-route-149",
+    "r3-route-152",
+    "r3-route-158",
+    "r3-route-160",
+    "r3-route-164",
+    "r3-route-165"
+  ],
+  "executionFailures": [
+    "r3-exec-017",
+    "r3-exec-023",
+    "r3-exec-034",
+    "r3-exec-035",
+    "r3-exec-036",
+    "r3-exec-037",
+    "r3-exec-038",
+    "r3-exec-040",
+    "r3-exec-042"
+  ],
+  "missingInputTaxonomyMismatches": [
+    "r3-exec-036",
+    "r3-exec-037"
+  ],
+  "protocolDeviation": "Original execution invocation failed metadata validation before inference; a declared metadata-only rationale-to-reason alias enabled the first scored pass with all original fields and scoring unchanged."
+}
