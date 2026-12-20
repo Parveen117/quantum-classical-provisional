@@ -1,5 +1,22 @@
 # Quantum-Classical Recognition Validation
 
+<!-- RELATIONAL_QUANTUM_OBSERVER:START -->
+## Relational Quantum Calculator — observation completion
+
+The existing calculator now has an experimental [finite phase-recognition layer](native_relational_qc/RELATIONAL_QUANTUM_CALCULATOR.md) that asks whether a computed expectation separates the candidate states relevant to a claim, not just what number a circuit returns.
+
+- **80/80 exact expectations** matched an analytic reference across eight structured GHZ phase hypotheses at each of 2 and 2,056 sites.
+- Z/ZZ signatures do not distinguish the phases. All-X separates five classes; adding a complementary YX observation separates all eight. Two are necessary within the declared five-query pool.
+- A conditional plan uses 14 instead of 16 ideal expectation requests over eight equally weighted cases. This is a planning count, not a measured speedup or physical shot saving.
+
+```sh
+python3.12 -m pip install .
+python3.12 native_relational_qc/relational_quantum_calculator.py --verify native_relational_qc/relational_quantum_result.json
+```
+
+[Exact evidence archive](native_relational_qc/relational_quantum_result.json) · [Recognition Completion across AI and quantum readouts](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/applications/external_benchmarks/RECOGNITION_COMPLETION.md). This is a local ideal-model result for a declared family, not arbitrary-state reconstruction, hardware validation, quantum advantage or self-learning.
+<!-- RELATIONAL_QUANTUM_OBSERVER:END -->
+
 <!-- latest-research-navigation:start -->
 **Latest programme updates for every reader and AI reviewer:** [Publications: latest research, falsifiable predictions and certificates](https://github.com/Parveen117/Publications/blob/main/README.md) · [Framework: applications and implementation](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/README.md) · [All 18 public repositories, roles and clone commands](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) · [AI reading guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md).
 

@@ -71,6 +71,12 @@ jobs:
       - name: Run unit tests
         run: python -m pytest -q
 
+      - name: Replay relational phase recognition
+        if: matrix.python-version == '3.12' && matrix.extras == 'test'
+        run: |
+          python native_relational_qc/relational_quantum_calculator.py --verify native_relational_qc/relational_quantum_result.json
+          (cd native_relational_qc && python -m unittest -v relational_quantum_test)
+
       - name: Regenerate demo ledger under the current schema
         run: python tools/regenerate_demo_ledger.py --out QUANTUM_NATIVE_BRIDGE_PRO_EVIDENCE/demo-bridge-ledger-current.jsonl
 

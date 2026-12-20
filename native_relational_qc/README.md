@@ -7,6 +7,10 @@ jet learner, active observer, and photonic model calculations. These are local
 ideal-model computations; structured wide registers do not establish general
 2056-qubit simulation or a quantum speed advantage.
 
+## Observation completion and phase recognition
+
+The [relational phase-recognition experiment](RELATIONAL_QUANTUM_CALCULATOR.md) calls the existing exact backend and certifies minimal observation sets for a declared eight-phase GHZ family, with all 80 expectations matching the analytic reference at widths 2 and 2,056. It refuses unresolved phase claims. Use `python3.12 native_relational_qc/relational_quantum_calculator.py --verify native_relational_qc/relational_quantum_result.json` from the repository root after installing the package. This does not claim physical qubits, arbitrary-wide simulation or hardware performance.
+
 ## Install and run
 
 Python 3.12 is tested in CI both with and without Qiskit; Python 3.11 is also supported.

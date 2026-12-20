@@ -1,0 +1,1940 @@
+{
+  "certificate_sha256": "902d3fc60477e7bb4089f73a5d7f4e64511d735428e1da2ce6268652d6dac7ef",
+  "evidence_class": "LOCAL_IDEAL_CALCULATION",
+  "experiments": [
+    {
+      "adaptive_after_x": [
+        {
+          "final_phase_claim": "support_only",
+          "phase": 0,
+          "query_count": 1,
+          "trace": [
+            {
+              "compatible": [
+                0
+              ],
+              "used": [
+                "X_all"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 1,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                1,
+                7
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                1
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 2,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                2,
+                6
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                2
+              ],
+              "query": "Y0X",
+              "value": [
+                "1",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 3,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                3,
+                5
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                3
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 4,
+          "query_count": 1,
+          "trace": [
+            {
+              "compatible": [
+                4
+              ],
+              "used": [
+                "X_all"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 5,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                3,
+                5
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                5
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "-1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 6,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                2,
+                6
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                6
+              ],
+              "query": "Y0X",
+              "value": [
+                "-1",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 7,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                1,
+                7
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                7
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "-1/2"
+              ]
+            }
+          ]
+        }
+      ],
+      "adaptive_query_count": 14,
+      "controls": [
+        {
+          "candidates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "evidence": [
+            [
+              "Z0",
+              [
+                "0",
+                "0"
+              ]
+            ],
+            [
+              "ZZ_end",
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "name": "phase_blind",
+          "phase_1_claim": "neither",
+          "phase_7_claim": "neither"
+        },
+        {
+          "candidates": [
+            1,
+            7
+          ],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "0",
+                "1/2"
+              ]
+            ]
+          ],
+          "name": "same_x",
+          "phase_1_claim": "neither",
+          "phase_7_claim": "neither"
+        },
+        {
+          "candidates": [
+            1
+          ],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "0",
+                "1/2"
+              ]
+            ],
+            [
+              "Y0X",
+              [
+                "0",
+                "1/2"
+              ]
+            ]
+          ],
+          "name": "resolved",
+          "phase_1_claim": "support_only",
+          "phase_7_claim": "refute_only"
+        },
+        {
+          "candidates": [],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              "Y0X",
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "name": "jointly_inconsistent",
+          "phase_1_claim": "conflict",
+          "phase_7_claim": "conflict"
+        }
+      ],
+      "minimum_separators": {
+        "minimum": 2,
+        "sets": [
+          [
+            "X_all",
+            "Y0X"
+          ],
+          [
+            "X_all",
+            "Y1X"
+          ]
+        ],
+        "witnesses": [
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Y0X"
+            ],
+            "separates": true
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Y1X"
+            ],
+            "separates": true
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "Y1X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "Z0",
+              "ZZ_end"
+            ],
+            "separates": false
+          }
+        ]
+      },
+      "native_records": {
+        "0": {
+          "answer_sha256": "58cce8d1b78fcf577b20ae1e0e3b1880cc0e7b05547ea730434be7fb196a1cfb",
+          "circuit_sha256": "252e8fdd944aed054fc40e8d491e7fdecea4bcf7228208db2789fdd58c673a25",
+          "request_sha256": "d6afbc37d6aa260ae9a4fd9ae88b84284fb97cd53b80e16721f6577e42040072"
+        },
+        "1": {
+          "answer_sha256": "b10d9932fee8acaa3d53cfcf14c621de472de82594364222b0ec34228bb01499",
+          "circuit_sha256": "008f28494f7b34cc7206e406f460cc29d80252c0a09680ccd51031fa938c2acf",
+          "request_sha256": "b011a27b5c5d964cf40d99550239ce7b37e5825beab7b8800a1ae52e9a779abe"
+        },
+        "2": {
+          "answer_sha256": "cc9877afb736e6438b18ef791f11fed27d1985aae72c39777c4221a01edb5989",
+          "circuit_sha256": "3a436099ab3dee348320aaef29bc4d65125689ff2e427f1e77619c804f26d40c",
+          "request_sha256": "ac5e9d926bb0da64b4f7050891862298cdc018bdbcf5585cc4d10fb2a50babd1"
+        },
+        "3": {
+          "answer_sha256": "a7c355a3047c9c800d630623eecd0c6b3354d997bcdda4fa2a88df847aa8437c",
+          "circuit_sha256": "8bb38757ea07ef0d3be44d80430c2387dffd38181c745f645c1f0bb81b483903",
+          "request_sha256": "d59e1308e0d98207ec63db781dca4e0a5fb42a437e05794155cbe2c91bb217ac"
+        },
+        "4": {
+          "answer_sha256": "790a6679f6e46a4cf7dc027ee9cbf9ed63502ede08e0a2ee16591927dcdcef60",
+          "circuit_sha256": "6375dbcc8f73e5d5ebd49631d550151b7ec01b459f85ab11a420740193b6e8b5",
+          "request_sha256": "050c613c54823a06115a24e5d0272af683003975a4054291cb8b61b31fcfd10c"
+        },
+        "5": {
+          "answer_sha256": "da507045b174afc23e71475225293b6d574ea9c018cd3443c81567ff24d84bcc",
+          "circuit_sha256": "f55753a94ebf5381b649ffffbeca1c21bf50a92db5f525081361acd6562b5756",
+          "request_sha256": "da9990aafa5d068dae0da114f7ba20b90e05087e0f6ab2e1b1294d1c87888018"
+        },
+        "6": {
+          "answer_sha256": "33985b2ad699b04d1d00f8aa755a2dfa7fba608a53ccc72468ab7ba64ce8769e",
+          "circuit_sha256": "25416ffc4f38f1f90ae04dbd23bc3fb3e3dfbcdee4c57407dda0b03a27369902",
+          "request_sha256": "47687f841049d727bfbccae9c39fa8147f26b059b44877a00c39262365c0baa9"
+        },
+        "7": {
+          "answer_sha256": "67db5257d3fb59e4d4fd8cf61486edd0e70086e8d0c94a2c66923974e4b4a419",
+          "circuit_sha256": "8cabe58e49615f83f3c7ddc56affcef915bee3955bb267d0329a5d34ef450aad",
+          "request_sha256": "98a63f66742d4acba5f8c14e38afdd47b579c4d82aee286edfd95b91fbc1e717"
+        }
+      },
+      "phaseblind_groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "signatures": {
+        "0": {
+          "X_all": [
+            "1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "1": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "2": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "1",
+            "0"
+          ],
+          "Y1X": [
+            "1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "3": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "4": {
+          "X_all": [
+            "-1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "5": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "6": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "-1",
+            "0"
+          ],
+          "Y1X": [
+            "-1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "7": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      "static_query_count": 16,
+      "width": 2,
+      "x_only_groups": [
+        [
+          0
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    {
+      "adaptive_after_x": [
+        {
+          "final_phase_claim": "support_only",
+          "phase": 0,
+          "query_count": 1,
+          "trace": [
+            {
+              "compatible": [
+                0
+              ],
+              "used": [
+                "X_all"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 1,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                1,
+                7
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                1
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 2,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                2,
+                6
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                2
+              ],
+              "query": "Y0X",
+              "value": [
+                "1",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 3,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                3,
+                5
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                3
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 4,
+          "query_count": 1,
+          "trace": [
+            {
+              "compatible": [
+                4
+              ],
+              "used": [
+                "X_all"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 5,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                3,
+                5
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                5
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "-1/2"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 6,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                2,
+                6
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                6
+              ],
+              "query": "Y0X",
+              "value": [
+                "-1",
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "final_phase_claim": "support_only",
+          "phase": 7,
+          "query_count": 2,
+          "trace": [
+            {
+              "compatible": [
+                1,
+                7
+              ],
+              "used": [
+                "X_all"
+              ]
+            },
+            {
+              "compatible": [
+                7
+              ],
+              "query": "Y0X",
+              "value": [
+                "0",
+                "-1/2"
+              ]
+            }
+          ]
+        }
+      ],
+      "adaptive_query_count": 14,
+      "controls": [
+        {
+          "candidates": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "evidence": [
+            [
+              "Z0",
+              [
+                "0",
+                "0"
+              ]
+            ],
+            [
+              "ZZ_end",
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "name": "phase_blind",
+          "phase_1_claim": "neither",
+          "phase_7_claim": "neither"
+        },
+        {
+          "candidates": [
+            1,
+            7
+          ],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "0",
+                "1/2"
+              ]
+            ]
+          ],
+          "name": "same_x",
+          "phase_1_claim": "neither",
+          "phase_7_claim": "neither"
+        },
+        {
+          "candidates": [
+            1
+          ],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "0",
+                "1/2"
+              ]
+            ],
+            [
+              "Y0X",
+              [
+                "0",
+                "1/2"
+              ]
+            ]
+          ],
+          "name": "resolved",
+          "phase_1_claim": "support_only",
+          "phase_7_claim": "refute_only"
+        },
+        {
+          "candidates": [],
+          "evidence": [
+            [
+              "X_all",
+              [
+                "1",
+                "0"
+              ]
+            ],
+            [
+              "Y0X",
+              [
+                "1",
+                "0"
+              ]
+            ]
+          ],
+          "name": "jointly_inconsistent",
+          "phase_1_claim": "conflict",
+          "phase_7_claim": "conflict"
+        }
+      ],
+      "minimum_separators": {
+        "minimum": 2,
+        "sets": [
+          [
+            "X_all",
+            "Y0X"
+          ],
+          [
+            "X_all",
+            "Y1X"
+          ]
+        ],
+        "witnesses": [
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Y0X"
+            ],
+            "separates": true
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ],
+              [
+                4
+              ],
+              [
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Y1X"
+            ],
+            "separates": true
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0
+              ],
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                6
+              ],
+              [
+                3,
+                5
+              ],
+              [
+                4
+              ]
+            ],
+            "ids": [
+              "X_all",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "Y1X"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y0X",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X",
+              "Z0"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                4
+              ],
+              [
+                1,
+                3
+              ],
+              [
+                2
+              ],
+              [
+                5,
+                7
+              ],
+              [
+                6
+              ]
+            ],
+            "ids": [
+              "Y1X",
+              "ZZ_end"
+            ],
+            "separates": false
+          },
+          {
+            "groups": [
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ]
+            ],
+            "ids": [
+              "Z0",
+              "ZZ_end"
+            ],
+            "separates": false
+          }
+        ]
+      },
+      "native_records": {
+        "0": {
+          "answer_sha256": "58cce8d1b78fcf577b20ae1e0e3b1880cc0e7b05547ea730434be7fb196a1cfb",
+          "circuit_sha256": "8619dbb3760f9fe69641b4232911cec3a228351c56820994b36843a27e66f244",
+          "request_sha256": "579bca76e91177754f70eed974d72e6975bf22a9af61bdede6ac4c9828d61ded"
+        },
+        "1": {
+          "answer_sha256": "b10d9932fee8acaa3d53cfcf14c621de472de82594364222b0ec34228bb01499",
+          "circuit_sha256": "4e824826c337a9f869789be686f8c776eaf0d13d7c630c57f58083b36e0f4d3c",
+          "request_sha256": "8d3f50e3cb90ee7ec2ff084be957ded6f839a7168116ef748df6ef86fc04775f"
+        },
+        "2": {
+          "answer_sha256": "cc9877afb736e6438b18ef791f11fed27d1985aae72c39777c4221a01edb5989",
+          "circuit_sha256": "05fb54f6bf02faa159b9b2fd9694fe15409c6e6268d0033a58bc3f33fc8f3e68",
+          "request_sha256": "47bd22aa44f1d2c49680c8ec707a9533912e98f753f79eaadedc16d55be2e82e"
+        },
+        "3": {
+          "answer_sha256": "a7c355a3047c9c800d630623eecd0c6b3354d997bcdda4fa2a88df847aa8437c",
+          "circuit_sha256": "cd6ad02c6b515dae608359550eaa1937a0705c68b6fa0d90683db6d816058f37",
+          "request_sha256": "bff86e34736925b41d723e2557a296ce62333b431bf63b39e8b2f31bc5bb3f4a"
+        },
+        "4": {
+          "answer_sha256": "790a6679f6e46a4cf7dc027ee9cbf9ed63502ede08e0a2ee16591927dcdcef60",
+          "circuit_sha256": "15052c3c775d7f525d276ee4a161dfcb3fb229d4021156d0c5455fb728165494",
+          "request_sha256": "55452e39634d2fc6e1bdb7fedcc348399c68e48a287767681fe347a87dd70e19"
+        },
+        "5": {
+          "answer_sha256": "da507045b174afc23e71475225293b6d574ea9c018cd3443c81567ff24d84bcc",
+          "circuit_sha256": "aba4d8e70cd9510ff590d211ba4225b76851d4a1f6d73cd0bd130649f25ca130",
+          "request_sha256": "62aee5789cc6c92f7494c2fad27326326d7f137fbeda82a3cf479210c821e2c5"
+        },
+        "6": {
+          "answer_sha256": "33985b2ad699b04d1d00f8aa755a2dfa7fba608a53ccc72468ab7ba64ce8769e",
+          "circuit_sha256": "db31774f166632d19d1fc719bb3330d3be86575163ed1a8d82f5c6b1e9728f50",
+          "request_sha256": "1d26c8c16f3361dd563d4014bc0954c87552f0a2c089000e693c0a1e72ba6e02"
+        },
+        "7": {
+          "answer_sha256": "67db5257d3fb59e4d4fd8cf61486edd0e70086e8d0c94a2c66923974e4b4a419",
+          "circuit_sha256": "9248b6e1e923fff79b1711b9bbeec75d0683fb2dec71630ac9b496e34025b144",
+          "request_sha256": "7e297efee6d35cb9f75a8bfd07f7d5379cb80d24e1a3169971fe707a6e837c58"
+        }
+      },
+      "phaseblind_groups": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      ],
+      "signatures": {
+        "0": {
+          "X_all": [
+            "1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "1": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "2": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "1",
+            "0"
+          ],
+          "Y1X": [
+            "1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "3": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "4": {
+          "X_all": [
+            "-1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "5": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "6": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "-1",
+            "0"
+          ],
+          "Y1X": [
+            "-1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "7": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        }
+      },
+      "static_query_count": 16,
+      "width": 2056,
+      "x_only_groups": [
+        [
+          0
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4
+        ]
+      ]
+    }
+  ],
+  "hardware_job_id": null,
+  "native_calculator_source_sha256": "d5b405394b40e22235eac2808715b3337c449087930cad741562f28c577defac",
+  "native_reference_revision": "e278fc308757299840240f05cc1013ccdff899c6",
+  "query_pool": [
+    "X_all",
+    "Y0X",
+    "Y1X",
+    "Z0",
+    "ZZ_end"
+  ],
+  "schema": "nrqc-relational-observer-v1",
+  "scope": "eight declared GHZ relative phases j*pi/4; ideal expectation values"
+}
