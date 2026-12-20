@@ -1,0 +1,340 @@
+{
+  "certificate_sha256": "e6532fd2343b7c20dd2f6bf16f0c252aca551183ea51a7207f381672a2cc1155",
+  "discovery_cap": 64,
+  "evidence_class": "IDEAL_FINITE_SHOT_MONTE_CARLO",
+  "hardware_job_id": null,
+  "material_violation_certificate": {
+    "dephased_squared_euclidean_distance": "1/4",
+    "max_coordinate_tolerance_squared_times_two": "1/32",
+    "midpoint_min_squared_euclidean_distance_gt": "1/32",
+    "scope": "all midpoint phases and dephased states, not all non-family states"
+  },
+  "material_violation_pass_bound": "1/20",
+  "per_phase_outside_trials": 256,
+  "per_phase_trials": 512,
+  "results": {
+    "dephased": {
+      "balanced_early_validate": {
+        "conflict": 517,
+        "shots_total": 360904,
+        "trials": 2048,
+        "validation_refuse": 1531
+      },
+      "balanced_mle_validate": {
+        "shots_total": 524288,
+        "trials": 2048,
+        "validation_refuse": 2048
+      },
+      "relational_early_no_validation": {
+        "admit": 1588,
+        "conflict": 460,
+        "out_of_family_admit": 1588,
+        "shots_total": 61480,
+        "trials": 2048
+      },
+      "relational_early_validate": {
+        "conflict": 460,
+        "shots_total": 366376,
+        "trials": 2048,
+        "validation_refuse": 1588
+      }
+    },
+    "in_family": {
+      "balanced_early_validate": {
+        "admit": 2521,
+        "correct": 2521,
+        "shots_total": 870816,
+        "trials": 4096,
+        "unresolved": 394,
+        "validation_refuse": 1181
+      },
+      "balanced_mle_validate": {
+        "admit": 2700,
+        "correct": 2700,
+        "shots_total": 1048576,
+        "trials": 4096,
+        "validation_refuse": 1396
+      },
+      "relational_early_no_validation": {
+        "admit": 4096,
+        "correct": 4085,
+        "shots_total": 163776,
+        "trials": 4096,
+        "wrong": 11
+      },
+      "relational_early_validate": {
+        "admit": 2521,
+        "correct": 2521,
+        "shots_total": 866928,
+        "trials": 4096,
+        "unresolved": 394,
+        "validation_refuse": 1181
+      }
+    },
+    "near_grid_phase": {
+      "balanced_early_validate": {
+        "admit": 870,
+        "conflict": 7,
+        "out_of_family_admit": 870,
+        "shots_total": 422360,
+        "trials": 2048,
+        "unresolved": 265,
+        "validation_refuse": 906
+      },
+      "balanced_mle_validate": {
+        "admit": 948,
+        "out_of_family_admit": 948,
+        "shots_total": 524288,
+        "trials": 2048,
+        "validation_refuse": 1100
+      },
+      "relational_early_no_validation": {
+        "admit": 2046,
+        "conflict": 2,
+        "out_of_family_admit": 2046,
+        "shots_total": 85104,
+        "trials": 2048
+      },
+      "relational_early_validate": {
+        "admit": 872,
+        "conflict": 2,
+        "out_of_family_admit": 872,
+        "shots_total": 421392,
+        "trials": 2048,
+        "unresolved": 265,
+        "validation_refuse": 909
+      }
+    },
+    "off_grid_phase": {
+      "balanced_early_validate": {
+        "admit": 1,
+        "conflict": 27,
+        "out_of_family_admit": 1,
+        "shots_total": 395680,
+        "trials": 2048,
+        "unresolved": 398,
+        "validation_refuse": 1622
+      },
+      "balanced_mle_validate": {
+        "admit": 1,
+        "out_of_family_admit": 1,
+        "shots_total": 524288,
+        "trials": 2048,
+        "validation_refuse": 2047
+      },
+      "relational_early_no_validation": {
+        "admit": 2035,
+        "conflict": 13,
+        "out_of_family_admit": 2035,
+        "shots_total": 92720,
+        "trials": 2048
+      },
+      "relational_early_validate": {
+        "admit": 1,
+        "conflict": 13,
+        "out_of_family_admit": 1,
+        "shots_total": 396752,
+        "trials": 2048,
+        "unresolved": 398,
+        "validation_refuse": 1636
+      }
+    }
+  },
+  "schema": "nrqc-independent-model-adequacy-v1",
+  "scope": "Independent validation proves a conditional probability bound for materially out-of-tolerance models, not exact family membership or general model adequacy.",
+  "script_sha256": "709beb3dcfba1ca027a280213bbc7841613695db11fe9be7b1e5b6ab3e8246ad",
+  "seed": 2026122001,
+  "source": {
+    "file_sha256": "aba1e0a4e2091d1fffc6c74b8314375c56b87af24cac25805550d9fb34b7f806",
+    "native_backend_replayed": true,
+    "native_certificate_sha256": "902d3fc60477e7bb4089f73a5d7f4e64511d735428e1da2ce6268652d6dac7ef",
+    "query_probabilities_qsqrt2": {
+      "0": {
+        "X_all": [
+          "1",
+          "0"
+        ],
+        "Y0X": [
+          "1/2",
+          "0"
+        ]
+      },
+      "1": {
+        "X_all": [
+          "1/2",
+          "1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "1/4"
+        ]
+      },
+      "2": {
+        "X_all": [
+          "1/2",
+          "0"
+        ],
+        "Y0X": [
+          "1",
+          "0"
+        ]
+      },
+      "3": {
+        "X_all": [
+          "1/2",
+          "-1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "1/4"
+        ]
+      },
+      "4": {
+        "X_all": [
+          "0",
+          "0"
+        ],
+        "Y0X": [
+          "1/2",
+          "0"
+        ]
+      },
+      "5": {
+        "X_all": [
+          "1/2",
+          "-1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "-1/4"
+        ]
+      },
+      "6": {
+        "X_all": [
+          "1/2",
+          "0"
+        ],
+        "Y0X": [
+          "0",
+          "0"
+        ]
+      },
+      "7": {
+        "X_all": [
+          "1/2",
+          "1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "-1/4"
+        ]
+      }
+    },
+    "source_revision": "e278fc308757299840240f05cc1013ccdff899c6",
+    "widths": [
+      2,
+      2056
+    ]
+  },
+  "tolerance": "1/8",
+  "total_cap": 256,
+  "validation_intervals": [
+    [
+      0,
+      "X_all",
+      90,
+      96
+    ],
+    [
+      0,
+      "Y0X",
+      45,
+      51
+    ],
+    [
+      1,
+      "X_all",
+      78,
+      90
+    ],
+    [
+      1,
+      "Y0X",
+      78,
+      90
+    ],
+    [
+      2,
+      "X_all",
+      45,
+      51
+    ],
+    [
+      2,
+      "Y0X",
+      90,
+      96
+    ],
+    [
+      3,
+      "X_all",
+      6,
+      18
+    ],
+    [
+      3,
+      "Y0X",
+      78,
+      90
+    ],
+    [
+      4,
+      "X_all",
+      0,
+      6
+    ],
+    [
+      4,
+      "Y0X",
+      45,
+      51
+    ],
+    [
+      5,
+      "X_all",
+      6,
+      18
+    ],
+    [
+      5,
+      "Y0X",
+      6,
+      18
+    ],
+    [
+      6,
+      "X_all",
+      45,
+      51
+    ],
+    [
+      6,
+      "Y0X",
+      0,
+      6
+    ],
+    [
+      7,
+      "X_all",
+      78,
+      90
+    ],
+    [
+      7,
+      "Y0X",
+      6,
+      18
+    ]
+  ],
+  "validation_per_query": 96
+}

@@ -78,6 +78,13 @@ jobs:
           python -m unittest -v native_relational_qc.relational_quantum_test native_relational_qc.relational_quantum_comparison_tests
           python -m native_relational_qc.relational_quantum_comparison_finite_shot native_relational_qc/relational_quantum_result.json --native-replay --verify native_relational_qc/relational_quantum_comparison_result.json
 
+      - name: Replay model-adequacy challenge and independent confirmation
+        if: matrix.python-version == '3.12' && matrix.extras == 'test'
+        run: |
+          python -m native_relational_qc.model_adequacy_native --verify native_relational_qc/model_adequacy_native_result.json
+          python -m unittest -v native_relational_qc.model_adequacy_quantum_tests
+          python -m native_relational_qc.model_adequacy_quantum_experiment native_relational_qc/relational_quantum_result.json --native-replay --verify native_relational_qc/model_adequacy_quantum_result.json
+
       - name: Regenerate demo ledger under the current schema
         run: python tools/regenerate_demo_ledger.py --out QUANTUM_NATIVE_BRIDGE_PRO_EVIDENCE/demo-bridge-ledger-current.jsonl
 

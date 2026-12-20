@@ -19,6 +19,10 @@ python3.12 native_relational_qc/relational_quantum_calculator.py --verify native
 
 [Matched policy experiment and exact confidence certificate](native_relational_qc/relational_quantum_comparison_methodology.md) — 8,192 seeded ideal in-family measurement trials at a 128-copy cap. Relational allocation averaged 40.192 ideal copies (8,179 correct, 11 wrong, two conflicts); balanced allocation with the same confidence gate averaged 41.181 with the same counts. Bayesian information-gain allocation used 46.474 copies, with five fewer wrong labels. Fixed-budget MLE gave 8,192 correct at 128 copies. This is a simulated same-family comparison, **not a QPU or speed result**. Out-of-family admissions remain a severe limitation (off-grid 2,036/2,048, dephased 1,562/2,048); model adequacy is a separate gate. [Shared computing architecture](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/applications/external_benchmarks/RELATIONAL_COMPUTING.md).
 
+### Model challenge: independent confirmation before commitment
+
+[Exact model collision and noisy ideal simulation](native_relational_qc/model_adequacy_quantum_methodology.md): independent confirmation reduced false admissions from **3,623 to 1** in 4,096 fresh midpoint/dephased trials. A matched conventional balanced gate also admitted 1; confirmation uses substantially more copies and admits 2,521/4,096 in-family trials, all correct in this sample. Near-grid failures persist. [Exact native witness](native_relational_qc/model_adequacy_native_result.json) distinguishes two preparations via endpoint ZZ at 2 and 2,056 sites after their All-X and YX expectations coincide. No QPU result or unique quantum advantage is established.
+
 <!-- RELATIONAL_QUANTUM_OBSERVER:END -->
 
 <!-- latest-research-navigation:start -->
