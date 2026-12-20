@@ -11,6 +11,8 @@ ideal-model computations; structured wide registers do not establish general
 
 The [relational phase-recognition experiment](RELATIONAL_QUANTUM_CALCULATOR.md) calls the existing exact backend and certifies minimal observation sets for a declared eight-phase GHZ family, with all 80 expectations matching the analytic reference at widths 2 and 2,056. It refuses unresolved phase claims. Use `python3.12 native_relational_qc/relational_quantum_calculator.py --verify native_relational_qc/relational_quantum_result.json` from the repository root after installing the package. This does not claim physical qubits, arbitrary-wide simulation or hardware performance.
 
+The [finite-shot comparison](relational_quantum_comparison_methodology.md) evaluates matched measurement policies under exact in-family confidence bounds and deliberately tests states outside the declared family. It records severe model-mismatch failure; no physical or unrestricted performance claim follows.
+
 ## Install and run
 
 Python 3.12 is tested in CI both with and without Qiskit; Python 3.11 is also supported.

@@ -15,6 +15,10 @@ python3.12 native_relational_qc/relational_quantum_calculator.py --verify native
 ```
 
 [Exact evidence archive](native_relational_qc/relational_quantum_result.json) · [Recognition Completion across AI and quantum readouts](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/applications/external_benchmarks/RECOGNITION_COMPLETION.md). This is a local ideal-model result for a declared family, not arbitrary-state reconstruction, hardware validation, quantum advantage or self-learning.
+### Finite-shot Relational Computing comparison
+
+[Matched policy experiment and exact confidence certificate](native_relational_qc/relational_quantum_comparison_methodology.md) — 8,192 seeded ideal in-family measurement trials at a 128-copy cap. Relational allocation averaged 40.192 ideal copies (8,179 correct, 11 wrong, two conflicts); balanced allocation with the same confidence gate averaged 41.181 with the same counts. Bayesian information-gain allocation used 46.474 copies, with five fewer wrong labels. Fixed-budget MLE gave 8,192 correct at 128 copies. This is a simulated same-family comparison, **not a QPU or speed result**. Out-of-family admissions remain a severe limitation (off-grid 2,036/2,048, dephased 1,562/2,048); model adequacy is a separate gate. [Shared computing architecture](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/applications/external_benchmarks/RELATIONAL_COMPUTING.md).
+
 <!-- RELATIONAL_QUANTUM_OBSERVER:END -->
 
 <!-- latest-research-navigation:start -->

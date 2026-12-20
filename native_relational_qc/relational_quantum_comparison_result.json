@@ -1,0 +1,530 @@
+{
+  "batch": 8,
+  "caps": [
+    32,
+    64,
+    128,
+    256
+  ],
+  "certificate_sha256": "015e5d9e4848263dd482c4dc5f1a08d38e3ffa6e44f9d5147df6d9290c0ffb17",
+  "confidence": {
+    "alpha": "1/20",
+    "cutoffs_sha256": "3631321dd1f3153ad90d6419ed7b14290248dda604d4032c471c7fe8744c9dd9",
+    "per_tail_alpha": "1/2560",
+    "simultaneous_tests_per_true_phase": 128,
+    "sqrt2_enclosure": [
+      "282842712474619/200000000000000",
+      "176776695296637/125000000000000"
+    ]
+  },
+  "evidence_class": "IDEAL_FINITE_SHOT_MONTE_CARLO",
+  "hardware_job_id": null,
+  "out_of_family_per_phase_trials": 256,
+  "per_phase_trials": 1024,
+  "results": {
+    "dephased": {
+      "balanced_confidence": {
+        "128": {
+          "admit": 1519,
+          "conflict": 529,
+          "in_family_decisions": 1519,
+          "shots_total": 67328,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 1519,
+          "conflict": 529,
+          "in_family_decisions": 1519,
+          "shots_total": 67328,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 1376,
+          "conflict": 13,
+          "in_family_decisions": 1376,
+          "shots_total": 60552,
+          "trials": 2048,
+          "unresolved": 659
+        },
+        "64": {
+          "admit": 1519,
+          "conflict": 529,
+          "in_family_decisions": 1519,
+          "shots_total": 67328,
+          "trials": 2048
+        }
+      },
+      "balanced_mle": {
+        "128": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 262144,
+          "trials": 2048
+        },
+        "256": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 524288,
+          "trials": 2048
+        },
+        "32": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 65536,
+          "trials": 2048
+        },
+        "64": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 131072,
+          "trials": 2048
+        }
+      },
+      "bayesian_information_confidence": {
+        "128": {
+          "admit": 1467,
+          "conflict": 581,
+          "in_family_decisions": 1467,
+          "shots_total": 61024,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 1467,
+          "conflict": 581,
+          "in_family_decisions": 1467,
+          "shots_total": 61024,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 1286,
+          "conflict": 422,
+          "in_family_decisions": 1286,
+          "shots_total": 58032,
+          "trials": 2048,
+          "unresolved": 340
+        },
+        "64": {
+          "admit": 1467,
+          "conflict": 581,
+          "in_family_decisions": 1467,
+          "shots_total": 61024,
+          "trials": 2048
+        }
+      },
+      "relational_completion_confidence": {
+        "128": {
+          "admit": 1562,
+          "conflict": 486,
+          "in_family_decisions": 1562,
+          "shots_total": 61760,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 1562,
+          "conflict": 486,
+          "in_family_decisions": 1562,
+          "shots_total": 61760,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 1448,
+          "conflict": 148,
+          "in_family_decisions": 1448,
+          "shots_total": 58008,
+          "trials": 2048,
+          "unresolved": 452
+        },
+        "64": {
+          "admit": 1562,
+          "conflict": 486,
+          "in_family_decisions": 1562,
+          "shots_total": 61760,
+          "trials": 2048
+        }
+      }
+    },
+    "in_family": {
+      "balanced_confidence": {
+        "128": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8179,
+          "in_family_decisions": 8190,
+          "shots_total": 337352,
+          "trials": 8192,
+          "wrong": 11,
+          "wrong_or_conflict": 13
+        },
+        "256": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8179,
+          "in_family_decisions": 8190,
+          "shots_total": 337352,
+          "trials": 8192,
+          "wrong": 11,
+          "wrong_or_conflict": 13
+        },
+        "32": {
+          "admit": 3678,
+          "correct": 3676,
+          "in_family_decisions": 3678,
+          "shots_total": 229200,
+          "trials": 8192,
+          "unresolved": 4514,
+          "wrong": 2,
+          "wrong_or_conflict": 2
+        },
+        "64": {
+          "admit": 7343,
+          "conflict": 2,
+          "correct": 7340,
+          "in_family_decisions": 7343,
+          "shots_total": 321288,
+          "trials": 8192,
+          "unresolved": 847,
+          "wrong": 3,
+          "wrong_or_conflict": 5
+        }
+      },
+      "balanced_mle": {
+        "128": {
+          "correct": 8192,
+          "forced": 8192,
+          "in_family_decisions": 8192,
+          "shots_total": 1048576,
+          "trials": 8192
+        },
+        "256": {
+          "correct": 8192,
+          "forced": 8192,
+          "in_family_decisions": 8192,
+          "shots_total": 2097152,
+          "trials": 8192
+        },
+        "32": {
+          "correct": 7991,
+          "forced": 8192,
+          "in_family_decisions": 8192,
+          "shots_total": 262144,
+          "trials": 8192,
+          "wrong": 201
+        },
+        "64": {
+          "correct": 8185,
+          "forced": 8192,
+          "in_family_decisions": 8192,
+          "shots_total": 524288,
+          "trials": 8192,
+          "wrong": 7
+        }
+      },
+      "bayesian_information_confidence": {
+        "128": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8184,
+          "in_family_decisions": 8190,
+          "shots_total": 380712,
+          "trials": 8192,
+          "wrong": 6,
+          "wrong_or_conflict": 8
+        },
+        "256": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8184,
+          "in_family_decisions": 8190,
+          "shots_total": 380712,
+          "trials": 8192,
+          "wrong": 6,
+          "wrong_or_conflict": 8
+        },
+        "32": {
+          "admit": 3241,
+          "conflict": 2,
+          "correct": 3239,
+          "in_family_decisions": 3241,
+          "shots_total": 230376,
+          "trials": 8192,
+          "unresolved": 4949,
+          "wrong": 2,
+          "wrong_or_conflict": 4
+        },
+        "64": {
+          "admit": 7092,
+          "conflict": 2,
+          "correct": 7086,
+          "in_family_decisions": 7092,
+          "shots_total": 369496,
+          "trials": 8192,
+          "unresolved": 1098,
+          "wrong": 6,
+          "wrong_or_conflict": 8
+        }
+      },
+      "relational_completion_confidence": {
+        "128": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8179,
+          "in_family_decisions": 8190,
+          "shots_total": 329256,
+          "trials": 8192,
+          "wrong": 11,
+          "wrong_or_conflict": 13
+        },
+        "256": {
+          "admit": 8190,
+          "conflict": 2,
+          "correct": 8179,
+          "in_family_decisions": 8190,
+          "shots_total": 329256,
+          "trials": 8192,
+          "wrong": 11,
+          "wrong_or_conflict": 13
+        },
+        "32": {
+          "admit": 4200,
+          "conflict": 2,
+          "correct": 4198,
+          "in_family_decisions": 4200,
+          "shots_total": 227384,
+          "trials": 8192,
+          "unresolved": 3990,
+          "wrong": 2,
+          "wrong_or_conflict": 4
+        },
+        "64": {
+          "admit": 7343,
+          "conflict": 2,
+          "correct": 7340,
+          "in_family_decisions": 7343,
+          "shots_total": 313192,
+          "trials": 8192,
+          "unresolved": 847,
+          "wrong": 3,
+          "wrong_or_conflict": 5
+        }
+      }
+    },
+    "off_grid_phase": {
+      "balanced_confidence": {
+        "128": {
+          "admit": 2023,
+          "conflict": 25,
+          "in_family_decisions": 2023,
+          "shots_total": 95280,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 2023,
+          "conflict": 25,
+          "in_family_decisions": 2023,
+          "shots_total": 95280,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 946,
+          "in_family_decisions": 946,
+          "shots_total": 58984,
+          "trials": 2048,
+          "unresolved": 1102
+        },
+        "64": {
+          "admit": 1588,
+          "conflict": 25,
+          "in_family_decisions": 1588,
+          "shots_total": 84912,
+          "trials": 2048,
+          "unresolved": 435
+        }
+      },
+      "balanced_mle": {
+        "128": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 262144,
+          "trials": 2048
+        },
+        "256": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 524288,
+          "trials": 2048
+        },
+        "32": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 65536,
+          "trials": 2048
+        },
+        "64": {
+          "forced": 2048,
+          "in_family_decisions": 2048,
+          "shots_total": 131072,
+          "trials": 2048
+        }
+      },
+      "bayesian_information_confidence": {
+        "128": {
+          "admit": 2014,
+          "conflict": 34,
+          "in_family_decisions": 2014,
+          "shots_total": 87272,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 2014,
+          "conflict": 34,
+          "in_family_decisions": 2014,
+          "shots_total": 87272,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 856,
+          "conflict": 12,
+          "in_family_decisions": 856,
+          "shots_total": 58912,
+          "trials": 2048,
+          "unresolved": 1180
+        },
+        "64": {
+          "admit": 1798,
+          "conflict": 33,
+          "in_family_decisions": 1798,
+          "shots_total": 84520,
+          "trials": 2048,
+          "unresolved": 217
+        }
+      },
+      "relational_completion_confidence": {
+        "128": {
+          "admit": 2036,
+          "conflict": 12,
+          "in_family_decisions": 2036,
+          "shots_total": 93760,
+          "trials": 2048
+        },
+        "256": {
+          "admit": 2036,
+          "conflict": 12,
+          "in_family_decisions": 2036,
+          "shots_total": 93760,
+          "trials": 2048
+        },
+        "32": {
+          "admit": 987,
+          "conflict": 12,
+          "in_family_decisions": 987,
+          "shots_total": 58120,
+          "trials": 2048,
+          "unresolved": 1049
+        },
+        "64": {
+          "admit": 1601,
+          "conflict": 12,
+          "in_family_decisions": 1601,
+          "shots_total": 83392,
+          "trials": 2048,
+          "unresolved": 435
+        }
+      }
+    }
+  },
+  "schema": "nrqc-finite-shot-comparison-v1",
+  "scope": "eight ideal GHZ states; balanced MLE fixed budget and matched confidence-gate fixed/adaptive policies; not hardware, speedup, or unrestricted quantum state estimation",
+  "seed": 2261220,
+  "source": {
+    "file_sha256": "aba1e0a4e2091d1fffc6c74b8314375c56b87af24cac25805550d9fb34b7f806",
+    "native_backend_replayed": true,
+    "native_certificate_sha256": "902d3fc60477e7bb4089f73a5d7f4e64511d735428e1da2ce6268652d6dac7ef",
+    "query_probabilities_qsqrt2": {
+      "0": {
+        "X_all": [
+          "1",
+          "0"
+        ],
+        "Y0X": [
+          "1/2",
+          "0"
+        ]
+      },
+      "1": {
+        "X_all": [
+          "1/2",
+          "1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "1/4"
+        ]
+      },
+      "2": {
+        "X_all": [
+          "1/2",
+          "0"
+        ],
+        "Y0X": [
+          "1",
+          "0"
+        ]
+      },
+      "3": {
+        "X_all": [
+          "1/2",
+          "-1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "1/4"
+        ]
+      },
+      "4": {
+        "X_all": [
+          "0",
+          "0"
+        ],
+        "Y0X": [
+          "1/2",
+          "0"
+        ]
+      },
+      "5": {
+        "X_all": [
+          "1/2",
+          "-1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "-1/4"
+        ]
+      },
+      "6": {
+        "X_all": [
+          "1/2",
+          "0"
+        ],
+        "Y0X": [
+          "0",
+          "0"
+        ]
+      },
+      "7": {
+        "X_all": [
+          "1/2",
+          "1/4"
+        ],
+        "Y0X": [
+          "1/2",
+          "-1/4"
+        ]
+      }
+    },
+    "source_revision": "e278fc308757299840240f05cc1013ccdff899c6",
+    "widths": [
+      2,
+      2056
+    ]
+  }
+}

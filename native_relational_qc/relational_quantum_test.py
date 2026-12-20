@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-import relational_quantum_calculator as q
+from native_relational_qc import relational_quantum_calculator as q
 
 
 class RelationalQuantumControls(unittest.TestCase):
