@@ -5,9 +5,23 @@
 **Recognition Quantum Learning — [from classical events to adaptive quantum readouts](native_relational_qc/CROSS_DOMAIN_TRANSFER.md) (21 December 2026).** The exact native calculator generated 80 verified expectations at 3 and 2,056 sites. Real classical rainfall/air-quality event experience was transferred into a probability-estimator controller and tested over 20,480 seeded ideal/contrast-perturbed measurement episodes (655,360 later simulated bits). On a fresh changing-contrast stream the adaptive transfer-enabled gate improves Brier loss by 2.32% against a fixed ideal-family model and 4.45% against raw frequency; the matched conventional gate is essentially equal. The research direction is a calculator that learns when to retain or revise a relation, with [exact first transfer](native_relational_qc/cross_domain_transfer_certificate.json) and [fresh model-gate](native_relational_qc/cross_domain_gate_certificate.json) certificates. No physical hardware was trained or used.
 
 <!-- SUSTAINED_QUANTUM_LEARNING:START -->
-## Sustained quantum-calculator self-learning — training campaign
+## Sustained quantum-calculator self-learning — completed
 
-**Two-hour self-supervised training, followed by frozen unseen-problem evaluation.** The [new learning protocol](native_relational_qc/EXTENDED_LEARNING.md) compares the complementary-relation learner with frequency, Jeffreys, ideal and training-family Bayesian estimators, and a matched classical learner. It uses the exact native calculator and tests unequal attenuation, new contrast levels, readout bias and phase mixtures. Python acceptance tests (6/6) and a short full deterministic replay passed. Sustained training results are pending; this section will be populated only by a verified completed run.
+**2.00 hours; 15,351,676,928 training episodes; 13 checkpoint records.**
+Frozen evaluation on five independently seeded simulated quantum-observation scenarios (lower Brier loss is better).
+
+| Scenario | Episodes | Frequency | Jeffreys | Ideal Bayes | Training-family Bayes | Matched unpooled learner | Relation learner |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| ideal | 73,728 | 0.135084 | 0.133683 | 0.129924 | 0.136199 | 0.136199 | 0.136198 |
+| unseen asymmetric | 73,728 | 0.232027 | 0.227881 | 0.267496 | 0.224296 | 0.224296 | 0.224295 |
+| unseen phase mixture | 73,728 | 0.227792 | 0.223766 | 0.256634 | 0.221370 | 0.221368 | 0.221368 |
+| unseen readout bias | 73,728 | 0.243559 | 0.239093 | 0.284725 | 0.234478 | 0.234477 | 0.234477 |
+| unseen symmetric | 73,728 | 0.225260 | 0.221334 | 0.261556 | 0.217669 | 0.217669 | 0.217669 |
+
+The relation learner pools complementary X/Y observations; the unpooled learner trains on the same samples. The Bayes comparators use the declared native family (ideal or training contrast prior). Results are simulated prediction errors, not physical-device performance or quantum speedup.
+
+[Methods and replay](native_relational_qc/EXTENDED_LEARNING.md) · [Python certificate](native_relational_qc/extended_learning_result/certificate.json) · [Frozen model](native_relational_qc/extended_learning_result/model.json).
+Certificate SHA-256: `239fecf236759b0f556ec338d3b2f757ee28eadd63fcd452198c3c05840cd5c4`.
 <!-- SUSTAINED_QUANTUM_LEARNING:END -->
 
 <!-- RELATIONAL_QUANTUM_OBSERVER:START -->
