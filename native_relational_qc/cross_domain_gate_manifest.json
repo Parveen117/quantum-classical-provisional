@@ -1,0 +1,28 @@
+{
+  "fresh_seed": 53261221,
+  "gate_min": 8,
+  "gate_window": 64,
+  "prefix_episodes": [
+    128,
+    512
+  ],
+  "previous_certificate_sha256": "ce6ed3ed50a2bdce20163a0e7d6319b79edb6485e32ed745249284856e5c130c",
+  "previous_manifest_sha256": "eb8974626b9c3fb68c0ba9aec5ad69c82abe4465b3ba86eb801ad264d5efb4d6",
+  "previous_runner_sha256": "0f629a2049f1ac72c994637d51ba61759474635c52bad4acb2a0de4becfad700",
+  "repetitions_per_cell": 16,
+  "scenarios": {
+    "attenuated": [
+      "3/5"
+    ],
+    "ideal": [
+      "1"
+    ],
+    "switching": [
+      "1",
+      "3/5",
+      "1/4",
+      "1"
+    ]
+  },
+  "version": "2026-12-21.fresh-model-gate.1"
+}

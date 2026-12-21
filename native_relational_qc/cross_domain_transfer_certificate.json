@@ -1,0 +1,1413 @@
+{
+  "certificate_sha256": "395724da6e9ca277b3bac0e749ab9bfdaa55f59b7f1e3efba9a3a40b5981d270",
+  "hardware_job_id": null,
+  "manifest_sha256": "eb8974626b9c3fb68c0ba9aec5ad69c82abe4465b3ba86eb801ad264d5efb4d6",
+  "native": {
+    "expectation_count": 80,
+    "records": [
+      {
+        "answer_sha256": "58cce8d1b78fcf577b20ae1e0e3b1880cc0e7b05547ea730434be7fb196a1cfb",
+        "circuit_sha256": "6893fe35248560eb920e21fab0d5d2591f778f4fb9a4c650c061b6d592573c92",
+        "phase": 0,
+        "request_sha256": "fb9967be0a6067f9853c603ec418a67890ffaf18a01067ea1007aabd0bf3c016",
+        "signature": {
+          "X_all": [
+            "1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "b10d9932fee8acaa3d53cfcf14c621de472de82594364222b0ec34228bb01499",
+        "circuit_sha256": "8fc08fe3bef292e8320102bac6f292c94712e4ce4407525db770cc5a27835136",
+        "phase": 1,
+        "request_sha256": "d76415f7faf25767363d21e083ed0dd979cd749e938c0347dcab08053774844b",
+        "signature": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "cc9877afb736e6438b18ef791f11fed27d1985aae72c39777c4221a01edb5989",
+        "circuit_sha256": "fc8c488c6cd6ce3035c774985131aa930e200dc1dd6e8c0dcb5d2995651e40d9",
+        "phase": 2,
+        "request_sha256": "8c2cdff6180518d8c3efe5dd8661207d584adf1570b2de8aa5d29e7bf7003359",
+        "signature": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "1",
+            "0"
+          ],
+          "Y1X": [
+            "1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "a7c355a3047c9c800d630623eecd0c6b3354d997bcdda4fa2a88df847aa8437c",
+        "circuit_sha256": "5b52e74cb4e833f28e34adc6fce29db2ca11af4d37380def64e8db24551e9861",
+        "phase": 3,
+        "request_sha256": "acc70c93fb0f2125524c34185a85141ee2bc0d4aef11abe8f9bd936be0a5606c",
+        "signature": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "790a6679f6e46a4cf7dc027ee9cbf9ed63502ede08e0a2ee16591927dcdcef60",
+        "circuit_sha256": "afee79f42d10b5b8a5d5b60f8aa8bfe2d4875bde9bacad12eba8d2c4b76bfb2e",
+        "phase": 4,
+        "request_sha256": "adc330dc715e2443f7080e5aea59b8001e2fa180c39d3c9b5a8337147311617a",
+        "signature": {
+          "X_all": [
+            "-1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "da507045b174afc23e71475225293b6d574ea9c018cd3443c81567ff24d84bcc",
+        "circuit_sha256": "b49588059cd6dce1649a7f12d6e70f4e96887027747b791183d6a1c0a451e64b",
+        "phase": 5,
+        "request_sha256": "1ff7cd62f274fe44e58129677e51fae04dd12a7fcdc22d30b580bc26f6ae742f",
+        "signature": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "33985b2ad699b04d1d00f8aa755a2dfa7fba608a53ccc72468ab7ba64ce8769e",
+        "circuit_sha256": "3aa69198a27db58a1456b2bb9e159b768883058fe215f8bb0abc75994365bfa7",
+        "phase": 6,
+        "request_sha256": "66716ba5b584e2379be2698378df77511f6597b046f2857a2e9eccca0c0360ba",
+        "signature": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "-1",
+            "0"
+          ],
+          "Y1X": [
+            "-1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "67db5257d3fb59e4d4fd8cf61486edd0e70086e8d0c94a2c66923974e4b4a419",
+        "circuit_sha256": "28e1bb43cd3463ff6593c9e218ef9f2f6b31589bd5605f44e43f0b538c9f4ec1",
+        "phase": 7,
+        "request_sha256": "c6b7411978ac0ef4d1aa6dc2197900c2bed638901845df028675d9065a96012c",
+        "signature": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 3
+      },
+      {
+        "answer_sha256": "58cce8d1b78fcf577b20ae1e0e3b1880cc0e7b05547ea730434be7fb196a1cfb",
+        "circuit_sha256": "8619dbb3760f9fe69641b4232911cec3a228351c56820994b36843a27e66f244",
+        "phase": 0,
+        "request_sha256": "579bca76e91177754f70eed974d72e6975bf22a9af61bdede6ac4c9828d61ded",
+        "signature": {
+          "X_all": [
+            "1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "b10d9932fee8acaa3d53cfcf14c621de472de82594364222b0ec34228bb01499",
+        "circuit_sha256": "4e824826c337a9f869789be686f8c776eaf0d13d7c630c57f58083b36e0f4d3c",
+        "phase": 1,
+        "request_sha256": "8d3f50e3cb90ee7ec2ff084be957ded6f839a7168116ef748df6ef86fc04775f",
+        "signature": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "cc9877afb736e6438b18ef791f11fed27d1985aae72c39777c4221a01edb5989",
+        "circuit_sha256": "05fb54f6bf02faa159b9b2fd9694fe15409c6e6268d0033a58bc3f33fc8f3e68",
+        "phase": 2,
+        "request_sha256": "47bd22aa44f1d2c49680c8ec707a9533912e98f753f79eaadedc16d55be2e82e",
+        "signature": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "1",
+            "0"
+          ],
+          "Y1X": [
+            "1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "a7c355a3047c9c800d630623eecd0c6b3354d997bcdda4fa2a88df847aa8437c",
+        "circuit_sha256": "cd6ad02c6b515dae608359550eaa1937a0705c68b6fa0d90683db6d816058f37",
+        "phase": 3,
+        "request_sha256": "bff86e34736925b41d723e2557a296ce62333b431bf63b39e8b2f31bc5bb3f4a",
+        "signature": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "1/2"
+          ],
+          "Y1X": [
+            "0",
+            "1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "790a6679f6e46a4cf7dc027ee9cbf9ed63502ede08e0a2ee16591927dcdcef60",
+        "circuit_sha256": "15052c3c775d7f525d276ee4a161dfcb3fb229d4021156d0c5455fb728165494",
+        "phase": 4,
+        "request_sha256": "55452e39634d2fc6e1bdb7fedcc348399c68e48a287767681fe347a87dd70e19",
+        "signature": {
+          "X_all": [
+            "-1",
+            "0"
+          ],
+          "Y0X": [
+            "0",
+            "0"
+          ],
+          "Y1X": [
+            "0",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "da507045b174afc23e71475225293b6d574ea9c018cd3443c81567ff24d84bcc",
+        "circuit_sha256": "aba4d8e70cd9510ff590d211ba4225b76851d4a1f6d73cd0bd130649f25ca130",
+        "phase": 5,
+        "request_sha256": "62aee5789cc6c92f7494c2fad27326326d7f137fbeda82a3cf479210c821e2c5",
+        "signature": {
+          "X_all": [
+            "0",
+            "-1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "33985b2ad699b04d1d00f8aa755a2dfa7fba608a53ccc72468ab7ba64ce8769e",
+        "circuit_sha256": "db31774f166632d19d1fc719bb3330d3be86575163ed1a8d82f5c6b1e9728f50",
+        "phase": 6,
+        "request_sha256": "1d26c8c16f3361dd563d4014bc0954c87552f0a2c089000e693c0a1e72ba6e02",
+        "signature": {
+          "X_all": [
+            "0",
+            "0"
+          ],
+          "Y0X": [
+            "-1",
+            "0"
+          ],
+          "Y1X": [
+            "-1",
+            "0"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      },
+      {
+        "answer_sha256": "67db5257d3fb59e4d4fd8cf61486edd0e70086e8d0c94a2c66923974e4b4a419",
+        "circuit_sha256": "9248b6e1e923fff79b1711b9bbeec75d0683fb2dec71630ac9b496e34025b144",
+        "phase": 7,
+        "request_sha256": "7e297efee6d35cb9f75a8bfd07f7d5379cb80d24e1a3169971fe707a6e837c58",
+        "signature": {
+          "X_all": [
+            "0",
+            "1/2"
+          ],
+          "Y0X": [
+            "0",
+            "-1/2"
+          ],
+          "Y1X": [
+            "0",
+            "-1/2"
+          ],
+          "Z0": [
+            "0",
+            "0"
+          ],
+          "ZZ_end": [
+            "1",
+            "0"
+          ]
+        },
+        "width": 2056
+      }
+    ],
+    "revision": "d36363f8612a716c9d399e37bf7b0aa4ca314596",
+    "signature_count": 16,
+    "sqrt2_bounds": [
+      "282842712474619/200000000000000",
+      "176776695296637/125000000000000"
+    ],
+    "threshold_denominator": 4294967296
+  },
+  "runner_sha256": "0f629a2049f1ac72c994637d51ba61759474635c52bad4acb2a0de4becfad700",
+  "schema": "nrqc-classical-quantum-transfer-v1",
+  "source": {
+    "development_episodes": 269,
+    "donor_state_sha256": "0cc8a4ae2756e1d03ddc195bdba8aef8e644c9bec844d395615e65700729643b",
+    "inventory": [
+      {
+        "development_episodes": 261,
+        "id": "pm25",
+        "missing": 2067,
+        "source_sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+        "train_episodes": 364,
+        "unused_remainder": 1757,
+        "used_in_disjoint_blocks": 40000,
+        "valid": 41757
+      },
+      {
+        "development_episodes": 8,
+        "id": "weather",
+        "missing": 0,
+        "source_sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+        "train_episodes": 8,
+        "unused_remainder": 437,
+        "used_in_disjoint_blocks": 1024,
+        "valid": 1461
+      }
+    ],
+    "selection": {
+      "configurations": [
+        {
+          "config": [
+            "global",
+            2,
+            1
+          ],
+          "loss_numerator": 2081165883185504,
+          "updates": 641
+        },
+        {
+          "config": [
+            "global",
+            2,
+            3
+          ],
+          "loss_numerator": 2089500532458624,
+          "updates": 641
+        },
+        {
+          "config": [
+            "global",
+            10,
+            1
+          ],
+          "loss_numerator": 2087649921292544,
+          "updates": 641
+        },
+        {
+          "config": [
+            "global",
+            10,
+            3
+          ],
+          "loss_numerator": 2086987840341184,
+          "updates": 641
+        },
+        {
+          "config": [
+            "global",
+            30,
+            1
+          ],
+          "loss_numerator": 2092097933408928,
+          "updates": 641
+        },
+        {
+          "config": [
+            "global",
+            30,
+            3
+          ],
+          "loss_numerator": 2090051665037696,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            2,
+            1
+          ],
+          "loss_numerator": 2083106859975648,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            2,
+            3
+          ],
+          "loss_numerator": 2084797716817376,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            10,
+            1
+          ],
+          "loss_numerator": 2088627621677792,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            10,
+            3
+          ],
+          "loss_numerator": 2089553583961568,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            30,
+            1
+          ],
+          "loss_numerator": 2090990634223360,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n",
+            30,
+            3
+          ],
+          "loss_numerator": 2089757361575424,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            2,
+            1
+          ],
+          "loss_numerator": 2082815747753408,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            2,
+            3
+          ],
+          "loss_numerator": 2084637858861568,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            10,
+            1
+          ],
+          "loss_numerator": 2087449845455552,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            10,
+            3
+          ],
+          "loss_numerator": 2085586695506208,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            30,
+            1
+          ],
+          "loss_numerator": 2089974032264800,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_edge",
+            30,
+            3
+          ],
+          "loss_numerator": 2089165883256576,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            2,
+            1
+          ],
+          "loss_numerator": 2085975926089024,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            2,
+            3
+          ],
+          "loss_numerator": 2088524779609728,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            10,
+            1
+          ],
+          "loss_numerator": 2086302012432512,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            10,
+            3
+          ],
+          "loss_numerator": 2088597333290528,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            30,
+            1
+          ],
+          "loss_numerator": 2091838389927776,
+          "updates": 641
+        },
+        {
+          "config": [
+            "n_strength",
+            30,
+            3
+          ],
+          "loss_numerator": 2089521398076576,
+          "updates": 641
+        }
+      ],
+      "context_config": [
+        "n_edge",
+        2,
+        1
+      ],
+      "context_state": {
+        "context_prior": 16,
+        "global_rank": [
+          7776666,
+          6156833,
+          5096264,
+          4388314,
+          4719762,
+          6481125,
+          7381036
+        ],
+        "local": [
+          [
+            [
+              16,
+              "edge"
+            ],
+            3,
+            [
+              1156800,
+              4000000,
+              5921600,
+              7843200,
+              9921600,
+              1156800,
+              12000000
+            ]
+          ],
+          [
+            [
+              16,
+              "interior"
+            ],
+            157,
+            [
+              8364681,
+              6808575,
+              5422937,
+              4447878,
+              3826882,
+              6808575,
+              6320473
+            ]
+          ],
+          [
+            [
+              32,
+              "interior"
+            ],
+            160,
+            [
+              6192384,
+              5839118,
+              5498119,
+              5373449,
+              5691647,
+              5839118,
+              7566170
+            ]
+          ],
+          [
+            [
+              4,
+              "edge"
+            ],
+            22,
+            [
+              10666753,
+              7538656,
+              5676753,
+              3931454,
+              2197460,
+              10666753,
+              1322171
+            ]
+          ],
+          [
+            [
+              4,
+              "interior"
+            ],
+            139,
+            [
+              8621657,
+              6862607,
+              5515432,
+              4690568,
+              4403882,
+              6862607,
+              5043246
+            ]
+          ],
+          [
+            [
+              8,
+              "edge"
+            ],
+            6,
+            [
+              10688587,
+              7613268,
+              5734068,
+              4003152,
+              1464403,
+              10688587,
+              1807935
+            ]
+          ],
+          [
+            [
+              8,
+              "interior"
+            ],
+            154,
+            [
+              9097001,
+              6987135,
+              5168480,
+              4157694,
+              3644616,
+              6987135,
+              5957945
+            ]
+          ]
+        ],
+        "mode": "n_edge",
+        "rate": 2,
+        "size": 1,
+        "updates": 641
+      },
+      "development_loss_denominator": 8608000000000000,
+      "global_config": [
+        "global",
+        2,
+        1
+      ],
+      "global_state": {
+        "context_prior": 16,
+        "global_rank": [
+          7776666,
+          6156833,
+          5096264,
+          4388314,
+          4719762,
+          6481125,
+          7381036
+        ],
+        "local": [],
+        "mode": "global",
+        "rate": 2,
+        "size": 1,
+        "updates": 641
+      },
+      "source_development_individual_loss": {
+        "beta2": 2100889433284288,
+        "beta4": 2081618846444736,
+        "boundary_jeffreys": 2172214478542656,
+        "frequency": 2207562500000000,
+        "half": 2152000000000000,
+        "jeffreys": 2157950638799680,
+        "laplace": 2129768160279520
+      },
+      "static_expert": "beta4"
+    },
+    "source_episodes_sha256": "4458b6658fb350af4f24eb72e527066df8c5ba6f62aaaf35cd36e6f4542e22f7",
+    "train_episodes": 372
+  },
+  "targets": {
+    "attenuated_contrast": {
+      "ideal_prior": [
+        4294967296,
+        3665983897,
+        2147483648,
+        628983398,
+        0,
+        628983398,
+        2147483648,
+        3665983897
+      ],
+      "regime_prior": [
+        3435973836,
+        3058583797,
+        2147483648,
+        1236383498,
+        858993459,
+        1236383498,
+        2147483648,
+        3058583797
+      ],
+      "results": {
+        "by_evidence_size": {
+          "16": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 7076820000000000,
+              "beta4": 7089805567113568,
+              "boundary_jeffreys": 7142017498729472,
+              "frequency": 7187000000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 7235163944291296,
+              "jeffreys": 7138443077663744,
+              "laplace": 7106580125977856,
+              "regime_family_bayes": 7041905356476416,
+              "source_context_frozen": 7093352245113536,
+              "source_global_frozen": 7076820000000000,
+              "source_static": 7089805567113568,
+              "target_context_cold": 7091531631852064,
+              "target_global_online": 7089509448256128,
+              "transfer_gate": 7087637954572736,
+              "transfer_warm": 7090744531856032
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "32": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 6902814860076640,
+              "beta4": 6910740000000000,
+              "boundary_jeffreys": 6918941821907936,
+              "frequency": 6930718750000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 7129430554465376,
+              "jeffreys": 6918941821907936,
+              "laplace": 6910712705940224,
+              "regime_family_bayes": 6867117551285440,
+              "source_context_frozen": 6902814860076640,
+              "source_global_frozen": 6902814860076640,
+              "source_static": 6910740000000000,
+              "target_context_cold": 6920433134760960,
+              "target_global_online": 6908497612712864,
+              "transfer_gate": 6919098512161056,
+              "transfer_warm": 6917461206301920
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "4": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 7500500000000000,
+              "beta4": 7561000424669376,
+              "boundary_jeffreys": 8210280000000000,
+              "frequency": 8339000000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 7820000000000000,
+              "jeffreys": 7820000000000000,
+              "laplace": 7609999564669376,
+              "regime_family_bayes": 7482691908772480,
+              "source_context_frozen": 7561000424669376,
+              "source_global_frozen": 7500500000000000,
+              "source_static": 7561000424669376,
+              "target_context_cold": 7546801095556672,
+              "target_global_online": 7578050938889952,
+              "transfer_gate": 7522752275778752,
+              "transfer_warm": 7516523457334304
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "8": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 7273777772891328,
+              "beta4": 7306625000000000,
+              "boundary_jeffreys": 7504270991507488,
+              "frequency": 7601500000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 7453379515882880,
+              "jeffreys": 7433974201582112,
+              "laplace": 7341920000000000,
+              "regime_family_bayes": 7239307714309440,
+              "source_context_frozen": 7306625000000000,
+              "source_global_frozen": 7273777772891328,
+              "source_static": 7306625000000000,
+              "target_context_cold": 7271510330963392,
+              "target_global_online": 7312605643260704,
+              "transfer_gate": 7273436029062208,
+              "transfer_warm": 7268607184173312
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          }
+        },
+        "local_target_updates": 4096,
+        "record_sha256": "ed237b392959669010c26a93de2c25c3df075f1cff41a08770df539af996d76e",
+        "source_context_state_sha256": "0cc8a4ae2756e1d03ddc195bdba8aef8e644c9bec844d395615e65700729643b",
+        "target_context_state_sha256": "4b07d47d035ba97d350772d7acdedd2569f0ec717f59d5a5662c78091e115335",
+        "windows": {
+          "128": {
+            "brier_denominator": 4096000000000000,
+            "brier_numerator": {
+              "beta2": 883374595210048,
+              "beta4": 891628888444576,
+              "boundary_jeffreys": 909222528219200,
+              "frequency": 918906250000000,
+              "half": 1024000000000000,
+              "ideal_family_bayes": 908062074876448,
+              "jeffreys": 896274365256256,
+              "laplace": 887020837177184,
+              "regime_family_bayes": 882451642107808,
+              "source_context_frozen": 892651242543424,
+              "source_global_frozen": 883374595210048,
+              "source_static": 891628888444576,
+              "target_context_cold": 889963134721152,
+              "target_global_online": 886484416893664,
+              "transfer_gate": 890827725527488,
+              "transfer_warm": 893671321364256
+            },
+            "episodes": 128,
+            "evidence_bits": 1788,
+            "gate_warm": 53,
+            "outcome_bits": 4096,
+            "probability_mse_denominator": 2361183241434822606848000000000000,
+            "probability_mse_numerator": {
+              "beta2": 41409630054565713571962296807424,
+              "beta4": 45396237902932603655144336601088,
+              "boundary_jeffreys": 58867358834325317671361820569600,
+              "frequency": 64643488505981493347000000000000,
+              "half": 123685418929447166051000000000000,
+              "ideal_family_bayes": 58502137370586494064314109210624,
+              "jeffreys": 50473371891642078403857833340928,
+              "laplace": 44399933282717285205509563297792,
+              "regime_family_bayes": 39910512777716560802927095394304,
+              "source_context_frozen": 45271830352747855404530421542912,
+              "source_global_frozen": 41409630054565713571962296807424,
+              "source_static": 45396237902932603655144336601088,
+              "target_context_cold": 45835530430950242197042871218176,
+              "target_global_online": 44008588668662897678031927980032,
+              "transfer_gate": 44824239952791145476592344838144,
+              "transfer_warm": 45426321165025066096264306044928
+            }
+          },
+          "512": {
+            "brier_denominator": 16384000000000000,
+            "brier_numerator": {
+              "beta2": 3561394886741344,
+              "beta4": 3581115022667264,
+              "boundary_jeffreys": 3677663956438976,
+              "frequency": 3714593750000000,
+              "half": 4096000000000000,
+              "ideal_family_bayes": 3677780054935168,
+              "jeffreys": 3624695548794816,
+              "laplace": 3584461843665536,
+              "regime_family_bayes": 3548594165949984,
+              "source_context_frozen": 3581679864741600,
+              "source_global_frozen": 3561394886741344,
+              "source_static": 3581115022667264,
+              "target_context_cold": 3576360314978272,
+              "target_global_online": 3571899746367328,
+              "transfer_gate": 3571721487142720,
+              "transfer_warm": 3572497833032576
+            },
+            "episodes": 512,
+            "evidence_bits": 7320,
+            "gate_warm": 335,
+            "outcome_bits": 16384,
+            "probability_mse_denominator": 9444732965739290427392000000000000,
+            "probability_mse_numerator": {
+              "beta2": 129322486017993883693225406287872,
+              "beta4": 138652567727846652705565330296832,
+              "boundary_jeffreys": 201994049498066752689871021068288,
+              "frequency": 223426777077087040861000000000000,
+              "half": 430823707479798019421000000000000,
+              "ideal_family_bayes": 199557402389676618803218240425984,
+              "jeffreys": 169315583828347722416887635038208,
+              "laplace": 144581167574301117827156598509568,
+              "regime_family_bayes": 120013349966042741272711138824192,
+              "source_context_frozen": 138752838762677221997397290700800,
+              "source_global_frozen": 129322486017993883693225406287872,
+              "source_static": 138652567727846652705565330296832,
+              "target_context_cold": 141063002001320258093172782452736,
+              "target_global_online": 138549189680687204281610247000064,
+              "transfer_gate": 136593070668842948720056280207360,
+              "transfer_warm": 135091258480688591156921315545088
+            }
+          },
+          "all": {
+            "brier_denominator": 131072000000000000,
+            "brier_numerator": {
+              "beta2": 28753912632967968,
+              "beta4": 28868170991782944,
+              "boundary_jeffreys": 29775510312144896,
+              "frequency": 30058218750000000,
+              "half": 32768000000000000,
+              "ideal_family_bayes": 29637974014639552,
+              "jeffreys": 29311359101153792,
+              "laplace": 28969212396587456,
+              "regime_family_bayes": 28631022530843776,
+              "source_context_frozen": 28863792529859552,
+              "source_global_frozen": 28753912632967968,
+              "source_static": 28868170991782944,
+              "target_context_cold": 28830276193133088,
+              "target_global_online": 28888663643119648,
+              "transfer_gate": 28802924771574752,
+              "transfer_warm": 28793336379665568
+            },
+            "episodes": 4096,
+            "evidence_bits": 61440,
+            "gate_warm": 2671,
+            "outcome_bits": 131072,
+            "probability_mse_denominator": 75557863725914323419136000000000000,
+            "probability_mse_numerator": {
+              "beta2": 1057724953725510115701695010832384,
+              "beta4": 1129791358870573970143387343388672,
+              "boundary_jeffreys": 1636163360286937805166696881717248,
+              "frequency": 1798608862323980953088000000000000,
+              "half": 3400103865035376879104000000000000,
+              "ideal_family_bayes": 1561523403521133311355300794597376,
+              "jeffreys": 1371550443605598392907786665066496,
+              "laplace": 1177230685756788813101512972566528,
+              "regime_family_bayes": 990322007913406616462431185010688,
+              "source_context_frozen": 1127580301650557869730721353957376,
+              "source_global_frozen": 1057724953725510115701695010832384,
+              "source_static": 1129791358870573970143387343388672,
+              "target_context_cold": 1101302417817239446076071497170944,
+              "target_global_online": 1138049087690085763570377869492224,
+              "transfer_gate": 1086028393120305380914730920574976,
+              "transfer_warm": 1078292351624237897083940644061184
+            }
+          }
+        }
+      }
+    },
+    "ideal": {
+      "ideal_prior": [
+        4294967296,
+        3665983897,
+        2147483648,
+        628983398,
+        0,
+        628983398,
+        2147483648,
+        3665983897
+      ],
+      "regime_prior": [
+        4294967296,
+        3665983897,
+        2147483648,
+        628983398,
+        0,
+        628983398,
+        2147483648,
+        3665983897
+      ],
+      "results": {
+        "by_evidence_size": {
+          "16": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 4406320000000000,
+              "beta4": 4655501108002752,
+              "boundary_jeffreys": 4309425807877504,
+              "frequency": 4318875000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 4238824743331136,
+              "jeffreys": 4308927597774208,
+              "laplace": 4325037545633152,
+              "regime_family_bayes": 4238824743331136,
+              "source_context_frozen": 4510860180001728,
+              "source_global_frozen": 4406320000000000,
+              "source_static": 4655501108002752,
+              "target_context_cold": 4315189401922656,
+              "target_global_online": 4313613281612480,
+              "transfer_gate": 4315565128780992,
+              "transfer_warm": 4313660515145888
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "32": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 4225747180867872,
+              "beta4": 4322730000000000,
+              "boundary_jeffreys": 4193891570413408,
+              "frequency": 4198156250000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 4108504147739392,
+              "jeffreys": 4195362752520032,
+              "laplace": 4199802998895200,
+              "regime_family_bayes": 4108504147739392,
+              "source_context_frozen": 4225747180867872,
+              "source_global_frozen": 4225747180867872,
+              "source_static": 4322730000000000,
+              "target_context_cold": 4196130884136416,
+              "target_global_online": 4195063508695072,
+              "transfer_gate": 4196613805448640,
+              "transfer_warm": 4197654555871072
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "4": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 5415000000000000,
+              "beta4": 6055109238892000,
+              "boundary_jeffreys": 5193400000000000,
+              "frequency": 5208000000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 4982400000000000,
+              "jeffreys": 4982400000000000,
+              "laplace": 5060444858892000,
+              "regime_family_bayes": 4982400000000000,
+              "source_context_frozen": 6055109238892000,
+              "source_global_frozen": 5415000000000000,
+              "source_static": 6055109238892000,
+              "target_context_cold": 5011102251777856,
+              "target_global_online": 5182997798222304,
+              "transfer_gate": 5016283369333472,
+              "transfer_warm": 5039157806889344
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          },
+          "8": {
+            "brier_denominator": 32768000000000000,
+            "brier_numerator": {
+              "beta2": 4782667372002624,
+              "beta4": 5249375000000000,
+              "boundary_jeffreys": 4600024667754208,
+              "frequency": 4620500000000000,
+              "half": 8192000000000000,
+              "ideal_family_bayes": 4557816955812224,
+              "jeffreys": 4560296271707360,
+              "laplace": 4594400000000000,
+              "regime_family_bayes": 4557816955812224,
+              "source_context_frozen": 5249375000000000,
+              "source_global_frozen": 4782667372002624,
+              "source_static": 5249375000000000,
+              "target_context_cold": 4607343800568288,
+              "target_global_online": 4608857269161216,
+              "transfer_gate": 4610512572913984,
+              "transfer_warm": 4639038904173312
+            },
+            "episodes": 1024,
+            "outcome_bits": 32768
+          }
+        },
+        "local_target_updates": 4096,
+        "record_sha256": "a177d7af96cb36c4df774c975720adf071a72c595ebf3cd075d104ffa8d4ccaf",
+        "source_context_state_sha256": "0cc8a4ae2756e1d03ddc195bdba8aef8e644c9bec844d395615e65700729643b",
+        "target_context_state_sha256": "c825145e1f6fa405d379da1245f91f7768f2a75cc8462b9b773bcbe13089f0b6",
+        "windows": {
+          "128": {
+            "brier_denominator": 4096000000000000,
+            "brier_numerator": {
+              "beta2": 623831135555744,
+              "beta4": 661632760889056,
+              "boundary_jeffreys": 625235971795072,
+              "frequency": 630593750000000,
+              "half": 1024000000000000,
+              "ideal_family_bayes": 605614410678272,
+              "jeffreys": 613396622349440,
+              "laplace": 611495143677664,
+              "regime_family_bayes": 605614410678272,
+              "source_context_frozen": 654130504444672,
+              "source_global_frozen": 623831135555744,
+              "source_static": 661632760889056,
+              "target_context_cold": 621447584395072,
+              "target_global_online": 630528817395008,
+              "transfer_gate": 627655917728416,
+              "transfer_warm": 647732005677472
+            },
+            "episodes": 128,
+            "evidence_bits": 1940,
+            "gate_warm": 8,
+            "outcome_bits": 4096,
+            "probability_mse_denominator": 2361183241434822606848000000000000,
+            "probability_mse_numerator": {
+              "beta2": 36450236998681513093261814915072,
+              "beta4": 59684644037973185051138904547328,
+              "boundary_jeffreys": 36156666446434450299382015451136,
+              "frequency": 38211128726776630494000000000000,
+              "half": 274395317995535518942000000000000,
+              "ideal_family_bayes": 24786769015852806384223240052736,
+              "jeffreys": 28885628120778855935299727646720,
+              "laplace": 28354560571631703927292774572032,
+              "regime_family_bayes": 24786769015852806384223240052736,
+              "source_context_frozen": 55430358890079069633362457255936,
+              "source_global_frozen": 36450236998681513093261814915072,
+              "source_static": 59684644037973185051138904547328,
+              "target_context_cold": 34678093742771370113906124251136,
+              "target_global_online": 38251929674959176212335089147904,
+              "transfer_gate": 37739824022260938335264027435008,
+              "transfer_warm": 51124561049179998263164885262336
+            }
+          },
+          "512": {
+            "brier_denominator": 16384000000000000,
+            "brier_numerator": {
+              "beta2": 2310907777679808,
+              "beta4": 2489190461111808,
+              "boundary_jeffreys": 2281265125335488,
+              "frequency": 2288531250000000,
+              "half": 4096000000000000,
+              "ideal_family_bayes": 2207007584803200,
+              "jeffreys": 2232351484595648,
+              "laplace": 2238755928653824,
+              "regime_family_bayes": 2207007584803200,
+              "source_context_frozen": 2459729153680032,
+              "source_global_frozen": 2310907777679808,
+              "source_static": 2489190461111808,
+              "target_context_cold": 2245148382279808,
+              "target_global_online": 2278630230445056,
+              "transfer_gate": 2258844685826016,
+              "transfer_warm": 2299198099750336
+            },
+            "episodes": 512,
+            "evidence_bits": 7596,
+            "gate_warm": 31,
+            "outcome_bits": 16384,
+            "probability_mse_denominator": 9444732965739290427392000000000000,
+            "probability_mse_numerator": {
+              "beta2": 168609854075791658635328722530304,
+              "beta4": 272751920534985177019406325346304,
+              "boundary_jeffreys": 148949292837438465477891131142144,
+              "frequency": 153306146202226865671000000000000,
+              "half": 1201344207399758935559000000000000,
+              "ideal_family_bayes": 108261986844999333094475505561600,
+              "jeffreys": 121646241176923661048772185780224,
+              "laplace": 125979964440652613263585110618112,
+              "regime_family_bayes": 108261986844999333094475505561600,
+              "source_context_frozen": 256648454963657451623315025391616,
+              "source_global_frozen": 168609854075791658635328722530304,
+              "source_static": 272751920534985177019406325346304,
+              "target_context_cold": 132823192182587550325164447330304,
+              "target_global_online": 147192744409715039442836859875328,
+              "transfer_gate": 139968382250765491993606543863808,
+              "transfer_warm": 162917504637994634361685502291968
+            }
+          },
+          "all": {
+            "brier_denominator": 131072000000000000,
+            "brier_numerator": {
+              "beta2": 18829734552870496,
+              "beta4": 20282715346894752,
+              "boundary_jeffreys": 18296742046045120,
+              "frequency": 18345531250000000,
+              "half": 32768000000000000,
+              "ideal_family_bayes": 17887545846882752,
+              "jeffreys": 18046986622001600,
+              "laplace": 18179685403420352,
+              "regime_family_bayes": 17887545846882752,
+              "source_context_frozen": 20041091599761600,
+              "source_global_frozen": 18829734552870496,
+              "source_static": 20282715346894752,
+              "target_context_cold": 18129766338405216,
+              "target_global_online": 18300531857691072,
+              "transfer_gate": 18138974876477088,
+              "transfer_warm": 18189511782079616
+            },
+            "episodes": 4096,
+            "evidence_bits": 61440,
+            "gate_warm": 1784,
+            "outcome_bits": 131072,
+            "probability_mse_denominator": 75557863725914323419136000000000000,
+            "probability_mse_numerator": {
+              "beta2": 1409065785008423555223845284610048,
+              "beta4": 2249017564216490850044847876734976,
+              "boundary_jeffreys": 1093030989712322933520008803778560,
+              "frequency": 1125151429897372587008000000000000,
+              "half": 9444732962703884702720000000000000,
+              "ideal_family_bayes": 872377676397170864101074954878976,
+              "jeffreys": 954542682181247785179842661580800,
+              "laplace": 1032335371788996078646603102027776,
+              "regime_family_bayes": 872377676397170864101074954878976,
+              "source_context_frozen": 2111878634902450979015138528460800,
+              "source_global_frozen": 1409065785008423555223845284610048,
+              "source_static": 2249017564216490850044847876734976,
+              "target_context_cold": 1008987486310023655256754548113408,
+              "target_global_online": 1096744415041637588185142196699136,
+              "transfer_gate": 1011046112344065229010774937042944,
+              "transfer_warm": 1038642186552704537773546676420608
+            }
+          }
+        }
+      }
+    }
+  }
+}

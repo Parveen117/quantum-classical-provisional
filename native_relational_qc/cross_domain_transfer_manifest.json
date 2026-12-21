@@ -1,0 +1,95 @@
+{
+  "classical_sources": [
+    {
+      "event_threshold": "75",
+      "filename": "pm25.csv",
+      "group": "month",
+      "id": "pm25",
+      "mirror": "https://github.com/PacktPublishing/Practical-Time-Series-Analysis/blob/9105e30913239f81ebd79e6812370797bf63cf9b/Data%20Files/PRSA_data_2010.1.1-2014.12.31.csv",
+      "reading": "pm2.5",
+      "scope": "observed concentration threshold used solely as a binary statistical label, not a health standard or alert",
+      "sha256": "4127f868775e31b3956522adc0ec75af8937dde6a3896e8beed3a376c6d27f1c",
+      "source": "https://archive.ics.uci.edu/dataset/381/beijing%2Bpm2%2B5%2Bdata",
+      "train_end_year": 2012
+    },
+    {
+      "event_threshold": "10",
+      "filename": "weather.csv",
+      "group": "quarter",
+      "id": "weather",
+      "mirror": "https://github.com/vega/vega-datasets/blob/360675726da45d8f416ba57ffff2c0cec05c5e4b/data/seattle-weather.csv",
+      "reading": "precipitation",
+      "scope": "measured rain threshold, not official storm warning",
+      "sha256": "0845078a290b48e3149ab8639966824110a251db4e06fc144c06ebb534af23be",
+      "source": "https://github.com/vega/vega-datasets",
+      "train_end_year": 2013
+    }
+  ],
+  "context_prior": 16,
+  "contexts": [
+    "n",
+    "n_edge",
+    "n_strength"
+  ],
+  "ensemble_sizes": [
+    1,
+    3
+  ],
+  "evidence_sizes": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "framework_transfer_reference": "https://github.com/Parveen117/Recognition-Kernel-Framework/blob/09f94fcd4a85118a9d3f7c5d36591146a5b89ae2/applications/external_benchmarks/global_challenge_pilots/TRANSFER_LEARNING.md",
+  "gate_min": 8,
+  "gate_window": 64,
+  "native_revision": "d36363f8612a716c9d399e37bf7b0aa4ca314596",
+  "native_source_sha256": {
+    "__init__.py": "bef2a70bf398ae0d97c95ea9d6ed304900965b978a2bb5a45618e4412586b2c1",
+    "algebra.py": "3d23b2a3a345b0760bfce1cff9e4eea9635543ee566c9dd6f0078405f211e9ab",
+    "calculator.py": "d5b405394b40e22235eac2808715b3337c449087930cad741562f28c577defac",
+    "circuit.py": "6215adf52443de8ee1db01f8e641c4c50124810a7674fd3258d826ff08b9e366",
+    "clifford_t.py": "0942a9ad3c7cfd2299b261bb3b2f0e2106d99ab1224218289dd63ecd944b2e9a",
+    "compact.py": "1acff6eaa8664b4ba33285c66c9f433ecd0148aa8383a18f79dbd2ccb66e898d",
+    "cyclotomic.py": "6c61452678307b66b2e03e45b1ca5c06ebb60e9b16836029180e287db7f415aa",
+    "cyclotomic32.py": "0fab67c5c5236c4d8d13dfb73418f097d2beb480f285b0a77676b91f1e4704c1",
+    "cyclotomic64.py": "9e0f74e7e6b9d00658aeaef5442481d842d8739d04a3faf679afd79b8f360a92",
+    "cyclotomic_pow2.py": "61fb228363e05691b7d673711c8168c677346a4a1095416a7a37a450a9fddcc8",
+    "exact.py": "cc0b3be70660ed819b3ad153620ea4338fb6bf57102a4474d4355da2805afdf6",
+    "large_register.py": "c4f542f299be2d010ee063e2b491f58b336961032e31bd826078ba41cbf0274a",
+    "legacy_cyclotomic.py": "4cfb05a1bb1824fda8570931b6ddfd52aa834262a601d3134fd6f7fc1a7ade36",
+    "pauli_engine.py": "0730c3d138b2feb0261e9c0c5514ddb8d8afbe959efbcbb0b69ffe1923205d67",
+    "reduction.py": "51017ce80182651b318d49acd1b177bcb03407c20686231693a728fb0ac2f28c",
+    "relational_quantum_calculator.py": "f2c3d52050de60116326d20db14c0eae09f27d5bfc862c57f047800a51694338",
+    "state.py": "2ff1413d09f36f6449eb6ae7ca8c53de71ac86b9b0711e080849987ab031093e"
+  },
+  "outcome_block": 32,
+  "prefix_episodes": [
+    128,
+    512
+  ],
+  "queries": [
+    "X_all",
+    "Y0X"
+  ],
+  "rank_rates": [
+    2,
+    10,
+    30
+  ],
+  "regimes": {
+    "attenuated_contrast": "3/5",
+    "ideal": "1"
+  },
+  "repetitions_per_cell": 32,
+  "source_block": 64,
+  "source_seed": 716211220,
+  "target_seed": 526211220,
+  "transfer_prior": 32,
+  "version": "2026-12-21.classical-to-quantum.1",
+  "widths": [
+    3,
+    2056
+  ]
+}
