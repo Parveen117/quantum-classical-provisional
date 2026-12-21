@@ -4,6 +4,12 @@
 
 **Recognition Quantum Learning — [from classical events to adaptive quantum readouts](native_relational_qc/CROSS_DOMAIN_TRANSFER.md) (21 December 2026).** The exact native calculator generated 80 verified expectations at 3 and 2,056 sites. Real classical rainfall/air-quality event experience was transferred into a probability-estimator controller and tested over 20,480 seeded ideal/contrast-perturbed measurement episodes (655,360 later simulated bits). On a fresh changing-contrast stream the adaptive transfer-enabled gate improves Brier loss by 2.32% against a fixed ideal-family model and 4.45% against raw frequency; the matched conventional gate is essentially equal. The research direction is a calculator that learns when to retain or revise a relation, with [exact first transfer](native_relational_qc/cross_domain_transfer_certificate.json) and [fresh model-gate](native_relational_qc/cross_domain_gate_certificate.json) certificates. No physical hardware was trained or used.
 
+<!-- SUSTAINED_QUANTUM_LEARNING:START -->
+## Sustained quantum-calculator self-learning — training campaign
+
+**Two-hour self-supervised training, followed by frozen unseen-problem evaluation.** The [new learning protocol](native_relational_qc/EXTENDED_LEARNING.md) compares the complementary-relation learner with frequency, Jeffreys, ideal and training-family Bayesian estimators, and a matched classical learner. It uses the exact native calculator and tests unequal attenuation, new contrast levels, readout bias and phase mixtures. Python acceptance tests (6/6) and a short full deterministic replay passed. Sustained training results are pending; this section will be populated only by a verified completed run.
+<!-- SUSTAINED_QUANTUM_LEARNING:END -->
+
 <!-- RELATIONAL_QUANTUM_OBSERVER:START -->
 ## Relational Quantum Calculator — observation completion
 

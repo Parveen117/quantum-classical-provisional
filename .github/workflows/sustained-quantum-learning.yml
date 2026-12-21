@@ -1,0 +1,77 @@
+name: Sustained quantum learning (2 hours)
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/sustained-quantum-learning.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sustained-quantum-learning
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 155
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      PYTHONHASHSEED: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned learning dependency
+        run: python -m pip install numpy==2.3.5
+      - name: Check learning controls
+        run: python -m unittest -v native_relational_qc.test_extended_learning
+      - name: Train for two measured hours
+        run: python -u -m native_relational_qc.extended_learning train --out "$RUNNER_TEMP/extended-learning"
+      - name: Independently replay frozen unseen evaluation
+        run: python -m native_relational_qc.extended_learning verify --out "$RUNNER_TEMP/extended-learning"
+      - name: Preserve certificate, frozen model and checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nrqc-sustained-learning
+          path: ${{ runner.temp }}/extended-learning/
+          if-no-files-found: warn
+          retention-days: 30
+  publish:
+    needs: train
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - uses: actions/download-artifact@v4
+        with:
+          name: nrqc-sustained-learning
+          path: ${{ runner.temp }}/extended-learning
+      - name: Verify, publish certificate and highlight actual results
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$GITHUB_SHA" HEAD
+          test ! -e native_relational_qc/extended_learning_result/certificate.json
+          python -m native_relational_qc.extended_learning publish --out "$RUNNER_TEMP/extended-learning" --readme README.md
+          mkdir -p native_relational_qc/extended_learning_result
+          cp "$RUNNER_TEMP/extended-learning/certificate.json" "$RUNNER_TEMP/extended-learning/model.json" native_relational_qc/extended_learning_result/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md native_relational_qc/extended_learning_result/certificate.json native_relational_qc/extended_learning_result/model.json
+          git diff --cached --check
+          git commit -m "Record sustained quantum-learning frozen evaluation"
+          git push origin HEAD:master

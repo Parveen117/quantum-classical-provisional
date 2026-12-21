@@ -1,0 +1,56 @@
+{
+  "schema": "nrqc-sustained-learning-v1",
+  "duration_seconds": 7200,
+  "checkpoint_seconds": 600,
+  "batch_episodes": 32768,
+  "shots_per_axis_later": 32,
+  "evidence_sizes_per_axis": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "training_seed": 2026122101,
+  "development_seed": 2026122102,
+  "evaluation_seed": 2026122183,
+  "development_per_size": 512,
+  "evaluation_per_size": 4096,
+  "training_width": 3,
+  "evaluation_widths": [
+    17,
+    257,
+    2056
+  ],
+  "training_contrast_numerators_over_32": [
+    2,
+    4,
+    6,
+    8,
+    10,
+    12,
+    14,
+    16,
+    18,
+    20,
+    22,
+    24,
+    26,
+    28,
+    30,
+    32
+  ],
+  "evaluation_scenarios": [
+    "ideal",
+    "unseen_symmetric",
+    "unseen_asymmetric",
+    "unseen_readout_bias",
+    "unseen_phase_mixture"
+  ],
+  "prior_pseudocount": 16,
+  "numpy_version": "2.3.5",
+  "prediction_scale": 1000000,
+  "scope": "seeded synthetic measurements from exact native GHZ Pauli signatures; no QPU jobs",
+  "smoke_evaluation_seed": 2026122103
+}
