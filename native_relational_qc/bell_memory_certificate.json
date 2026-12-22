@@ -1,0 +1,488 @@
+{
+  "adaptive_total": 84,
+  "adaptive_worst": 5,
+  "calculator_base": "7633434d4d4b9bae2518a0d1c0b7cc752c7580a6",
+  "conventional_scan_total": 84,
+  "conventional_scan_worst": 5,
+  "distinct_ZZ_means": 3,
+  "distinct_local_profiles": 1,
+  "evidence": "ideal two-qubit simulation",
+  "framework_revision": "894e64c811b0a5344b266d70bf19308008131f0e",
+  "future_ZZ_controls": 216,
+  "hs_sh_differences": {
+    "XY": [
+      -1,
+      0
+    ],
+    "XZ": [
+      0,
+      1
+    ],
+    "YX": [
+      0,
+      -1
+    ],
+    "YZ": [
+      1,
+      0
+    ],
+    "ZX": [
+      1,
+      0
+    ],
+    "ZY": [
+      0,
+      1
+    ]
+  },
+  "minimum_fixed_example": [
+    "XX",
+    "XY",
+    "XZ",
+    "YX",
+    "YY",
+    "YZ"
+  ],
+  "policy": {
+    "branches": {
+      "-1": {
+        "branches": {
+          "-1": {
+            "word": "hsshss"
+          },
+          "0": {
+            "branches": {
+              "-1": {
+                "word": "shsss"
+              },
+              "1": {
+                "word": "hshss"
+              }
+            },
+            "probe": "YZ"
+          },
+          "1": {
+            "word": "ss"
+          }
+        },
+        "probe": "YY"
+      },
+      "0": {
+        "branches": {
+          "-1": {
+            "branches": {
+              "-1": {
+                "word": "sss"
+              },
+              "0": {
+                "branches": {
+                  "-1": {
+                    "word": "hshssh"
+                  },
+                  "1": {
+                    "word": "hs"
+                  }
+                },
+                "probe": "YZ"
+              },
+              "1": {
+                "word": "hsshs"
+              }
+            },
+            "probe": "YX"
+          },
+          "0": {
+            "branches": {
+              "-1": {
+                "branches": {
+                  "-1": {
+                    "word": "hshsss"
+                  },
+                  "0": {
+                    "branches": {
+                      "-1": {
+                        "word": "hss"
+                      },
+                      "1": {
+                        "word": "sshss"
+                      }
+                    },
+                    "probe": "YY"
+                  },
+                  "1": {
+                    "word": "shss"
+                  }
+                },
+                "probe": "YX"
+              },
+              "1": {
+                "branches": {
+                  "-1": {
+                    "word": "sh"
+                  },
+                  "0": {
+                    "branches": {
+                      "-1": {
+                        "word": "ssh"
+                      },
+                      "1": {
+                        "word": "h"
+                      }
+                    },
+                    "probe": "YY"
+                  },
+                  "1": {
+                    "word": "hshs"
+                  }
+                },
+                "probe": "YX"
+              }
+            },
+            "probe": "XZ"
+          },
+          "1": {
+            "branches": {
+              "-1": {
+                "word": "shssh"
+              },
+              "0": {
+                "branches": {
+                  "-1": {
+                    "word": "hsss"
+                  },
+                  "1": {
+                    "word": "sshs"
+                  }
+                },
+                "probe": "YZ"
+              },
+              "1": {
+                "word": "s"
+              }
+            },
+            "probe": "YX"
+          }
+        },
+        "probe": "XY"
+      },
+      "1": {
+        "branches": {
+          "-1": {
+            "word": "id"
+          },
+          "0": {
+            "branches": {
+              "-1": {
+                "word": "hsh"
+              },
+              "1": {
+                "word": "shs"
+              }
+            },
+            "probe": "YZ"
+          },
+          "1": {
+            "word": "hssh"
+          }
+        },
+        "probe": "YY"
+      }
+    },
+    "probe": "XX"
+  },
+  "probe_order": [
+    "XX",
+    "XY",
+    "XZ",
+    "YX",
+    "YY",
+    "YZ",
+    "ZX",
+    "ZY",
+    "ZZ"
+  ],
+  "schema": "nrqc-bell-memory-v1",
+  "seam": {
+    "complementary_term": 1,
+    "final_ZZ": 1,
+    "initial_ZZ": 1,
+    "intermediate_XZ": 1,
+    "intermediate_ZZ": 0,
+    "recognized_product": 0
+  },
+  "signatures": {
+    "h": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "hs": [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    "hsh": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ],
+    "hshs": [
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "hshss": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0
+    ],
+    "hshssh": [
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0
+    ],
+    "hshsss": [
+      0,
+      0,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0
+    ],
+    "hss": [
+      0,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "hssh": [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "hsshs": [
+      0,
+      -1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "hsshss": [
+      -1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "hsss": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0
+    ],
+    "id": [
+      1,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "s": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "sh": [
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "shs": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    "shss": [
+      0,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    "shssh": [
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1
+    ],
+    "shsss": [
+      -1,
+      0,
+      0,
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0
+    ],
+    "ss": [
+      -1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    "ssh": [
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "sshs": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      -1,
+      0,
+      0
+    ],
+    "sshss": [
+      0,
+      0,
+      -1,
+      0,
+      1,
+      0,
+      -1,
+      0,
+      0
+    ],
+    "sss": [
+      0,
+      -1,
+      0,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "source_sha256_lf": {
+    "bell_memory.py": "8f9f08d507d690a0c93700a99d175a30bf0bc020ef4dfe86ebde18e280c0ecc7",
+    "compact.py": "1acff6eaa8664b4ba33285c66c9f433ecd0148aa8383a18f79dbd2ccb66e898d",
+    "exact.py": "cc0b3be70660ed819b3ad153620ea4338fb6bf57102a4474d4355da2805afdf6",
+    "large_register.py": "c4f542f299be2d010ee063e2b491f58b336961032e31bd826078ba41cbf0274a",
+    "pauli_engine.py": "0730c3d138b2feb0261e9c0c5514ddb8d8afbe959efbcbb0b69ffe1923205d67",
+    "stabilizer.py": "a21e5bd21f810515c7864198c6f6a2f597448647ecde85ac08ef3b38966df004"
+  },
+  "spectral_revision": "d3e4521fb76959ce2babc43e6c7ae380c031ef75"
+}
